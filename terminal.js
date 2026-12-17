@@ -105,6 +105,7 @@
     inicio: "#home",
     experiencia: "#experience",
     proyectos: "#projects",
+    practicas: "#practicas",
     sobremi: "#about",
     "sobre-mi": "#about",
     formacion: "#certifications",

@@ -1,0 +1,137 @@
+/* Prácticas de ASIR agrupadas por tecnología */
+.labs {
+  margin-top: 72px;
+  scroll-margin-top: 8px;
+}
+.labs-heading {
+  max-width: 640px;
+  margin-bottom: 28px;
+}
+.labs-heading h3 {
+  margin: 10px 0 12px;
+  font-family: var(--poster);
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.labs-heading > p:last-child {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.labs-list {
+  border-top: 1px solid #324d58;
+}
+.lab-group {
+  border-bottom: 1px solid #324d58;
+  background: #081320eb;
+}
+.lab-group summary {
+  display: grid;
+  grid-template-columns: minmax(210px, 1fr) 2fr auto 24px;
+  align-items: center;
+  gap: 8px 24px;
+  min-height: 72px;
+  padding: 14px 22px;
+  cursor: pointer;
+  list-style: none;
+}
+.lab-group summary::-webkit-details-marker {
+  display: none;
+}
+.lab-group summary:hover .lab-name,
+.lab-group[open] .lab-name {
+  color: var(--acid);
+}
+.lab-group summary:focus-visible {
+  outline: 2px solid var(--acid);
+  outline-offset: -4px;
+}
+.lab-name {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--text);
+  transition: color 0.2s;
+}
+.lab-summary {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.lab-count {
+  color: var(--signal);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.lab-sign {
+  color: var(--acid);
+  font-size: 24px;
+  line-height: 1;
+  text-align: center;
+  transition: transform 0.2s;
+}
+.lab-group[open] .lab-sign {
+  transform: rotate(45deg);
+}
+.lab-body {
+  padding: 6px 22px 28px;
+}
+.lab-body .tags {
+  min-height: 0;
+  margin-bottom: 22px;
+  font-size: 12px;
+}
+.lab-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lab-items strong,
+.lab-items span {
+  display: block;
+}
+.lab-items strong {
+  margin-bottom: 3px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.lab-items span {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+@media (max-width: 760px) {
+  .labs {
+    margin-top: 52px;
+  }
+  .lab-group summary {
+    grid-template-columns: 1fr auto 20px;
+    gap: 4px 14px;
+    padding: 14px 16px;
+  }
+  .lab-summary {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .lab-body {
+    padding: 4px 16px 24px;
+  }
+  .lab-items {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-name,
+  .lab-sign {
+    transition: none;
+  }
+}
