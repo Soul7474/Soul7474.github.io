@@ -145,7 +145,7 @@
         print('<span class="t-strong">Saúl Martín Sánchez</span>');
         print("Administrador de sistemas · Estudiante de ASIR · Valencia, ES");
         print(
-          'Foco: <span class="t-acid">seguridad defensiva</span> y análisis de eventos. Mentalidad <span class="t-cyan">Blue Team</span>.',
+          'Foco: <span class="t-acid">seguridad defensiva</span> y análisis de eventos.',
         );
       },
     },

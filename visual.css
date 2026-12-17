@@ -475,3 +475,41 @@
     font-size: 13px;
   }
 }
+
+/* Foto pequeña junto al lema */
+.hero-intro {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.hero-intro .hero-lead {
+  margin: 0;
+}
+.hero-photo {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  object-fit: cover;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% 100%,
+    12px 100%,
+    0 calc(100% - 12px)
+  );
+}
+@media (max-width: 760px) {
+  .hero-intro {
+    gap: 14px;
+  }
+  .hero-photo {
+    width: 72px;
+    height: 72px;
+  }
+  .hero-intro .hero-lead {
+    padding-left: 12px;
+    font-size: clamp(17px, 5.2vw, 21px);
+  }
+}

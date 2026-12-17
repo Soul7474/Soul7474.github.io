@@ -23,7 +23,7 @@
     />
     <meta
       property="og:description"
-      content="Administración de sistemas, experiencia IT y mentalidad Blue Team. Proyectos, certificaciones de Cisco y Splunk y reconocimientos."
+      content="Administración de sistemas, experiencia IT y seguridad defensiva. Proyectos, certificaciones de Cisco y Splunk y reconocimientos."
     />
     <meta property="og:url" content="https://saulmartin.com/" />
     <meta property="og:site_name" content="Saúl Martín Sánchez" />
@@ -32,7 +32,7 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Saúl Martín Sánchez · Sistemas y ciberseguridad · Mentalidad Blue Team"
+      content="Saúl Martín Sánchez · Sistemas y ciberseguridad"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
@@ -41,7 +41,7 @@
     />
     <meta
       name="twitter:description"
-      content="Administración de sistemas, experiencia IT y mentalidad Blue Team."
+      content="Administración de sistemas, experiencia IT y seguridad defensiva."
     />
     <meta name="twitter:image" content="https://saulmartin.com/og-image.jpg" />
     <link rel="canonical" href="https://saulmartin.com/" />
@@ -53,7 +53,7 @@
         "url": "https://saulmartin.com/",
         "image": "https://saulmartin.com/og-image.jpg",
         "jobTitle": "Administrador de sistemas",
-        "description": "Administrador de sistemas y estudiante de ASIR en Valencia, orientado a la ciberseguridad defensiva (Blue Team).",
+        "description": "Administrador de sistemas y estudiante de ASIR en Valencia, orientado a la ciberseguridad defensiva.",
         "email": "mailto:saulmartin.snz@gmail.com",
         "address": {
           "@type": "PostalAddress",
@@ -103,16 +103,16 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="templatemo-prism-flux.css?v=20261217k" />
-    <link rel="stylesheet" href="edgerunner-theme.css?v=20261217k" />
-    <link rel="stylesheet" href="chapter-variations.css?v=20261217k" />
-    <link rel="stylesheet" href="terminal.css?v=20261217k" />
-    <link rel="stylesheet" href="practicas.css?v=20261217k" />
-    <link rel="stylesheet" href="visual.css?v=20261217k" />
-    <script src="templatemo-prism-scripts.js?v=20261217k" defer></script>
-    <script src="portfolio-effects.js?v=20261217k" defer></script>
-    <script src="terminal.js?v=20261217k" defer></script>
-    <script src="practicas.js?v=20261217k" defer></script>
+    <link rel="stylesheet" href="templatemo-prism-flux.css?v=20261217n" />
+    <link rel="stylesheet" href="edgerunner-theme.css?v=20261217n" />
+    <link rel="stylesheet" href="chapter-variations.css?v=20261217n" />
+    <link rel="stylesheet" href="terminal.css?v=20261217n" />
+    <link rel="stylesheet" href="practicas.css?v=20261217n" />
+    <link rel="stylesheet" href="visual.css?v=20261217n" />
+    <script src="templatemo-prism-scripts.js?v=20261217n" defer></script>
+    <script src="portfolio-effects.js?v=20261217n" defer></script>
+    <script src="terminal.js?v=20261217n" defer></script>
+    <script src="practicas.js?v=20261217n" defer></script>
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -250,9 +250,18 @@
               ></span
             >
           </h1>
-          <p class="hero-lead">
-            Sistemas en la práctica.<br />Mentalidad Blue Team.
-          </p>
+          <div class="hero-intro">
+            <img
+              class="hero-photo"
+              src="images/saul-martin.webp"
+              alt="Saúl Martín Sánchez"
+              width="288"
+              height="288"
+            />
+            <p class="hero-lead">
+              Sistemas en la práctica.<br />Seguridad en cada paso.
+            </p>
+          </div>
           <p class="hero-description">
             Administrador de sistemas y estudiante de ASIR en Valencia, con el
             foco en la seguridad defensiva y el análisis de eventos.
@@ -301,10 +310,10 @@
             <div class="globe-halo" aria-hidden="true"></div>
             <div class="globe-orbit" aria-hidden="true"></div>
             <div class="radar-core" aria-live="polite">
-              <span class="core-index mono">04 / SEGURIDAD</span
-              ><strong id="focusTitle">Blue<br />Team<span>.</span></strong
+              <span class="core-index mono">01 / SISTEMAS</span
+              ><strong id="focusTitle">Sys <br />Admin<span>.</span></strong
               ><span class="core-caption" id="focusCaption"
-                >OBSERVAR · ENTENDER · PROTEGER</span
+                >SERVIDORES · BACKUPS · MANTENIMIENTO</span
               >
             </div>
             <div
@@ -316,7 +325,7 @@
                 class="radar-node node-systems"
                 type="button"
                 data-focus="systems"
-                aria-pressed="false"
+                aria-pressed="true"
               >
                 <span>01</span> Sistemas
               </button>
@@ -340,9 +349,9 @@
                 class="radar-node node-security"
                 type="button"
                 data-focus="security"
-                aria-pressed="true"
+                aria-pressed="false"
               >
-                <span>04</span> Blue Team
+                <span>04</span> Seguridad
               </button>
             </div>
             
@@ -350,8 +359,8 @@
           <div class="focus-detail">
             <span class="focus-detail-indicator" aria-hidden="true"></span>
             <p id="focusDescription">
-              Microsoft Defender y Entra ID en el trabajo. Wazuh, Suricata y
-              Splunk en mi formación, siempre desde la defensa.
+              Windows Server, Acronis y NAS QNAP y Buffalo en SolveIT. Active
+              Directory, Linux y Docker en mis prácticas de ASIR.
             </p>
           </div>
           <p class="focus-hint mono">
@@ -368,13 +377,13 @@
         <div class="ribbon-track">
           <div class="ribbon-group">
             <span>SYSADMIN</span><i aria-hidden="true">✳</i
-            ><span>BLUE TEAM</span><i aria-hidden="true">✳</i
+            ><span>REDES & CLOUD</span><i aria-hidden="true">✳</i
             ><span>VALENCIA, ES</span><i aria-hidden="true">✳</i
             ><span>SISTEMAS & CIBERSEGURIDAD</span><i aria-hidden="true">✳</i>
           </div>
           <div class="ribbon-group">
             <span>SYSADMIN</span><i aria-hidden="true">✳</i
-            ><span>BLUE TEAM</span><i aria-hidden="true">✳</i
+            ><span>REDES & CLOUD</span><i aria-hidden="true">✳</i
             ><span>VALENCIA, ES</span><i aria-hidden="true">✳</i
             ><span>SISTEMAS & CIBERSEGURIDAD</span><i aria-hidden="true">✳</i>
           </div>
@@ -909,7 +918,7 @@
                 </svg>
                 </div>
                 <div class="case-copy">
-                  <p class="case-area">Blue Team</p>
+                  <p class="case-area">Detección</p>
                   <h4>Detección de amenazas con Wazuh</h4>
                   <p>Equipos Windows y Linux vigilados desde un solo sitio: red, archivos y malware.</p>
                   <p class="case-result"><svg class="ico" aria-hidden="true"><use href="#i-badge" /></svg><span>Las alertas llegan a una única consola.</span></p>

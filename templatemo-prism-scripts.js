@@ -293,7 +293,7 @@ const focusAreas = {
   },
   security: {
     index: "04 / SEGURIDAD",
-    title: ["Blue", "Team"],
+    title: ["Seguridad"],
     caption: "OBSERVAR · ENTENDER · PROTEGER",
     description:
       "Microsoft Defender y Entra ID en el trabajo. Wazuh, Suricata y Splunk en mi formación, siempre desde la defensa.",
@@ -308,7 +308,7 @@ function selectFocus(button) {
   const title = document.querySelector("#focusTitle");
   title.replaceChildren();
   area.title.forEach((line, index) => {
-    if (index) title.append(document.createElement("br"));
+    if (index) title.append(" ", document.createElement("br"));
     title.append(document.createTextNode(line));
   });
   const dot = document.createElement("span");
