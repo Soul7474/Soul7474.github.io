@@ -103,15 +103,15 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="templatemo-prism-flux.css?v=20261217e" />
-    <link rel="stylesheet" href="edgerunner-theme.css?v=20261217e" />
-    <link rel="stylesheet" href="chapter-variations.css?v=20261217e" />
-    <link rel="stylesheet" href="terminal.css?v=20261217e" />
-    <link rel="stylesheet" href="practicas.css?v=20261217e" />
-    <script src="templatemo-prism-scripts.js?v=20261217e" defer></script>
-    <script src="portfolio-effects.js?v=20261217e" defer></script>
-    <script src="terminal.js?v=20261217e" defer></script>
-    <script src="practicas.js?v=20261217e" defer></script>
+    <link rel="stylesheet" href="templatemo-prism-flux.css?v=20261217h" />
+    <link rel="stylesheet" href="edgerunner-theme.css?v=20261217h" />
+    <link rel="stylesheet" href="chapter-variations.css?v=20261217h" />
+    <link rel="stylesheet" href="terminal.css?v=20261217h" />
+    <link rel="stylesheet" href="practicas.css?v=20261217h" />
+    <script src="templatemo-prism-scripts.js?v=20261217h" defer></script>
+    <script src="portfolio-effects.js?v=20261217h" defer></script>
+    <script src="terminal.js?v=20261217h" defer></script>
+    <script src="practicas.js?v=20261217h" defer></script>
   </head>
   <body>
     <div class="urban-scene" aria-hidden="true">
@@ -824,12 +824,132 @@
           <div class="labs" id="practicas">
             <div class="labs-heading">
               <p class="eyebrow">PRÁCTICAS DE ASIR</p>
-              <h3>Laboratorio por tecnología</h3>
+              <h3>Lo que sé montar y defender</h3>
               <p>
-                80 prácticas realizadas durante mi formación. Abre una tecnología para
-                ver qué he hecho con ella.
+                Estos seis casos resumen mi trabajo de laboratorio. Debajo está
+                la lista completa, con el escenario, lo que hice y cómo lo
+                comprobé.
               </p>
             </div>
+            <div class="cases">
+              <article class="case-card case-lead">
+                <div class="case-copy">
+                  <p class="case-area">Redes y seguridad</p>
+                  <h4>Red de empresa segmentada con pfSense</h4>
+                  <p>Una empresa necesita publicar servicios en Internet sin poner en riesgo su red interna, y que su equipo pueda trabajar desde fuera.</p>
+                  <p>Separé la red en zonas, publiqué los servicios desde la DMZ y monté dos tipos de VPN. Una de ellas usa las mismas cuentas del dominio, a través de RADIUS.</p>
+                  <p class="case-result"><strong>Resultado.</strong> Los servicios se ven desde fuera, la DMZ no alcanza la red interna y Suricata avisa de los escaneos.</p>
+                  <a class="text-link" href="#pfsense">Ver las 9 prácticas de pfSense</a>
+                </div>
+                <svg class="case-diagram" viewBox="0 0 340 330" role="img" aria-labelledby="redTitulo">
+                  <title id="redTitulo">Esquema: Internet y los usuarios de la VPN llegan a pfSense, que separa la red interna, la DMZ y la red del SIEM.</title>
+                  <g class="d-line">
+                    <path d="M92 52V106M248 52V106M170 180V214M58 240V214H282V240M170 214V240" />
+                  </g>
+                  <g class="d-box">
+                    <rect x="32" y="10" width="120" height="42" />
+                    <rect x="188" y="10" width="120" height="42" />
+                    <rect x="6" y="240" width="104" height="80" />
+                    <rect x="118" y="240" width="104" height="80" />
+                    <rect x="230" y="240" width="104" height="80" />
+                  </g>
+                  <rect class="d-core" x="32" y="106" width="276" height="74" />
+                  <g class="d-name">
+                    <text x="92" y="36">Internet</text>
+                    <text x="248" y="36">Acceso VPN</text>
+                    <text x="58" y="266">LAN</text>
+                    <text x="170" y="266">DMZ</text>
+                    <text x="282" y="266">SIEM</text>
+                  </g>
+                  <text class="d-title" x="170" y="140">pfSense</text>
+                  <text class="d-sub" x="170" y="163">Firewall, NAT y Suricata</text>
+                  <g class="d-note">
+                    <text x="58" y="287">Active Directory</text>
+                    <text x="58" y="304">y clientes</text>
+                    <text x="170" y="287">Servicios web,</text>
+                    <text x="170" y="304">SSH y FTP</text>
+                    <text x="282" y="287">Servidor</text>
+                    <text x="282" y="304">Wazuh</text>
+                  </g>
+                </svg>
+              </article>
+              <article class="case-card">
+                <div class="case-copy">
+                  <p class="case-area">Blue Team</p>
+                  <h4>Detección de amenazas con Wazuh</h4>
+                  <p>Vigilar equipos Windows y Linux desde un solo sitio, en lugar de revisar cada uno por separado.</p>
+                  <p>Instalé el servidor y los agentes, y sumé detección de red, control de cambios en archivos y análisis de malware.</p>
+                <ol class="case-flow" aria-label="Recorrido">
+                  <li>Equipos Windows y Linux</li>
+                  <li>Suricata, YARA y VirusTotal</li>
+                  <li>Consola de Wazuh</li>
+                </ol>
+                  <p class="case-result"><strong>Resultado.</strong> Las alertas de red y los cambios en archivos llegan a una única consola.</p>
+                  <a class="text-link" href="#wazuh">Ver las 7 prácticas de Wazuh</a>
+                </div>
+              </article>
+              <article class="case-card">
+                <div class="case-copy">
+                  <p class="case-area">Continuidad</p>
+                  <h4>Copias que resisten un ransomware</h4>
+                  <p>Si un atacante consigue la cuenta de administrador, lo primero que intentará borrar son las copias.</p>
+                  <p>Guardé las copias cifradas de un Linux y un Windows en un almacenamiento con bloqueo de objetos, y simulé el ataque.</p>
+                <ol class="case-flow" aria-label="Recorrido">
+                  <li>Servidor Linux y equipo Windows</li>
+                  <li>Kopia, cifrado en origen</li>
+                  <li>MinIO con bloqueo</li>
+                </ol>
+                  <p class="case-result"><strong>Resultado.</strong> El borrado falla incluso con la cuenta de administrador y los datos se restauran íntegros.</p>
+                  <a class="text-link" href="#docker">Ver las prácticas de Docker</a>
+                </div>
+              </article>
+              <article class="case-card">
+                <div class="case-copy">
+                  <p class="case-area">Sistemas</p>
+                  <h4>Dominio de empresa con Active Directory</h4>
+                  <p>Una empresa con varios departamentos, donde cada persona debe acceder solo a lo que le corresponde.</p>
+                  <p>Creé el dominio desde cero, los usuarios y los grupos con PowerShell, y los servicios DHCP y DNS que lo sostienen.</p>
+                <ol class="case-flow" aria-label="Recorrido">
+                  <li>Windows Server 2025</li>
+                  <li>Grupos por departamento</li>
+                  <li>Carpetas con permisos</li>
+                </ol>
+                  <p class="case-result"><strong>Resultado.</strong> Los permisos dependen del grupo, así que dar de alta o mover a alguien no obliga a tocar carpetas.</p>
+                  <a class="text-link" href="#powershell">Ver las prácticas de PowerShell</a>
+                </div>
+              </article>
+              <article class="case-card">
+                <div class="case-copy">
+                  <p class="case-area">Accesos</p>
+                  <h4>Acceso SSH centralizado con Teleport</h4>
+                  <p>Muchos servidores con el SSH abierto y claves repartidas son difíciles de controlar.</p>
+                  <p>Monté un bastión con doble factor por el que pasan todas las sesiones, y uní los servidores con tokens de un solo uso.</p>
+                <ol class="case-flow" aria-label="Recorrido">
+                  <li>Administrador con doble factor</li>
+                  <li>Teleport</li>
+                  <li>Servidores</li>
+                </ol>
+                  <p class="case-result"><strong>Resultado.</strong> Cada acceso queda registrado y los servidores no necesitan puertos abiertos.</p>
+                  <a class="text-link" href="#docker">Ver las prácticas de Docker</a>
+                </div>
+              </article>
+              <article class="case-card">
+                <div class="case-copy">
+                  <p class="case-area">Cloud</p>
+                  <h4>Aplicaciones web en AWS</h4>
+                  <p>Publicar varias aplicaciones en un mismo servidor de la nube sin abrir un puerto para cada una.</p>
+                  <p>Desplegué WordPress y Moodle en contenedores, conectados por una red interna a un único proxy con certificados.</p>
+                <ol class="case-flow" aria-label="Recorrido">
+                  <li>Internet</li>
+                  <li>Nginx Proxy Manager</li>
+                  <li>WordPress y Moodle</li>
+                </ol>
+                  <p class="case-result"><strong>Resultado.</strong> Todo se sirve por HTTPS y las aplicaciones solo son accesibles a través del proxy.</p>
+                  <a class="text-link" href="#aws">Ver las 10 prácticas de AWS</a>
+                </div>
+              </article>
+            </div>
+            <h4 class="labs-all" id="todas-las-practicas">Las 80 prácticas, por tecnología</h4>
             <div class="lab-search" hidden>
               <label for="labSearch">Buscar en las prácticas</label>
               <input
@@ -842,7 +962,7 @@
               <p class="lab-status" role="status"></p>
             </div>
             <div class="labs-list">
-              <details class="lab-group">
+              <details class="lab-group" id="windows-server">
                 <summary>
                   <span class="lab-name">Windows Server</span>
                   <span class="lab-summary">Dominio, DHCP, DNS y enrutamiento en Windows Server 2025.</span>
@@ -859,29 +979,136 @@
                   </ul>
                   <ul class="lab-items">
                     <li>
-                      <strong>Windows Server 2025 Core y Windows 11</strong>
-                      <span>Instalación y preparación de los dos sistemas en máquinas virtuales.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Windows Server 2025 Core y Windows 11</strong>
+                          <span>Instalación y preparación de los dos sistemas en máquinas virtuales.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Dos máquinas virtuales en VirtualBox: un servidor sin escritorio y un puesto de trabajo.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Instalé Windows Server 2025 en modo Core, administrado solo por consola.</li>
+                              <li>Configuré la red, el nombre del servidor y la administración remota.</li>
+                              <li>Preparé el cliente Windows 11 con las Guest Additions.</li>
+                            </ul>
+                          </div>
+                          <p class="lab-tech">Windows Server 2025 Core, Windows 11, VirtualBox</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Dominio Active Directory</strong>
-                      <span>Promoción del servidor a controlador de dominio y unión de un cliente Windows 11.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Dominio Active Directory</strong>
+                          <span>Promoción del servidor a controlador de dominio y unión de un cliente Windows 11.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Un servidor con dos adaptadores de red y un cliente Windows 11, partiendo de cero.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Instalé el rol AD DS y creé un bosque nuevo con PowerShell.</li>
+                              <li>Creé las cuentas de administración del dominio.</li>
+                              <li>Uní el cliente Windows 11 al dominio con una de esas cuentas.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>El cliente aparece en el directorio al consultarlo con Get-ADComputer.</p>
+                          </div>
+                          <p class="lab-tech">AD DS, DNS, PowerShell, Windows 11</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Router con RRAS</strong>
-                      <span>Salida a Internet para la red interna mediante NAT.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Router con RRAS</strong>
+                          <span>Salida a Internet para la red interna mediante NAT.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Un Windows Server con una interfaz interna y otra externa, que hace de puerta de enlace de los clientes.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Instalé el rol de acceso remoto y habilité RRAS.</li>
+                              <li>Activé NAT en la interfaz externa y definí la interna como red privada.</li>
+                              <li>Configuré los clientes para salir a través del servidor.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Varios equipos navegan compartiendo la misma IP externa.</p>
+                          </div>
+                          <p class="lab-tech">RRAS, NAT, enrutamiento</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Servidor DHCP</strong>
-                      <span>Reparto de direcciones IP y reserva fija para un cliente.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Servidor DHCP</strong>
+                          <span>Reparto de direcciones IP y reserva fija para un cliente.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Red con dominio en la que el servidor reparte la configuración a todos los equipos.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Creé el ámbito con su rango, puerta de enlace, DNS y nombre de dominio.</li>
+                              <li>Separé el rango dinámico, pensado para equipos fuera del dominio.</li>
+                              <li>Reservé una dirección fija para un cliente según su MAC.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>El equipo reservado recibe siempre la misma IP y el resto, una del rango.</p>
+                          </div>
+                          <p class="lab-tech">DHCP, reservas por MAC, Active Directory</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Servidor DNS</strong>
-                      <span>Zona DNS propia y bloqueo de dominios concretos.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Servidor DNS</strong>
+                          <span>Zona DNS propia y bloqueo de dominios concretos.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Servidor DNS interno que resuelve un dominio propio y aplica restricciones.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Creé la zona de búsqueda directa y el registro del servidor.</li>
+                              <li>Configuré el DNS para impedir la resolución de dos dominios concretos.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>El dominio propio resuelve y los dominios restringidos no.</p>
+                          </div>
+                          <p class="lab-tech">DNS, zonas directas, control de acceso</p>
+                        </div>
+                      </details>
                     </li>
                   </ul>
                 </div>
               </details>
-              <details class="lab-group">
+              <details class="lab-group" id="powershell">
                 <summary>
                   <span class="lab-name">PowerShell</span>
                   <span class="lab-summary">Administración y automatización desde la consola.</span>
@@ -897,25 +1124,113 @@
                   </ul>
                   <ul class="lab-items">
                     <li>
-                      <strong>Estructura de empresa en Active Directory</strong>
-                      <span>Unidades organizativas, usuarios y grupos, con permisos por departamento.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Estructura de empresa en Active Directory</strong>
+                          <span>Unidades organizativas, usuarios y grupos, con permisos por departamento.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Una empresa con departamentos de administración, técnico y recursos humanos.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Creé la jerarquía de unidades organizativas y los usuarios con una convención de nombres.</li>
+                              <li>Organicé los usuarios en grupos de seguridad.</li>
+                              <li>Compartí una carpeta por departamento y di los permisos a grupos, nunca a personas sueltas.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Cada usuario abre solo las carpetas de su departamento.</p>
+                          </div>
+                          <p class="lab-tech">PowerShell, Active Directory, NTFS</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Windows Server Core por SSH</strong>
-                      <span>Administración remota de un servidor sin escritorio.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Windows Server Core por SSH</strong>
+                          <span>Administración remota de un servidor sin escritorio.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Un servidor sin interfaz gráfica que se administra desde Linux y desde Windows.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Instalé OpenSSH Server con PowerShell y lo dejé en arranque automático.</li>
+                              <li>Abrí en el firewall el puerto necesario.</li>
+                              <li>Comprobé antes la conectividad entre todos los equipos.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Ejecuto comandos en el servidor desde Ubuntu Server y desde Windows 11.</p>
+                          </div>
+                          <p class="lab-tech">OpenSSH, PowerShell, Firewall de Windows</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Volúmenes redundantes</strong>
-                      <span>Storage Pools con distintos niveles de protección frente a fallos de disco.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Volúmenes redundantes</strong>
+                          <span>Storage Pools con distintos niveles de protección frente a fallos de disco.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Un servidor con varios discos sin formato sobre el que comparar niveles de protección.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Agrupé los discos en un Storage Pool.</li>
+                              <li>Creé volúmenes Simple, Mirror y Parity, equivalentes a RAID 0, 1 y 5.</li>
+                              <li>Repetí toda la creación usando solo PowerShell.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Comparación de rendimiento y tolerancia a fallos de cada configuración.</p>
+                          </div>
+                          <p class="lab-tech">Storage Spaces, RAID 0, 1 y 5, PowerShell</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Copias de seguridad diarias</strong>
-                      <span>Copia programada de los datos a un volumen RAID 5 en red.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Copias de seguridad diarias</strong>
+                          <span>Copia programada de los datos a un volumen RAID 5 en red.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Un servidor que guarda sus datos cada día en otro equipo, fuera del dominio.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Creé en el equipo de destino un volumen con paridad y lo compartí con permisos ajustados.</li>
+                              <li>Escribí el script que conecta la unidad de red y copia los datos.</li>
+                              <li>Programé la tarea para que se ejecute a diario.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>La copia funciona tanto a mano como programada, y los archivos llegan al RAID 5.</p>
+                          </div>
+                          <p class="lab-tech">PowerShell, tareas programadas, Storage Spaces</p>
+                        </div>
+                      </details>
                     </li>
                   </ul>
                 </div>
               </details>
-              <details class="lab-group">
+              <details class="lab-group" id="linux">
                 <summary>
                   <span class="lab-name">Linux y redes</span>
                   <span class="lab-summary">Servicios de red, redundancia y copias de seguridad.</span>
@@ -932,49 +1247,268 @@
                   </ul>
                   <ul class="lab-items">
                     <li>
-                      <strong>DHCP con DNS dinámico</strong>
-                      <span>El DNS se actualiza solo cuando cambia la IP de un equipo.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>DHCP con DNS dinámico</strong>
+                          <span>El DNS se actualiza solo cuando cambia la IP de un equipo.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Ubuntu Server como servidor de red, con clientes Windows y Ubuntu Desktop.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Configuré DHCP con rango, máscara, puerta de enlace y DNS.</li>
+                              <li>Preparé una zona DNS con actualización dinámica.</li>
+                              <li>Integré los dos servicios para que cada cliente se registre solo.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Los equipos se encuentran por su nombre sin crear registros a mano.</p>
+                          </div>
+                          <p class="lab-tech">DHCP, Bind9, DDNS</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>NAT con nftables</strong>
-                      <span>Salida a Internet para una red privada a través de Ubuntu Server.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>NAT con nftables</strong>
+                          <span>Salida a Internet para una red privada a través de Ubuntu Server.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Un Ubuntu Server con una interfaz pública y otra privada, usado como router.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Habilité el reenvío de paquetes.</li>
+                              <li>Escribí la regla SNAT con nftables y la dejé persistente tras reiniciar.</li>
+                              <li>Amplié el montaje con DNAT para publicar un servidor web situado en una DMZ.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Tráfico comprobado con ping, traceroute y captura de paquetes.</p>
+                          </div>
+                          <p class="lab-tech">nftables, SNAT, DNAT, tcpdump</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>DHCP para dos VLAN</strong>
-                      <span>Ubuntu Server como puerta de enlace de dos redes separadas.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>DHCP para dos VLAN</strong>
+                          <span>Ubuntu Server como puerta de enlace de dos redes separadas.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Dos redes separadas que comparten servidor, dominio y salida a Internet.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Definí un ámbito DHCP por red y una regla de salida para cada una.</li>
+                              <li>Adapté la sincronización horaria y las zonas DNS directa e inversa.</li>
+                              <li>Mantuve el dominio funcionando en las dos redes.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Los usuarios del dominio inician sesión desde cualquiera de las dos redes.</p>
+                          </div>
+                          <p class="lab-tech">ISC DHCP, nftables, netplan, chrony</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Proxy Squid</strong>
-                      <span>Autenticación de usuarios y bloqueo de páginas web.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Proxy Squid</strong>
+                          <span>Autenticación de usuarios y bloqueo de páginas web.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Proxy en Ubuntu Server para controlar la navegación de clientes Windows y Linux.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Creé listas de acceso para bloquear páginas concretas.</li>
+                              <li>Añadí autenticación, de modo que un usuario autorizado sí puede entrar.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Las páginas están bloqueadas por defecto y se abren al autenticarse.</p>
+                          </div>
+                          <p class="lab-tech">Squid, ACL, autenticación</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Pi-hole</strong>
-                      <span>Filtrado de publicidad y rastreadores por DNS en toda la red.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Pi-hole</strong>
+                          <span>Filtrado de publicidad y rastreadores por DNS en toda la red.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Un servidor dedicado que hace de DNS para todos los equipos de la red.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Le asigné una dirección fija desde el DHCP principal.</li>
+                              <li>Instalé Pi-hole, cargué las listas de bloqueo y lo puse como DNS de la red.</li>
+                              <li>Resolví problemas de permisos y de base de datos propios de la versión 6.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Los dominios legítimos resuelven y los de publicidad quedan bloqueados.</p>
+                          </div>
+                          <p class="lab-tech">Pi-hole 6, DNS, DHCP</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Apache Guacamole</strong>
-                      <span>Acceso remoto por SSH y RDP desde el navegador.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Apache Guacamole</strong>
+                          <span>Acceso remoto por SSH y RDP desde el navegador.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Un punto de entrada único para administrar equipos Linux y Windows sin instalar clientes.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Desplegué Guacamole con un usuario de servicio dedicado y privilegios mínimos.</li>
+                              <li>Creé una conexión SSH y otra RDP a equipos distintos.</li>
+                              <li>Habilité XRDP en Ubuntu Desktop para entrar también a su escritorio.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Sesiones estables por consola y por escritorio desde el navegador.</p>
+                          </div>
+                          <p class="lab-tech">Apache Guacamole, SSH, RDP, XRDP</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Debian con RAID 1</strong>
-                      <span>RAID por software y recuperación tras el fallo de un disco.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Debian con RAID 1</strong>
+                          <span>RAID por software y recuperación tras el fallo de un disco.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Un Debian instalado sobre dos discos en espejo, con un fallo provocado.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Instalé el sistema en RAID 1 con el arranque en ambos discos.</li>
+                              <li>Marqué un disco como fallido y lo retiré.</li>
+                              <li>Preparé un disco nuevo, lo añadí y reconstruí el conjunto.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Seguimiento del estado del RAID durante el fallo y la reconstrucción.</p>
+                          </div>
+                          <p class="lab-tech">Debian, mdadm, RAID 1, GRUB</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Copias con Déjà Dup y Samba</strong>
-                      <span>Copias de Ubuntu Desktop en carpetas compartidas de Linux y Windows.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Copias con Déjà Dup y Samba</strong>
+                          <span>Copias de Ubuntu Desktop en carpetas compartidas de Linux y Windows.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Copias de un puesto Ubuntu hacia dos destinos con sistemas distintos.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Compartí una carpeta en Ubuntu Server y otra sobre RAID 5 en Windows 11.</li>
+                              <li>Creé un usuario con credenciales propias para las copias.</li>
+                              <li>Abrí en el firewall solo el servicio de Samba y copié la carpeta personal a ambos destinos.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Las copias se pueden consultar desde otro equipo de la red.</p>
+                          </div>
+                          <p class="lab-tech">Samba, Déjà Dup, RAID 5, UFW</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Copias con Duplicity</strong>
-                      <span>Copias cifradas y automáticas entre dos servidores.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Copias con Duplicity</strong>
+                          <span>Copias cifradas y automáticas entre dos servidores.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Dos servidores Ubuntu en los que uno guarda las copias cifradas del otro.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Conecté los servidores por SSH con clave.</li>
+                              <li>Creé copias completas e incrementales cifradas con GnuPG.</li>
+                              <li>Automaticé las copias diarias y semanales con un script Bash.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Una copia restaurada de prueba, para asegurar que sirve.</p>
+                          </div>
+                          <p class="lab-tech">Duplicity, GnuPG, SSH, Bash</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Clonezilla</strong>
-                      <span>Imagen de disco de un equipo remoto y su restauración.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Clonezilla</strong>
+                          <span>Imagen de disco de un equipo remoto y su restauración.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Recuperación completa de un equipo a partir de la imagen de su disco.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Creé la imagen del disco de un equipo remoto a través de SSH.</li>
+                              <li>Modifiqué el sistema original para simular cambios.</li>
+                              <li>Restauré la imagen.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Tras la restauración, el equipo vuelve a su estado original.</p>
+                          </div>
+                          <p class="lab-tech">Clonezilla, SSH, imágenes de disco</p>
+                        </div>
+                      </details>
                     </li>
                   </ul>
                 </div>
               </details>
-              <details class="lab-group">
+              <details class="lab-group" id="web-y-correo">
                 <summary>
                   <span class="lab-name">Web, correo y streaming</span>
                   <span class="lab-summary">Publicación de servicios en servidores propios.</span>
@@ -991,57 +1525,320 @@
                   </ul>
                   <ul class="lab-items">
                     <li>
-                      <strong>Servidor web Apache</strong>
-                      <span>Sitio propio accesible por nombre de dominio.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Servidor web Apache</strong>
+                          <span>Sitio propio accesible por nombre de dominio.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Sitio interno publicado en Ubuntu Server y accesible por su nombre.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Creé el directorio del sitio con su propietario y permisos.</li>
+                              <li>Configuré el host virtual y deshabilité el sitio por defecto.</li>
+                              <li>Añadí el registro en el DNS interno.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>El sitio abre por nombre desde los clientes y desde el equipo anfitrión.</p>
+                          </div>
+                          <p class="lab-tech">Apache, Bind9, hosts virtuales</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>HTTPS en Apache</strong>
-                      <span>Certificado autofirmado y redirección de HTTP a HTTPS.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>HTTPS en Apache</strong>
+                          <span>Certificado autofirmado y redirección de HTTP a HTTPS.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Continuación del sitio anterior, para que todo el tráfico viaje cifrado.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Generé un certificado RSA de 2048 bits con OpenSSL.</li>
+                              <li>Configuré el host virtual seguro.</li>
+                              <li>Redirigí las peticiones HTTP a HTTPS.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Configuración validada y todas las visitas terminan en HTTPS.</p>
+                          </div>
+                          <p class="lab-tech">Apache, OpenSSL, TLS</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Varios sitios en Apache</strong>
-                      <span>Dos dominios en un servidor, con acceso según la VLAN de origen.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Varios sitios en Apache</strong>
+                          <span>Dos dominios en un servidor, con acceso según la VLAN de origen.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Un servidor con dos sitios y dos redes que no deben ver lo mismo.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Creé un directorio y un host virtual por sitio.</li>
+                              <li>Añadí los nombres al DNS.</li>
+                              <li>Restringí el acceso a cada sitio según el rango de red.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Cada sitio responde solo a la red autorizada.</p>
+                          </div>
+                          <p class="lab-tech">Apache, Bind9, control de acceso por red</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>HTTPS en NGINX</strong>
-                      <span>Sitio cifrado y accesible desde la red pública del laboratorio.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>HTTPS en NGINX</strong>
+                          <span>Sitio cifrado y accesible desde la red pública del laboratorio.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Un Debian con una interfaz hacia la red pública y otra interna.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Creé el sitio en NGINX con su certificado.</li>
+                              <li>Añadí la redirección permanente de HTTP a HTTPS.</li>
+                              <li>Publiqué con DNAT la web y el almacenamiento de otro servidor interno.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Acceso desde la red pública a los recursos de los dos servidores.</p>
+                          </div>
+                          <p class="lab-tech">NGINX, OpenSSL, nftables, DNAT</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Proxy inverso con NGINX</strong>
-                      <span>Debian como intermediario delante del servidor web.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Proxy inverso con NGINX</strong>
+                          <span>Debian como intermediario delante del servidor web.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Un Debian recibe las visitas y las pasa al servidor web, que queda en la red interna.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Creé el sitio en Apache, dentro de la red interna.</li>
+                              <li>Configuré NGINX para reenviarle las peticiones.</li>
+                              <li>Habilité el enrutamiento y la salida a Internet con nftables.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>El sitio se abre a través del proxy, sin acceder al servidor final.</p>
+                          </div>
+                          <p class="lab-tech">NGINX, Apache, nftables</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Pila LAMP</strong>
-                      <span>Linux, Apache, MySQL y PHP, con conexiones remotas a la base de datos.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Pila LAMP</strong>
+                          <span>Linux, Apache, MySQL y PHP, con conexiones remotas a la base de datos.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Servidor web completo con una base de datos administrada desde otros equipos.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Instalé Apache, MySQL, PHP y phpMyAdmin.</li>
+                              <li>Configuré MySQL para aceptar conexiones de red.</li>
+                              <li>Creé un usuario con acceso local y remoto.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Conexión desde MySQL Shell, terminal de Ubuntu y DBeaver.</p>
+                          </div>
+                          <p class="lab-tech">Apache, MySQL, PHP, DBeaver</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Servidor FTPS</strong>
-                      <span>Transferencias de archivos protegidas con TLS.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Servidor FTPS</strong>
+                          <span>Transferencias de archivos protegidas con TLS.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Servidor de archivos en Ubuntu con conexiones cifradas.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Instalé VSFTPD y di permisos de escritura al usuario autorizado.</li>
+                              <li>Creé el certificado TLS.</li>
+                              <li>Abrí en el firewall los puertos de cada servicio y los del modo pasivo.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Conexión con FileZilla y comprobación del certificado presentado.</p>
+                          </div>
+                          <p class="lab-tech">VSFTPD, TLS, UFW, FileZilla</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Servidor de correo</strong>
-                      <span>Postfix y Dovecot, con acceso desde Roundcube y Thunderbird.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Servidor de correo</strong>
+                          <span>Postfix y Dovecot, con acceso desde Roundcube y Thunderbird.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Correo interno completo, desde el envío hasta la lectura en el navegador.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Configuré Postfix para el envío y Dovecot para autenticar y leer los buzones.</li>
+                              <li>Instalé Roundcube como correo web y Thunderbird en el cliente.</li>
+                              <li>Creé dos cuentas para probar el intercambio.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Los mensajes llegan y se sincronizan entre Thunderbird y Roundcube.</p>
+                          </div>
+                          <p class="lab-tech">Postfix, Dovecot, Roundcube, IMAP</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Zextras Carbonio</strong>
-                      <span>Plataforma de correo y colaboración.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Zextras Carbonio</strong>
+                          <span>Plataforma de correo y colaboración.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Suite de comunicación de empresa en un servidor dedicado.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Preparé la red y la resolución de nombres local con dnsmasq.</li>
+                              <li>Instalé PostgreSQL y Carbonio CE.</li>
+                              <li>Gestioné usuarios y dominios desde la plataforma.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Prueba de correo, tareas, contactos, chat y videollamadas.</p>
+                          </div>
+                          <p class="lab-tech">Carbonio CE, PostgreSQL, dnsmasq</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Mensajería XMPP</strong>
-                      <span>Chat propio para la red local con Ejabberd.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Mensajería XMPP</strong>
+                          <span>Chat propio para la red local con Ejabberd.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Chat interno que no depende de servicios externos.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Instalé y configuré Ejabberd en Ubuntu Server.</li>
+                              <li>Creé los usuarios.</li>
+                              <li>Conecté los clientes con Pidgin.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Conversación entre dos usuarios de la red.</p>
+                          </div>
+                          <p class="lab-tech">Ejabberd, XMPP, Pidgin</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Audio en streaming</strong>
-                      <span>Emisión por la red local con Icecast2.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Audio en streaming</strong>
+                          <span>Emisión por la red local con Icecast2.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Emisora de audio para los equipos de la red local.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Configuré Icecast2 en Ubuntu Server.</li>
+                              <li>Preparé el audio en formato Ogg y lo emití.</li>
+                              <li>Conecté los clientes a la dirección de la emisión.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Reproducción con varios clientes conectados a la vez.</p>
+                          </div>
+                          <p class="lab-tech">Icecast2, Ogg Vorbis, VLC</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Vídeo en streaming</strong>
-                      <span>Emisión en tiempo real con NGINX-RTMP y FFmpeg.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Vídeo en streaming</strong>
+                          <span>Emisión en tiempo real con NGINX-RTMP y FFmpeg.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Servidor de vídeo en directo montado sobre NGINX.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Configuré NGINX con el módulo RTMP.</li>
+                              <li>Preparé el vídeo y lo emití hacia el servidor con FFmpeg.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Emisión de vídeo en funcionamiento desde el servidor propio.</p>
+                          </div>
+                          <p class="lab-tech">NGINX-RTMP, FFmpeg</p>
+                        </div>
+                      </details>
                     </li>
                   </ul>
                 </div>
               </details>
-              <details class="lab-group">
+              <details class="lab-group" id="identidades">
                 <summary>
                   <span class="lab-name">Samba AD y LDAP</span>
                   <span class="lab-summary">Identidades centralizadas para equipos Linux y Windows.</span>
@@ -1058,37 +1855,191 @@
                   </ul>
                   <ul class="lab-items">
                     <li>
-                      <strong>Controlador de dominio con Samba</strong>
-                      <span>Ubuntu Server como Active Directory para un cliente Windows 11.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Controlador de dominio con Samba</strong>
+                          <span>Ubuntu Server como Active Directory para un cliente Windows 11.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Un dominio compatible con Active Directory, pero sobre software libre.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Preparé el nombre, el DNS y la hora del servidor, de los que depende Kerberos.</li>
+                              <li>Creé el dominio con Samba y los primeros usuarios con samba-tool.</li>
+                              <li>Uní un Windows 11 y le di salida a Internet.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Tickets de Kerberos válidos e inicio de sesión en Windows con un usuario del dominio.</p>
+                          </div>
+                          <p class="lab-tech">Samba 4, Kerberos, Winbind, chrony</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Ubuntu Desktop en el dominio</strong>
-                      <span>Inicio de sesión en Linux con usuarios del dominio.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Ubuntu Desktop en el dominio</strong>
+                          <span>Inicio de sesión en Linux con usuarios del dominio.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Un puesto Linux que usa las mismas cuentas que los equipos Windows.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Sincronicé la hora con el servidor y configuré Kerberos y Winbind.</li>
+                              <li>Uní el equipo al dominio.</li>
+                              <li>Adapté PAM y NSS, y di privilegios de administración a la cuenta adecuada.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Los usuarios del dominio entran por consola y por entorno gráfico.</p>
+                          </div>
+                          <p class="lab-tech">Winbind, Kerberos, PAM, NSS</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Administración con RSAT</strong>
-                      <span>Gestión del dominio Samba con las herramientas de Microsoft.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Administración con RSAT</strong>
+                          <span>Gestión del dominio Samba con las herramientas de Microsoft.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Un servidor Linux administrado desde Windows con consolas gráficas.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Instalé RSAT en Windows 11.</li>
+                              <li>Creé registros DNS y la zona inversa.</li>
+                              <li>Creé una directiva que muestra un mensaje al iniciar sesión.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>La directiva se aplica y los nombres resuelven en ambos sentidos.</p>
+                          </div>
+                          <p class="lab-tech">RSAT, DNS, GPO</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Usuarios con samba-tool</strong>
-                      <span>Gestión por consola y acceso de usuarios del dominio al servidor.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Usuarios con samba-tool</strong>
+                          <span>Gestión por consola y acceso de usuarios del dominio al servidor.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Cuentas del dominio con acceso controlado al propio servidor Linux.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Creé un grupo con sus usuarios desde consola.</li>
+                              <li>Configuré Samba, PAM y NSS para autenticar en el servidor.</li>
+                              <li>Di permisos de administración solo a las cuentas autorizadas.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Inicio de sesión en Ubuntu Server con cuentas del dominio.</p>
+                          </div>
+                          <p class="lab-tech">samba-tool, PAM, NSS, sudo</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Carpeta compartida por GPO</strong>
-                      <span>Recurso tipo NAS asignado a los clientes de forma automática.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Carpeta compartida por GPO</strong>
+                          <span>Recurso tipo NAS asignado a los clientes de forma automática.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Almacenamiento común que aparece solo en el equipo de cada usuario.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Creé la carpeta con permisos para los usuarios del dominio.</li>
+                              <li>Declaré el recurso en Samba y ajusté los permisos desde Windows.</li>
+                              <li>Creé una directiva que asigna la unidad de red.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>La unidad aparece en los clientes y se abre desde Windows y desde Linux.</p>
+                          </div>
+                          <p class="lab-tech">Samba, GPO, smbclient</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>OpenLDAP</strong>
-                      <span>Directorio LDAP con inicio de sesión gráfico en Ubuntu Desktop.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>OpenLDAP</strong>
+                          <span>Directorio LDAP con inicio de sesión gráfico en Ubuntu Desktop.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Directorio central para iniciar sesión en equipos Linux.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Instalé OpenLDAP y creé una unidad organizativa, un grupo y un usuario.</li>
+                              <li>Practiqué consultas, modificaciones y bajas en el directorio.</li>
+                              <li>Configuré Ubuntu Desktop para autenticarse contra él.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Inicio de sesión gráfico con un usuario del directorio.</p>
+                          </div>
+                          <p class="lab-tech">OpenLDAP, PAM, Ubuntu Desktop</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>LDAP Account Manager</strong>
-                      <span>Administración del directorio desde una interfaz web.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>LDAP Account Manager</strong>
+                          <span>Administración del directorio desde una interfaz web.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>El organigrama de una empresa gestionado desde el navegador.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Instalé LDAP Account Manager y lo conecté al directorio.</li>
+                              <li>Creé dos departamentos con sus áreas y un usuario en cada una.</li>
+                              <li>Di permisos completos en el equipo cliente al grupo de Informática.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>El grupo de Informática puede administrar el equipo cliente.</p>
+                          </div>
+                          <p class="lab-tech">LAM, OpenLDAP, Apache, PHP</p>
+                        </div>
+                      </details>
                     </li>
                   </ul>
                 </div>
               </details>
-              <details class="lab-group">
+              <details class="lab-group" id="docker">
                 <summary>
                   <span class="lab-name">Docker</span>
                   <span class="lab-summary">Aplicaciones completas en contenedores.</span>
@@ -1105,73 +2056,424 @@
                   </ul>
                   <ul class="lab-items">
                     <li>
-                      <strong>Instalación de Docker</strong>
-                      <span>Servidor dedicado dentro de una DMZ.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Instalación de Docker</strong>
+                          <span>Servidor dedicado dentro de una DMZ.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Servidor de contenedores en la DMZ, accesible desde la red interna y la externa.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Configuré la red y el nombre de la máquina.</li>
+                              <li>Instalé Docker desde su repositorio oficial verificado con clave GPG.</li>
+                              <li>Creé un usuario que puede usar Docker sin ser administrador.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Contenedores de prueba ejecutados con el usuario nuevo.</p>
+                          </div>
+                          <p class="lab-tech">Docker CE, Ubuntu 24.04, netplan</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Docker Compose</strong>
-                      <span>Servicios definidos y levantados con un archivo YAML.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Docker Compose</strong>
+                          <span>Servicios definidos y levantados con un archivo YAML.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Primer servicio descrito por completo en un archivo.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Instalé Docker Compose.</li>
+                              <li>Escribí la definición del servicio y la página que publica.</li>
+                              <li>Lo levanté en segundo plano.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Respuesta del servidor comprobada desde las dos redes.</p>
+                          </div>
+                          <p class="lab-tech">Docker Compose, YAML, NGINX</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Apache con Dockerfile</strong>
-                      <span>Imagen propia para servir una página web.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Apache con Dockerfile</strong>
+                          <span>Imagen propia para servir una página web.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Un servidor web empaquetado en una imagen hecha a medida.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Escribí el Dockerfile a partir de la imagen oficial de Apache.</li>
+                              <li>Construí la imagen y publiqué el contenedor.</li>
+                              <li>Practiqué la gestión de imágenes y contenedores.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>La página abre desde la red interna y la externa.</p>
+                          </div>
+                          <p class="lab-tech">Dockerfile, Apache, imágenes propias</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>WordPress</strong>
-                      <span>Sitio web con su base de datos MySQL.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>WordPress</strong>
+                          <span>Sitio web con su base de datos MySQL.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Dos contenedores que trabajan juntos: la web y su base de datos.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Definí ambos servicios en un mismo archivo.</li>
+                              <li>Sustituí las credenciales de ejemplo por otras propias.</li>
+                              <li>Publiqué solo el puerto necesario y dejé la base de datos dentro.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>WordPress accesible desde la red interna y la externa.</p>
+                          </div>
+                          <p class="lab-tech">Docker Compose, WordPress, MySQL 8</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Proxy inverso con NGINX</strong>
-                      <span>Dos sitios web detrás de un único punto de entrada.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Proxy inverso con NGINX</strong>
+                          <span>Dos sitios web detrás de un único punto de entrada.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Dos sitios distintos servidos desde una sola dirección.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Cloné el repositorio de la práctica con Git.</li>
+                              <li>Configuré NGINX para repartir las visitas según el dominio.</li>
+                              <li>Construí una imagen para cada sitio.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Cada dominio muestra su web a través del proxy.</p>
+                          </div>
+                          <p class="lab-tech">NGINX, Docker Compose, Dockerfile, Git</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>LAMP</strong>
-                      <span>Aplicación PHP con registro e inicio de sesión de clientes.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>LAMP</strong>
+                          <span>Aplicación PHP con registro e inicio de sesión de clientes.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Aplicación para los clientes de un concesionario, con datos persistentes.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Definí los servicios y sus volúmenes.</li>
+                              <li>Creé la tabla de clientes en la base de datos.</li>
+                              <li>Desarrollé la página de registro y la de inicio de sesión.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Alta e inicio de sesión funcionando, con los datos visibles en phpMyAdmin.</p>
+                          </div>
+                          <p class="lab-tech">PHP, MySQL, Apache, phpMyAdmin</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>FTPS</strong>
-                      <span>Transferencia de archivos cifrada desde un contenedor.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>FTPS</strong>
+                          <span>Transferencia de archivos cifrada desde un contenedor.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Servicio de archivos cifrado para clientes Windows y Linux.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Generé el certificado.</li>
+                              <li>Separé en volúmenes los datos y los certificados.</li>
+                              <li>Añadí el nombre del servidor al DNS.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Conexión con FileZilla desde un equipo externo y desde Ubuntu.</p>
+                          </div>
+                          <p class="lab-tech">FTPS, TLS, Docker Compose, DNS</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>PostgreSQL y pgAdmin</strong>
-                      <span>Base de datos administrada por web y desde escritorio.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>PostgreSQL y pgAdmin</strong>
+                          <span>Base de datos administrada por web y desde escritorio.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Base de datos en contenedor, administrada desde otros equipos.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Definí los dos servicios con almacenamiento persistente.</li>
+                              <li>Creé un rol de acceso para los clientes.</li>
+                              <li>Añadí el nombre del panel al DNS.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Conexión remota desde otro equipo con pgAdmin.</p>
+                          </div>
+                          <p class="lab-tech">PostgreSQL, pgAdmin, roles</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Mailcow</strong>
-                      <span>Servidor de correo completo.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Mailcow</strong>
+                          <span>Servidor de correo completo.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Correo propio con panel de administración y buzones.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Cloné el proyecto y configuré la dirección y el nombre del servidor.</li>
+                              <li>Levanté los servicios y entré en el panel.</li>
+                              <li>Creé el dominio, los buzones y sus registros DNS.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Envío de correos entre dos cuentas.</p>
+                          </div>
+                          <p class="lab-tech">Mailcow, Postfix, Dovecot, SOGo</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Nextcloud</strong>
-                      <span>Nube privada de archivos.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Nextcloud</strong>
+                          <span>Nube privada de archivos.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Alternativa propia a los servicios de almacenamiento en la nube.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Definí Nextcloud y su base de datos.</li>
+                              <li>Configuré volúmenes y redes para conservar los datos.</li>
+                              <li>Completé la puesta en marcha y creé un usuario.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Acceso desde otro equipo con el usuario de prueba.</p>
+                          </div>
+                          <p class="lab-tech">Nextcloud, MariaDB, Docker Compose</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>OnlyOffice</strong>
-                      <span>Edición de documentos en línea integrada en Nextcloud.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>OnlyOffice</strong>
+                          <span>Edición de documentos en línea integrada en Nextcloud.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Archivos y edición de documentos en la misma plataforma.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Levanté Nextcloud, OnlyOffice y la base de datos.</li>
+                              <li>Conecté OnlyOffice con Nextcloud.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Documentos abiertos y editados desde el navegador.</p>
+                          </div>
+                          <p class="lab-tech">OnlyOffice, Nextcloud, Docker Compose</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Teleport</strong>
-                      <span>Acceso SSH centralizado, con doble factor y registro de actividad.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Teleport</strong>
+                          <span>Acceso SSH centralizado, con doble factor y registro de actividad.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Un bastión por el que pasa todo el acceso SSH a los servidores.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Desplegué Teleport y abrí solo los puertos necesarios.</li>
+                              <li>Creé el administrador con doble factor.</li>
+                              <li>Uní otro servidor con un token de un solo uso y la huella de la autoridad de certificación.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Sesiones desde la web y la consola, con su registro de actividad.</p>
+                          </div>
+                          <p class="lab-tech">Teleport, SSH, OTP, certificados</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Vaultwarden</strong>
-                      <span>Gestor de contraseñas propio, compatible con Bitwarden.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Vaultwarden</strong>
+                          <span>Gestor de contraseñas propio, compatible con Bitwarden.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Bóveda de contraseñas alojada en un servidor propio.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Generé un certificado válido para la dirección del servidor.</li>
+                              <li>Protegí el acceso al panel con un token cifrado con Argon2.</li>
+                              <li>Creé la primera cuenta, cerré el registro público y documenté la copia de seguridad.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Acceso por HTTPS, registro cerrado y datos recuperados al volver a entrar.</p>
+                          </div>
+                          <p class="lab-tech">Vaultwarden, OpenSSL, Argon2</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Odoo</strong>
-                      <span>ERP y CRM detrás de un proxy HTTPS.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Odoo</strong>
+                          <span>ERP y CRM detrás de un proxy HTTPS.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Software de gestión empresarial, corrigiendo su configuración inicial insegura.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Desplegué Odoo y PostgreSQL con credenciales separadas.</li>
+                              <li>Puse delante un NGINX con HTTPS.</li>
+                              <li>Cambié la contraseña maestra y cerré el gestor de bases de datos.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>El gestor de bases de datos no se puede abrir desde fuera.</p>
+                          </div>
+                          <p class="lab-tech">Odoo, PostgreSQL, NGINX</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>GLPI</strong>
-                      <span>Inventario automático de equipos y mesa de ayuda.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>GLPI</strong>
+                          <span>Inventario automático de equipos y mesa de ayuda.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Control de equipos e incidencias para un departamento de IT.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Desplegué GLPI y su base de datos detrás de un proxy con HTTPS.</li>
+                              <li>Cambié las credenciales por defecto y desactivé las cuentas de demostración.</li>
+                              <li>Instalé agentes en Ubuntu Server y Windows 11, validando el certificado.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Los dos equipos aparecen con su hardware y software.</p>
+                          </div>
+                          <p class="lab-tech">GLPI, GLPI-Agent, MariaDB, NGINX</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Copias inmutables con MinIO</strong>
-                      <span>Copias con Kopia que resisten un simulacro de ransomware.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Copias inmutables con MinIO</strong>
+                          <span>Copias con Kopia que resisten un simulacro de ransomware.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Copias de un servidor Linux y un equipo Windows en un mismo repositorio protegido.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Creé un depósito con bloqueo de objetos y credenciales de privilegio mínimo.</li>
+                              <li>Conecté Kopia en los dos equipos, con cifrado en origen y copias diarias.</li>
+                              <li>Simulé un ataque de ransomware e intenté destruir las copias.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>El borrado falla incluso con la cuenta de administrador y los datos se restauran íntegros.</p>
+                          </div>
+                          <p class="lab-tech">MinIO, Object Lock, Kopia, systemd</p>
+                        </div>
+                      </details>
                     </li>
                   </ul>
                 </div>
               </details>
-              <details class="lab-group">
+              <details class="lab-group" id="aws">
                 <summary>
                   <span class="lab-name">AWS</span>
                   <span class="lab-summary">Servidores y aplicaciones en la nube.</span>
@@ -1187,49 +2489,269 @@
                   </ul>
                   <ul class="lab-items">
                     <li>
-                      <strong>Ubuntu Server en EC2</strong>
-                      <span>Creación de la instancia y administración por SSH con clave.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Ubuntu Server en EC2</strong>
+                          <span>Creación de la instancia y administración por SSH con clave.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Primer servidor propio en la nube de Amazon.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Creé la instancia con su disco, su par de claves y su grupo de seguridad.</li>
+                              <li>Protegí el archivo de la clave y cambié el nombre del equipo.</li>
+                              <li>Apliqué las pautas de control de costes y protección contra el borrado accidental.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Instancia en ejecución y acceso por SSH con clave.</p>
+                          </div>
+                          <p class="lab-tech">EC2, Security Groups, SSH</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Usuarios SSH</strong>
-                      <span>Acceso individual con claves propias y sin contraseña.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Usuarios SSH</strong>
+                          <span>Acceso individual con claves propias y sin contraseña.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Un servidor al que cada persona entra con su propia clave.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Creé el usuario y un par de claves nuevo.</li>
+                              <li>Autoricé su clave pública con los permisos correctos.</li>
+                              <li>Reforcé la configuración de SSH.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>El usuario nuevo entra con su clave, sin contraseña.</p>
+                          </div>
+                          <p class="lab-tech">SSH, claves públicas, Linux</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Apache con Let's Encrypt</strong>
-                      <span>Sitio con certificado válido, renovación automática y dominio dinámico.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Apache con Let's Encrypt</strong>
+                          <span>Sitio con certificado válido, renovación automática y dominio dinámico.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Sitio público con dominio y certificado reconocido por los navegadores.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Configuré Apache y un dominio dinámico.</li>
+                              <li>Obtuve el certificado con Certbot y aseguré su renovación.</li>
+                              <li>Redirigí HTTP a HTTPS y añadí encabezados de seguridad.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Sitio accesible por HTTPS desde su dominio.</p>
+                          </div>
+                          <p class="lab-tech">Apache, Certbot, Let's Encrypt, No-IP</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>SFTP</strong>
-                      <span>Gestión de archivos desde FileZilla y Visual Studio Code.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>SFTP</strong>
+                          <span>Gestión de archivos desde FileZilla y Visual Studio Code.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Gestión de los archivos de una web sin abrir más puertos que SSH.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Configuré SFTP con autenticación por clave.</li>
+                              <li>Conecté FileZilla y Visual Studio Code.</li>
+                              <li>Ajusté los permisos de archivos y directorios.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Archivos del servidor modificados desde las dos herramientas.</p>
+                          </div>
+                          <p class="lab-tech">SFTP, SSH, FileZilla, VS Code</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>FTPS</strong>
-                      <span>Servidor vsftpd con cifrado TLS.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>FTPS</strong>
+                          <span>Servidor vsftpd con cifrado TLS.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Servidor FTP reforzado y accesible desde Internet.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Limité cada usuario a su directorio y definí quién puede entrar.</li>
+                              <li>Configuré el modo pasivo con la dirección pública.</li>
+                              <li>Activé TLS y ajusté el grupo de seguridad.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Conexiones cifradas con los usuarios autorizados.</p>
+                          </div>
+                          <p class="lab-tech">vsftpd, OpenSSL, Security Groups</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>MySQL</strong>
-                      <span>Base de datos remota conectada a una web en PHP.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>MySQL</strong>
+                          <span>Base de datos remota conectada a una web en PHP.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Base de datos en la nube conectada a una aplicación web.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Instalé y aseguré MySQL.</li>
+                              <li>Permití el acceso remoto en la base de datos y en el grupo de seguridad.</li>
+                              <li>Creé usuarios con sus permisos y un formulario PHP que guarda registros.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Los datos enviados desde la web se ven en DBeaver.</p>
+                          </div>
+                          <p class="lab-tech">MySQL, PHP, DBeaver, Security Groups</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Docker en AWS</strong>
-                      <span>Instancia con pocos recursos ajustada con memoria swap.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Docker en AWS</strong>
+                          <span>Instancia con pocos recursos ajustada con memoria swap.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Contenedores en una instancia pequeña, ajustada para no quedarse sin memoria.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Instalé Docker y Compose.</li>
+                              <li>Di acceso a Docker a un usuario sin privilegios de administrador.</li>
+                              <li>Configuré 2 GB de memoria de intercambio.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Contenedor NGINX de prueba en funcionamiento.</p>
+                          </div>
+                          <p class="lab-tech">Docker, EC2, swap</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>WordPress</strong>
-                      <span>Contenedor aislado detrás de NGINX con HTTPS.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>WordPress</strong>
+                          <span>Contenedor aislado detrás de NGINX con HTTPS.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>WordPress publicado en su propio subdominio y sin exposición directa.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Desplegué el contenedor accesible solo desde el propio servidor.</li>
+                              <li>Configuré NGINX como proxy y rechacé cualquier otro nombre.</li>
+                              <li>Activé HTTPS con Certbot.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>El sitio responde por HTTPS solo en su subdominio.</p>
+                          </div>
+                          <p class="lab-tech">WordPress, Docker, NGINX, Certbot</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Nginx Proxy Manager</strong>
-                      <span>Entrada única a varios servicios sin exponer sus puertos.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Nginx Proxy Manager</strong>
+                          <span>Entrada única a varios servicios sin exponer sus puertos.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Un único punto de entrada para todas las webs del servidor.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Creé una red de Docker compartida entre los servicios.</li>
+                              <li>Conecté una web de prueba y WordPress sin publicar sus puertos.</li>
+                              <li>Publiqué el panel de administración a través del propio proxy.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Todos los sitios se sirven por HTTPS a través del proxy.</p>
+                          </div>
+                          <p class="lab-tech">Nginx Proxy Manager, Docker, SSL</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Moodle</strong>
-                      <span>Plataforma educativa publicada por HTTPS a través del proxy.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Moodle</strong>
+                          <span>Plataforma educativa publicada por HTTPS a través del proxy.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Plataforma de formación añadida a la infraestructura anterior.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Desplegué Moodle sin puertos expuestos.</li>
+                              <li>Lo conecté a la red compartida de Docker.</li>
+                              <li>Creé su entrada en el proxy y le asigné un certificado.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Moodle accesible por HTTPS solo a través del proxy.</p>
+                          </div>
+                          <p class="lab-tech">Moodle, Docker, Let's Encrypt</p>
+                        </div>
+                      </details>
                     </li>
                   </ul>
                 </div>
               </details>
-              <details class="lab-group">
+              <details class="lab-group" id="pfsense">
                 <summary>
                   <span class="lab-name">pfSense</span>
                   <span class="lab-summary">Firewall, segmentación, VPN y detección de intrusos.</span>
@@ -1246,45 +2768,243 @@
                   </ul>
                   <ul class="lab-items">
                     <li>
-                      <strong>Instalación y primeras reglas</strong>
-                      <span>Firewall perimetral en una máquina virtual.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Instalación y primeras reglas</strong>
+                          <span>Firewall perimetral en una máquina virtual.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>El firewall del que depende el resto de la red del laboratorio.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Instalé pfSense y configuré sus redes y el DHCP.</li>
+                              <li>Creé las reglas de administración desde el exterior.</li>
+                              <li>Creé un administrador propio y desactivé la cuenta por defecto.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Panel accesible con el firewall activo.</p>
+                          </div>
+                          <p class="lab-tech">pfSense CE, reglas de firewall, DHCP</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>LAN y DMZ</strong>
-                      <span>Separación de los servicios internos y los públicos.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>LAN y DMZ</strong>
+                          <span>Separación de los servicios internos y los públicos.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Red de empresa dividida en una zona interna y otra para servicios públicos.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Configuré las interfaces de cada zona y reservé direcciones para los servidores.</li>
+                              <li>Puse un controlador de dominio Windows en la LAN y un Ubuntu Server en la DMZ.</li>
+                              <li>Registré el firewall en el DNS del dominio.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Conectividad y resolución de nombres verificadas.</p>
+                          </div>
+                          <p class="lab-tech">pfSense, Active Directory, DNS, DMZ</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>SNAT y DNAT</strong>
-                      <span>Publicación de servicios de la DMZ sin exponer la LAN.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>SNAT y DNAT</strong>
+                          <span>Publicación de servicios de la DMZ sin exponer la LAN.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Servicios web, SSH y FTP publicados desde la DMZ.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Creé las redirecciones desde el exterior y desde la LAN.</li>
+                              <li>Bloqueé el tráfico de la DMZ hacia la LAN.</li>
+                              <li>Permití que la DMZ salga a Internet.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Los servicios responden y la DMZ no alcanza la red interna.</p>
+                          </div>
+                          <p class="lab-tech">Port Forward, NAT, DMZ</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Proxy transparente con Squid</strong>
-                      <span>Filtrado de HTTP y HTTPS con certificados propios.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Proxy transparente con Squid</strong>
+                          <span>Filtrado de HTTP y HTTPS con certificados propios.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Inspección de la navegación, incluida la cifrada.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Creé una autoridad de certificación raíz y otra intermedia.</li>
+                              <li>Activé el proxy transparente y una lista de sitios que no se inspeccionan.</li>
+                              <li>Instalé el certificado en el cliente y bloqueé sitios.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Conexiones visibles en el monitor y certificado del proxy comprobado en el navegador.</p>
+                          </div>
+                          <p class="lab-tech">Squid, SSL Bump, CA propia</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>SquidGuard</strong>
-                      <span>Filtrado de la navegación por categorías.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>SquidGuard</strong>
+                          <span>Filtrado de la navegación por categorías.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Política de uso de Internet aplicada por tipo de contenido.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Instalé SquidGuard sobre el proxy anterior.</li>
+                              <li>Descargué una lista de categorías.</li>
+                              <li>Bloqueé redes sociales y acortadores de enlaces.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Los sitios de esas categorías dejan de ser accesibles.</p>
+                          </div>
+                          <p class="lab-tech">SquidGuard, listas de categorías</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>OpenVPN</strong>
-                      <span>Acceso remoto cifrado a la red interna.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>OpenVPN</strong>
+                          <span>Acceso remoto cifrado a la red interna.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Teletrabajo: administrar un servidor interno desde fuera de la red.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Creé la autoridad de certificación y el certificado del servidor.</li>
+                              <li>Configuré el servidor VPN, sus reglas y el usuario.</li>
+                              <li>Instalé y conecté el cliente.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Sesión de escritorio remoto con Windows Server a través de la VPN.</p>
+                          </div>
+                          <p class="lab-tech">OpenVPN, certificados, RDP</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>OpenVPN con RADIUS</strong>
-                      <span>VPN autenticada con los usuarios del dominio.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>OpenVPN con RADIUS</strong>
+                          <span>VPN autenticada con los usuarios del dominio.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>La misma VPN, pero con las cuentas que ya existen en la empresa.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Instalé NPS en Windows Server como servidor RADIUS.</li>
+                              <li>Creé un grupo de usuarios con permiso para conectarse.</li>
+                              <li>Conecté OpenVPN con RADIUS y ajusté el firewall.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Conexión con un usuario del dominio y acceso a los equipos internos.</p>
+                          </div>
+                          <p class="lab-tech">OpenVPN, NPS, RADIUS, Active Directory</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Suricata</strong>
-                      <span>Detección de accesos sospechosos y escaneos con reglas propias.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Suricata</strong>
+                          <span>Detección de accesos sospechosos y escaneos con reglas propias.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Detección de intrusos en la entrada de la red.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Instalé Suricata y cargué reglas de Emerging Threats y Snort.</li>
+                              <li>Escribí reglas propias para ping, HTTP, SSH, MySQL y escaneos.</li>
+                              <li>Añadí un vigilante que reinicia el servicio si cae.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Los escaneos con Nmap generan alertas en los registros.</p>
+                          </div>
+                          <p class="lab-tech">Suricata, Emerging Threats, Snort, Nmap</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>WireGuard</strong>
-                      <span>Acceso por VPN a la red aislada del SIEM.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>WireGuard</strong>
+                          <span>Acceso por VPN a la red aislada del SIEM.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Acceso al servidor de seguridad, situado en una red aislada.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Creé el túnel y sus reglas.</li>
+                              <li>Generé las claves del cliente y una clave precompartida.</li>
+                              <li>Limité el acceso a la dirección de ese cliente.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Conexión por SSH al SIEM a través del túnel.</p>
+                          </div>
+                          <p class="lab-tech">WireGuard, SSH, segmentación</p>
+                        </div>
+                      </details>
                     </li>
                   </ul>
                 </div>
               </details>
-              <details class="lab-group">
+              <details class="lab-group" id="wazuh">
                 <summary>
                   <span class="lab-name">Wazuh</span>
                   <span class="lab-summary">Monitorización y detección de amenazas con un SIEM.</span>
@@ -1300,32 +3020,178 @@
                   </ul>
                   <ul class="lab-items">
                     <li>
-                      <strong>Wazuh Manager</strong>
-                      <span>Instalación del servidor que centraliza los eventos de seguridad.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Wazuh Manager</strong>
+                          <span>Instalación del servidor que centraliza los eventos de seguridad.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>El servidor que recibe los eventos de todos los equipos, en su propia red.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Instalé Wazuh siguiendo la guía oficial.</li>
+                              <li>Activé la detección de vulnerabilidades en el propio servidor.</li>
+                            </ul>
+                          </div>
+                          <p class="lab-tech">Wazuh Manager, detección de vulnerabilidades</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Agente en Ubuntu Desktop</strong>
-                      <span>Envío de los eventos de un equipo Linux al SIEM.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Agente en Ubuntu Desktop</strong>
+                          <span>Envío de los eventos de un equipo Linux al SIEM.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Un puesto Linux vigilado desde el SIEM.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Instalé el agente y lo conecté al servidor.</li>
+                              <li>Configuré el envío de registros y eventos.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>El agente aparece conectado en el servidor.</p>
+                          </div>
+                          <p class="lab-tech">Wazuh Agent, Ubuntu Desktop, registros</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Agente en Windows 11</strong>
-                      <span>Integración de un puesto de trabajo Windows.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Agente en Windows 11</strong>
+                          <span>Integración de un puesto de trabajo Windows.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Un puesto Windows integrado en la misma consola.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Instalé el agente y lo registré en el servidor.</li>
+                              <li>Configuré el envío de eventos del sistema y de las aplicaciones.</li>
+                            </ul>
+                          </div>
+                          <p class="lab-tech">Wazuh Agent, Windows 11, Visor de eventos</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Suricata en Ubuntu Desktop</strong>
-                      <span>Alertas de red del equipo visibles en Wazuh.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Suricata en Ubuntu Desktop</strong>
+                          <span>Alertas de red del equipo visibles en Wazuh.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Detección de ataques de red en el propio equipo.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Instalé y configuré Suricata.</li>
+                              <li>Integré sus eventos con el agente de Wazuh.</li>
+                              <li>Generé actividad sospechosa, como escaneos de puertos.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Las alertas se ven en el panel de Wazuh.</p>
+                          </div>
+                          <p class="lab-tech">Suricata, Wazuh Agent, IDS</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Suricata en Windows 11</strong>
-                      <span>Detección de tráfico malicioso con reglas Emerging Threats.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Suricata en Windows 11</strong>
+                          <span>Detección de tráfico malicioso con reglas Emerging Threats.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>La misma detección llevada a un puesto Windows.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Instalé Npcap y Suricata.</li>
+                              <li>Cargué las reglas de Emerging Threats.</li>
+                              <li>Integré los eventos con el agente.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Las alertas de Windows llegan a la consola central.</p>
+                          </div>
+                          <p class="lab-tech">Suricata, Npcap, Emerging Threats</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Integridad de archivos y YARA</strong>
-                      <span>Aviso de cambios en archivos críticos y detección de malware.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Integridad de archivos y YARA</strong>
+                          <span>Aviso de cambios en archivos críticos y detección de malware.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Vigilancia de archivos sensibles en un equipo Linux.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Activé la supervisión de integridad en los directorios críticos.</li>
+                              <li>Apliqué reglas YARA para reconocer malware por sus firmas.</li>
+                              <li>Envié los resultados al servidor.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Los eventos llegan a Wazuh.</p>
+                          </div>
+                          <p class="lab-tech">Wazuh FIM, YARA, Valhalla</p>
+                        </div>
+                      </details>
                     </li>
                     <li>
-                      <strong>Integridad de archivos y VirusTotal</strong>
-                      <span>Consulta de la reputación de los archivos nuevos o modificados.</span>
+                      <details class="lab-item">
+                        <summary>
+                          <strong>Integridad de archivos y VirusTotal</strong>
+                          <span>Consulta de la reputación de los archivos nuevos o modificados.</span>
+                          <span class="lab-sign" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="lab-detail">
+                          <div>
+                            <p class="lab-label">Escenario</p>
+                            <p>Análisis automático de los archivos que aparecen en un equipo Windows.</p>
+                          </div>
+                          <div>
+                            <p class="lab-label">Qué hice</p>
+                            <ul>
+                              <li>Definí los directorios vigilados.</li>
+                              <li>Conecté Wazuh con la API de VirusTotal.</li>
+                            </ul>
+                            <p class="lab-label">Comprobación</p>
+                            <p>Al crear o modificar un archivo, Wazuh consulta su reputación.</p>
+                          </div>
+                          <p class="lab-tech">Wazuh FIM, VirusTotal, API</p>
+                        </div>
+                      </details>
                     </li>
                   </ul>
                 </div>

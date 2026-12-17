@@ -23,6 +23,23 @@
   }));
   box.hidden = false;
 
+  // Enlaces directos: saulmartin.com/#wazuh abre ese grupo.
+  const openFromHash = () => {
+    const target = groups.find((g) => `#${g.element.id}` === location.hash);
+    if (!target) return;
+    if (input.value) {
+      input.value = "";
+      input.dispatchEvent(new Event("input"));
+    }
+    target.element.open = true;
+    target.element.scrollIntoView({ behavior: "instant" });
+  };
+  addEventListener("hashchange", openFromHash);
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link && link.hash === location.hash) openFromHash();
+  });
+
   input.addEventListener("input", () => {
     const query = plain(input.value.trim());
     let total = 0;
@@ -51,4 +68,6 @@
     input.value = "";
     input.dispatchEvent(new Event("input"));
   });
+
+  openFromHash();
 })();
