@@ -344,41 +344,26 @@ focusButtons.forEach((button, index) => {
   });
 });
 
-// Native disclosures remain functional without JavaScript. With motion enabled,
-// animate the measured height and handle repeated clicks without queued effects.
-const disclosures = new WeakMap();
+// Native disclosures remain functional without JavaScript. The page is laid out
+// once, when the browser opens them; only the new content moves afterwards.
+// Animating the height instead would repaint the whole section on every frame.
 document.querySelectorAll("details").forEach((details) => {
   const summary = details.querySelector("summary");
-  summary.addEventListener("click", (event) => {
-    if (!effectsEnabled() || !details.animate) return;
-    event.preventDefault();
-    const previous = disclosures.get(details);
-    const targetOpen = !(previous ? previous.targetOpen : details.open);
-    const start = details.getBoundingClientRect().height;
-    if (previous) previous.animation.cancel();
-    details.style.height = "";
-    details.style.overflow = "hidden";
-    details.open = targetOpen;
-    const end = details.getBoundingClientRect().height;
-    details.open = true;
-    details.style.height = `${start}px`;
-    const animation = animateUI(
-      details,
-      [{ height: `${start}px` }, { height: `${end}px` }],
-      { duration: 300 },
-    );
-    const state = { animation, targetOpen };
-    disclosures.set(details, state);
-    animation.finished.then(
-      () => {
-        if (disclosures.get(details) !== state) return;
-        details.open = targetOpen;
-        details.style.height = "";
-        details.style.overflow = "";
-        disclosures.delete(details);
-      },
-      () => {},
-    );
+  summary.addEventListener("click", () => {
+    if (details.open) return;
+    requestAnimationFrame(() => {
+      for (const child of details.children) {
+        if (child === summary) continue;
+        animateUI(
+          child,
+          [
+            { opacity: 0.3, transform: "translateY(-8px)" },
+            { opacity: 1, transform: "none" },
+          ],
+          { duration: 220 },
+        );
+      }
+    });
   });
 });
 
