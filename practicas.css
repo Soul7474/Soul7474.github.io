@@ -135,3 +135,50 @@
     transition: none;
   }
 }
+
+/* Buscador */
+.lab-search[hidden],
+.lab-group[hidden],
+.lab-items li[hidden] {
+  display: none;
+}
+.lab-search {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) 1fr;
+  align-items: center;
+  gap: 8px 20px;
+  margin-bottom: 24px;
+}
+.lab-search label {
+  grid-column: 1 / -1;
+  color: var(--text);
+  font-size: 14px;
+}
+.lab-search input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid #52717d;
+  border-radius: 0;
+  background: #081320;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+.lab-search input::placeholder {
+  color: #93a7b5;
+}
+.lab-search input:focus-visible {
+  outline: 2px solid var(--acid);
+  outline-offset: 2px;
+}
+.lab-status {
+  margin: 0;
+  color: var(--signal);
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  .lab-search {
+    grid-template-columns: 1fr;
+  }
+}

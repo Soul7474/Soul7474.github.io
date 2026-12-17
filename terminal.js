@@ -55,14 +55,15 @@
         aria-label="Escribe un comando. Prueba help" />
     </form>`;
 
-  document.body.append(launch, dialog);
+  document.querySelector(".footer-tools").append(launch);
+  document.body.append(dialog);
   const out = dialog.querySelector(".term-out");
   const body = dialog.querySelector(".term-body");
   const form = dialog.querySelector("form");
   const input = dialog.querySelector(".term-input");
   const hints = dialog.querySelector(".term-hints");
 
-  ["help", "whoami", "experiencia", "proyectos", "contacto", "nmap", "hack"].forEach(
+  ["help", "whoami", "experiencia", "practicas", "contacto", "nmap", "hack"].forEach(
     (c) => {
       const b = document.createElement("button");
       b.type = "button";
@@ -95,6 +96,7 @@
     "whoami.txt": "whoami",
     "experiencia.log": "experiencia",
     "proyectos/": "proyectos",
+    "practicas/": "practicas",
     "certs.pem": "certs",
     "logros.txt": "logros",
     "skills.json": "skills",
@@ -167,6 +169,17 @@
         print('<span class="t-muted">→ </span>goto proyectos <span class="t-muted">para verlos con capturas</span>');
       },
     },
+    practicas: {
+      desc: "prácticas de ASIR por tecnología",
+      run: () => {
+        document.querySelectorAll(".lab-group").forEach((g) => {
+          const n = g.querySelectorAll(".lab-items > li").length;
+          const name = g.querySelector(".lab-name").textContent;
+          print(`<span class="t-acid">${String(n).padStart(3)}</span>  <span class="t-cyan">${esc(name)}</span>`);
+        });
+        print('<span class="t-muted">→ </span>goto practicas <span class="t-muted">para ver cada una</span>');
+      },
+    },
     certs: {
       desc: "certificaciones",
       run: () => {
@@ -188,9 +201,9 @@
       desc: "caja de herramientas",
       run: () => {
         print("{");
-        print('  <span class="t-cyan">"sistemas_redes"</span>: ["Windows Server", "Linux", "M365", "Google Workspace", "Packet Tracer"],');
-        print('  <span class="t-cyan">"seguridad"</span>: ["Splunk/SPL", "Defender", "Entra ID", "Fortinet", "Nmap", "Wireshark"],');
-        print('  <span class="t-cyan">"automatizacion"</span>: ["PowerShell", "Intune", "1Password", "Odoo"]');
+        print('  <span class="t-cyan">"trabajo"</span>: ["Microsoft 365", "Intune", "Entra ID", "Defender", "PowerShell", "Fortinet", "Acronis"],');
+        print('  <span class="t-cyan">"laboratorio"</span>: ["Active Directory", "Linux", "Docker", "AWS", "pfSense", "Wazuh"],');
+        print('  <span class="t-cyan">"formacion"</span>: ["Splunk/SPL", "Nmap", "Wireshark", "Packet Tracer"]');
         print("}");
       },
     },
@@ -296,7 +309,7 @@
       desc: "",
       hidden: true,
       run: () => {
-        const on = window.SM?.toggleRedTeam?.();
+        const on = document.documentElement.classList.toggle("redteam");
         print(on ? '<span class="t-pink">☠ Modo Red Team activado. Cambiando de bando…</span>' : '<span class="t-cyan">🛡 Vuelta al Blue Team.</span>');
       },
     },

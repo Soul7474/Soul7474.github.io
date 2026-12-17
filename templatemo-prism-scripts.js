@@ -54,46 +54,6 @@ document.addEventListener("keydown", (event) => {
 const mobileViewport = window.matchMedia("(max-width: 760px)");
 mobileViewport.addEventListener("change", closeMenu);
 
-// All projects are present in HTML, so they remain readable and indexable without JS.
-document.querySelector(".filter-bar").hidden = false;
-const filterButtons = document.querySelectorAll("[data-filter]");
-const projectCards = document.querySelectorAll(".project-card");
-const filterStatus = document.querySelector("#filter-status");
-let filterTransition = null;
-filterButtons.forEach((button) =>
-  button.addEventListener("click", () => {
-    const apply = () => {
-      const filter = button.dataset.filter;
-      let count = 0;
-      projectCards.forEach((card) => {
-        card.hidden = filter !== "all" && card.dataset.category !== filter;
-        if (!card.hidden) {
-          count++;
-          card.classList.add("is-visible");
-        }
-      });
-      filterButtons.forEach((item) => {
-        const selected = item === button;
-        item.classList.toggle("active", selected);
-        item.setAttribute("aria-pressed", String(selected));
-      });
-      filterStatus.textContent = `${count} ${count === 1 ? "proyecto mostrado" : "proyectos mostrados"}`;
-    };
-    if (filterTransition) filterTransition.skipTransition();
-    if (document.startViewTransition && effectsEnabled()) {
-      filterTransition = document.startViewTransition(apply);
-      filterTransition.finished.then(
-        () => {
-          filterTransition = null;
-        },
-        () => {
-          filterTransition = null;
-        },
-      );
-    } else apply();
-  }),
-);
-
 const projectDetails = {
   cisco: {
     title: "Diseño de red con Cisco",
@@ -152,7 +112,6 @@ const dialogNavigation = document.querySelector(".dialog-navigation");
 const zoomToggle = document.querySelector(".image-zoom-toggle");
 const dialogMedia = document.querySelector(".dialog-media");
 let currentProject = null;
-let closingDialog = false;
 let imageGeneration = 0;
 
 function resetZoom() {
@@ -219,7 +178,7 @@ function openDetail(event) {
   document.body.classList.add("dialog-open");
 }
 function changeProject(direction) {
-  if (!currentProject || closingDialog) return;
+  if (!currentProject) return;
   const index = gallery.findIndex(
     (link) => link.dataset.project === currentProject,
   );
@@ -230,31 +189,7 @@ function changeProject(direction) {
   ]);
 }
 function closeDetail() {
-  if (!dialog.open || closingDialog) return;
-  closingDialog = true;
-  const animation = animateUI(
-    dialog,
-    [
-      { opacity: 1, transform: "translateY(0)" },
-      { opacity: 0, transform: "translateY(15px)" },
-    ],
-    { duration: 180 },
-  );
-  if (animation)
-    animation.finished.then(
-      () => {
-        dialog.close();
-        closingDialog = false;
-      },
-      () => {
-        dialog.close();
-        closingDialog = false;
-      },
-    );
-  else {
-    dialog.close();
-    closingDialog = false;
-  }
+  if (dialog.open) dialog.close();
 }
 document
   .querySelectorAll("[data-project], [data-certificate]")
@@ -331,7 +266,6 @@ document.querySelector("#year").textContent = String(new Date().getFullYear());
 window.addEventListener("portfolio:motionchange", (event) => {
   if (event.detail.active) return;
   uiAnimations.forEach((animation) => animation.finish());
-  if (filterTransition) filterTransition.skipTransition();
 });
 
 // The profile map exposes real experience behind each visual node.
@@ -341,28 +275,28 @@ const focusAreas = {
     title: ["Sys", "Admin"],
     caption: "SERVIDORES · BACKUPS · MANTENIMIENTO",
     description:
-      "Windows Server, Linux, Acronis y NAS QNAP / Buffalo. Administración, revisión de capacidad y copias de seguridad en SolveIT.",
+      "Windows Server, Acronis y NAS QNAP y Buffalo en SolveIT. Active Directory, Linux y Docker en mis prácticas de ASIR.",
   },
   network: {
     index: "02 / REDES",
     title: ["Redes"],
     caption: "CONECTIVIDAD · VPN · SEGURIDAD",
     description:
-      "Fortinet / FortiClient y Cloudflare WARP en entornos corporativos. Topologías y conectividad en mis prácticas con Cisco Packet Tracer.",
+      "Fortinet y Cloudflare WARP en entornos corporativos. pfSense, VLAN y VPN en mis prácticas de laboratorio.",
   },
   cloud: {
     index: "03 / CLOUD",
     title: ["Cloud", "& IT"],
     caption: "USUARIOS · ACCESOS · DISPOSITIVOS",
     description:
-      "Microsoft 365, Google Workspace e Intune. Altas, bajas, permisos y gestión de equipos durante mi experiencia en IT.",
+      "Microsoft 365, Google Workspace e Intune en el trabajo. Servidores y aplicaciones en AWS en mis prácticas.",
   },
   security: {
     index: "04 / SEGURIDAD",
     title: ["Blue", "Team"],
     caption: "OBSERVAR · ENTENDER · PROTEGER",
     description:
-      "Splunk, Microsoft Defender y Entra ID. Mi formación y experiencia se orientan a la seguridad defensiva.",
+      "Microsoft Defender y Entra ID en el trabajo. Wazuh, Suricata y Splunk en mi formación, siempre desde la defensa.",
   },
 };
 const focusButtons = [...document.querySelectorAll("[data-focus]")];

@@ -280,21 +280,6 @@
       height: 1,
     }),
   );
-  const gates = [...document.querySelectorAll(".chapter-gate")].map(
-    (element) => ({
-      element,
-      variant: element.dataset.gate,
-      top: 0,
-      height: 1,
-      topPanel: element.querySelector(".gate-shutter-top"),
-      bottomPanel: element.querySelector(".gate-shutter-bottom"),
-      copy: element.querySelector(".gate-copy"),
-      scene: element.querySelector(".gate-scene"),
-      grid: element.querySelector(".gate-grid"),
-      index: element.querySelector(".gate-index"),
-      beam: element.querySelector(".gate-beam"),
-    }),
-  );
   const rail = [...document.querySelectorAll("[data-chapter-link]")];
   let currentChapter = "";
   const clamp = (n) => Math.max(0, Math.min(1, n));
@@ -303,10 +288,10 @@
     const y = scrollY;
     viewWidth = innerWidth;
     viewHeight = innerHeight;
-    const rectangles = [...zones, ...gates].map((item) =>
+    const rectangles = zones.map((item) =>
       item.element.getBoundingClientRect(),
     );
-    [...zones, ...gates].forEach((item, index) => {
+    zones.forEach((item, index) => {
       item.top = rectangles[index].top + y;
       item.height = rectangles[index].height;
     });
@@ -334,53 +319,6 @@
         item.city.style.transform = `translate3d(0,${(p - 0.5) * 70}px,0) scale(1.05)`;
         item.circuit.style.transform = `translate3d(${(p - 0.5) * -36}px,0,0)`;
         item.word.style.transform = `translate3d(0,${(p - 0.5) * -50}px,0) rotate(-5deg)`;
-      }
-      for (const item of gates) {
-        if (
-          animated &&
-          (item.top + item.height < y - 100 || item.top > y + viewHeight + 100)
-        )
-          continue;
-        const p = animated
-            ? clamp((y + viewHeight - item.top) / (viewHeight + item.height))
-            : 0.5,
-          open = animated ? clamp((p - 0.12) / 0.33) : 1,
-          shift = animated ? (p - 0.5) * 90 : 0;
-        let topTransform = `translate3d(0,${open * -115}%,0)`;
-        let bottomTransform = `translate3d(0,${open * 115}%,0)`;
-        let copyTransform = `translate3d(${shift}px,-50%,0) skewX(${animated ? (p - 0.5) * -5 : 0}deg)`;
-        if (item.variant === "about") {
-          topTransform = `translate3d(${-115 * open}%,0,0)`;
-          bottomTransform = `translate3d(${115 * open}%,0,0)`;
-          copyTransform = `translate3d(0,calc(-50% + ${animated ? 42 - 60 * p : 0}px),0)`;
-        } else if (item.variant === "certifications") {
-          topTransform = bottomTransform = `scaleY(${1 - open})`;
-          const scale = animated
-            ? 0.76 + 0.24 * clamp(p / 0.45) + 0.04 * clamp((p - 0.7) / 0.3)
-            : 1;
-          copyTransform = `translate3d(0,-50%,0) scale(${scale})`;
-        } else if (item.variant === "recognition") {
-          topTransform = `translate3d(${-110 * open}%,${-110 * open}%,0)`;
-          bottomTransform = `translate3d(${110 * open}%,${110 * open}%,0)`;
-          copyTransform = `translate3d(0,-50%,0) rotate(${animated ? -4 + 8 * p : 0}deg) scale(${animated ? 0.98 + 0.04 * p : 1})`;
-        } else if (item.variant === "skills") {
-          topTransform = `perspective(700px) rotateX(${-92 * open}deg)`;
-          bottomTransform = `perspective(700px) rotateX(${92 * open}deg)`;
-          const angle = animated
-            ? 38 * (1 - clamp(p / 0.45)) - 12 * clamp((p - 0.7) / 0.3)
-            : 0;
-          copyTransform = `perspective(850px) translate3d(0,-50%,0) rotateX(${angle}deg)`;
-        } else if (item.variant === "contact") {
-          topTransform = bottomTransform = `scaleX(${1 - open})`;
-          copyTransform = `translate3d(0,-50%,0) scale(${animated ? 0.9 + 0.14 * p : 1})`;
-        }
-        item.topPanel.style.transform = topTransform;
-        item.bottomPanel.style.transform = bottomTransform;
-        item.copy.style.transform = copyTransform;
-        item.scene.style.transform = `translate3d(${animated ? (p - 0.5) * -80 : 0}px,0,0) scale(1.05)`;
-        item.grid.style.transform = `perspective(700px) rotateX(30deg) rotateZ(-9deg) translate3d(0,${shift}px,0)`;
-        item.index.style.transform = `translate3d(${-shift}px,-50%,0)`;
-        item.beam.style.transform = `translate3d(${(-0.25 + p * 1.7) * viewWidth}px,0,0) skewX(-22deg)`;
       }
     }
     let selected = "";
@@ -451,10 +389,10 @@
           : "Activar animaciones decorativas",
     );
     motionLabel.textContent = preference.matches
-      ? "MOVIMIENTO REDUCIDO"
+      ? "Movimiento reducido"
       : active
-        ? "EFECTOS ON"
-        : "EFECTOS OFF";
+        ? "Pausar animaciones"
+        : "Activar animaciones";
     window.dispatchEvent(
       new CustomEvent("portfolio:motionchange", { detail: { active } }),
     );

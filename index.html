@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Saúl Martín Sánchez: administrador de sistemas y estudiante de ASIR. Experiencia en SolveIT y Sesame, certificaciones Cisco y Splunk y proyectos de ciberseguridad."
+      content="Saúl Martín Sánchez: administrador de sistemas y estudiante de ASIR. Experiencia en SolveIT y Sesame, acreditaciones de Cisco y Splunk y 80 prácticas de servidores, redes y seguridad."
     />
     <meta name="theme-color" content="#050810" />
     <meta name="color-scheme" content="dark" />
@@ -68,7 +68,14 @@
           "PowerShell",
           "Splunk",
           "Redes",
-          "Fortinet"
+          "Fortinet",
+          "Windows Server",
+          "Active Directory",
+          "Linux",
+          "Docker",
+          "AWS",
+          "pfSense",
+          "Wazuh"
         ],
         "sameAs": [
           "https://www.linkedin.com/in/sa%C3%BAl-mart%C3%ADn-s%C3%A1nchez-b07816343/"
@@ -96,36 +103,15 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="templatemo-prism-flux.css" />
-    <link rel="stylesheet" href="edgerunner-theme.css" />
-    <link rel="stylesheet" href="chapter-variations.css" />
-    <link rel="stylesheet" href="terminal.css" />
-    <link rel="stylesheet" href="wow.css" />
-    <link rel="stylesheet" href="extras.css" />
-    <link rel="stylesheet" href="practicas.css" />
-    <script src="templatemo-prism-scripts.js" defer></script>
-    <script src="portfolio-effects.js" defer></script>
-    <script src="terminal.js" defer></script>
-    <script src="extras.js" defer></script>
-    <script src="wow.js" defer></script>
-    <script>
-      /* Intro de arranque: solo la primera visita de la sesión */
-      (function () {
-        try {
-          var d = document.documentElement;
-          if (
-            !sessionStorage.getItem("sm-boot") &&
-            !matchMedia("(prefers-reduced-motion: reduce)").matches &&
-            localStorage.getItem("portfolio-motion") !== "paused"
-          ) {
-            d.classList.add("boot-pending", "booting");
-            setTimeout(function () {
-              d.classList.remove("boot-pending", "booting");
-            }, 4000);
-          }
-        } catch (e) {}
-      })();
-    </script>
+    <link rel="stylesheet" href="templatemo-prism-flux.css?v=20261217e" />
+    <link rel="stylesheet" href="edgerunner-theme.css?v=20261217e" />
+    <link rel="stylesheet" href="chapter-variations.css?v=20261217e" />
+    <link rel="stylesheet" href="terminal.css?v=20261217e" />
+    <link rel="stylesheet" href="practicas.css?v=20261217e" />
+    <script src="templatemo-prism-scripts.js?v=20261217e" defer></script>
+    <script src="portfolio-effects.js?v=20261217e" defer></script>
+    <script src="terminal.js?v=20261217e" defer></script>
+    <script src="practicas.js?v=20261217e" defer></script>
   </head>
   <body>
     <div class="urban-scene" aria-hidden="true">
@@ -179,16 +165,6 @@
       >
     </nav>
     <div class="reading-progress" aria-hidden="true"></div>
-    <button
-      class="motion-toggle"
-      type="button"
-      aria-pressed="true"
-      aria-label="Pausar animaciones decorativas"
-      hidden
-    >
-      <span class="motion-light" aria-hidden="true"></span
-      ><span class="motion-label">EFECTOS ON</span>
-    </button>
     <a class="skip-link" href="#main">Saltar al contenido</a>
     <header class="site-header">
       <nav class="nav container" aria-label="Navegación principal">
@@ -235,9 +211,6 @@
     <main id="main">
       <section class="hero container" id="home" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <span class="hero-edition mono" aria-hidden="true"
-            >SM. // PERSONAL PORTFOLIO</span
-          >
           <p class="eyebrow">
             <span class="status-dot" aria-hidden="true"></span> SISTEMAS &
             CIBERSEGURIDAD
@@ -257,14 +230,15 @@
             Sistemas en la práctica.<br />Mentalidad Blue Team.
           </p>
           <p class="hero-description">
-            Administrador de sistemas y estudiante de ASIR en Valencia.
-            Experiencia en entornos MSP, administración cloud y automatización
-            con PowerShell. Mi foco: la seguridad defensiva y el análisis de
+            Administrador de sistemas y estudiante de ASIR en Valencia. He
+            trabajado en un proveedor de servicios IT y en el departamento de
+            IT de Sesame, y he completado 80 prácticas de servidores,
+            redes y seguridad. Mi foco: la seguridad defensiva y el análisis de
             eventos.
           </p>
           <div class="hero-actions">
             <a class="button button-primary" href="#projects"
-              >Explorar proyectos
+              >Ver proyectos y prácticas
               <span aria-hidden="true"
                 ><svg
                   class="arrow-icon"
@@ -344,17 +318,13 @@
                 <span>04</span> Blue Team
               </button>
             </div>
-            <span class="radar-coordinate coordinate-left" aria-hidden="true"
-              >VALENCIA / ES</span
-            ><span class="radar-coordinate coordinate-right" aria-hidden="true"
-              >SYSADMIN → SECURITY</span
-            >
+            
           </div>
           <div class="focus-detail">
             <span class="focus-detail-indicator" aria-hidden="true"></span>
             <p id="focusDescription">
-              Splunk, Microsoft Defender y Entra ID. Mi formación y experiencia
-              se orientan a la seguridad defensiva.
+              Microsoft Defender y Entra ID en el trabajo. Wazuh, Suricata y
+              Splunk en mi formación, siempre desde la defensa.
             </p>
           </div>
           <p class="focus-hint mono">
@@ -362,8 +332,8 @@
             explorarla.
           </p>
         </div>
-        <a class="scroll-cue" href="#projects"
-          ><span aria-hidden="true">↓</span> Un poco de lo que hago</a
+        <a class="scroll-cue" href="#experience"
+          ><span aria-hidden="true">↓</span> Empezar por mi experiencia</a
         >
       </section>
 
@@ -387,21 +357,19 @@
         <div class="container evidence-grid">
           <div>
             <strong>02</strong>
-            <p>Experiencias profesionales en IT</p>
+            <p><a href="#experience">Experiencias profesionales en IT</a></p>
+          </div>
+          <div>
+            <strong>80</strong>
+            <p><a href="#practicas">Prácticas de laboratorio en ASIR</a></p>
           </div>
           <div>
             <strong>03</strong>
-            <p>Certificaciones · Cisco & Splunk</p>
+            <p><a href="#certifications">Acreditaciones de Cisco y Splunk</a></p>
           </div>
           <div>
             <strong>04</strong>
-            <p>Reconocimientos · 2021–2025</p>
-          </div>
-          <div class="evidence-note">
-            <span class="tiny-cross" aria-hidden="true">+</span>
-            <p>
-              Sistemas por dentro.<br /><strong>Personas al otro lado.</strong>
-            </p>
+            <p><a href="#recognition">Reconocimientos, 2021–2025</a></p>
           </div>
         </div>
       </div>
@@ -412,7 +380,7 @@
           <div class="zone-circuit"></div>
           <div class="zone-orbit"></div>
           <span class="zone-word">SYS / ADMIN</span
-          ><span class="zone-mark">SM. // 01 — EXPERIENCIA</span>
+          >
         </div>
         <section
           class="section container"
@@ -571,33 +539,13 @@
           </div>
         </section>
       </div>
-      <div
-        class="chapter-gate"
-        data-gate="projects"
-        data-tone="acid"
-        aria-hidden="true"
-      >
-        <div class="gate-scene"></div>
-        <div class="gate-grid"></div>
-        <div class="gate-index">02</div>
-        <div class="gate-copy">
-          <span class="gate-kicker">SIGUIENTE CAPÍTULO / 02</span
-          ><span class="gate-title">PROYECTOS</span
-          ><span class="gate-caption">REDES · LABORATORIOS · CYPHER</span>
-        </div>
-        <div class="gate-shutter gate-shutter-top"></div>
-        <div class="gate-shutter gate-shutter-bottom"></div>
-        <div class="gate-beam"></div>
-        <div class="gate-edge gate-edge-top"></div>
-        <div class="gate-edge gate-edge-bottom"></div>
-      </div>
       <div class="chapter-zone" data-zone="projects" data-tone="acid">
         <div class="zone-art" aria-hidden="true">
           <div class="zone-city"></div>
           <div class="zone-circuit"></div>
           <div class="zone-orbit"></div>
           <span class="zone-word">IN THE LAB</span
-          ><span class="zone-mark">SM. // 02 — PROYECTOS</span>
+          >
         </div>
         <section
           class="section container"
@@ -613,56 +561,12 @@
               </h2>
             </div>
             <p class="section-intro">
-              Redes, prácticas de seguridad y un hackathon ganado en equipo.
-              Aquí está parte del trabajo que hay detrás de mi formación.
+              Un hackathon ganado en equipo, tres laboratorios con capturas y 80
+              prácticas ordenadas por tecnología.
             </p>
           </div>
-          <div
-            class="filter-bar"
-            role="group"
-            aria-label="Filtrar proyectos"
-            hidden
-          >
-            <button
-              class="filter-button active"
-              type="button"
-              data-filter="all"
-              aria-pressed="true"
-            >
-              Todos <span>04</span></button
-            ><button
-              class="filter-button"
-              type="button"
-              data-filter="redes"
-              aria-pressed="false"
-            >
-              Redes</button
-            ><button
-              class="filter-button"
-              type="button"
-              data-filter="seguridad"
-              aria-pressed="false"
-            >
-              Ciberseguridad</button
-            ><button
-              class="filter-button"
-              type="button"
-              data-filter="retos"
-              aria-pressed="false"
-            >
-              Retos en equipo
-            </button>
-          </div>
-          <p
-            class="sr-only"
-            id="filter-status"
-            role="status"
-            aria-live="polite"
-          >
-            4 proyectos mostrados
-          </p>
           <div class="project-grid">
-            <article class="project-card lead-project" data-category="retos">
+            <article class="project-card lead-project">
               <a
                 class="project-image image-team"
                 href="images/Foto-Hackathon.webp"
@@ -728,7 +632,7 @@
                 ></a>
               </div>
             </article>
-            <article class="project-card" data-category="redes">
+            <article class="project-card">
               <a
                 class="project-image image-network"
                 href="images/Foto-Cisco.webp"
@@ -790,7 +694,7 @@
                 ></a>
               </div>
             </article>
-            <article class="project-card" data-category="seguridad">
+            <article class="project-card">
               <a
                 class="project-image image-terminal"
                 href="images/Foto-Hydra.webp"
@@ -854,7 +758,6 @@
             </article>
             <article
               class="project-card wide-project"
-              data-category="seguridad"
             >
               <a
                 class="project-image image-terminal"
@@ -926,6 +829,17 @@
                 80 prácticas realizadas durante mi formación. Abre una tecnología para
                 ver qué he hecho con ella.
               </p>
+            </div>
+            <div class="lab-search" hidden>
+              <label for="labSearch">Buscar en las prácticas</label>
+              <input
+                id="labSearch"
+                type="search"
+                placeholder="VPN, copias, correo…"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <p class="lab-status" role="status"></p>
             </div>
             <div class="labs-list">
               <details class="lab-group">
@@ -1425,33 +1339,13 @@
         </section>
       </div>
 
-      <div
-        class="chapter-gate"
-        data-gate="about"
-        data-tone="pink"
-        aria-hidden="true"
-      >
-        <div class="gate-scene"></div>
-        <div class="gate-grid"></div>
-        <div class="gate-index">03</div>
-        <div class="gate-copy">
-          <span class="gate-kicker">SIGUIENTE CAPÍTULO / 03</span
-          ><span class="gate-title">SOBRE MÍ</span
-          ><span class="gate-caption">VALENCIA · ASIR · BLUE TEAM</span>
-        </div>
-        <div class="gate-shutter gate-shutter-top"></div>
-        <div class="gate-shutter gate-shutter-bottom"></div>
-        <div class="gate-beam"></div>
-        <div class="gate-edge gate-edge-top"></div>
-        <div class="gate-edge gate-edge-bottom"></div>
-      </div>
       <div class="chapter-zone" data-zone="about" data-tone="pink">
         <div class="zone-art" aria-hidden="true">
           <div class="zone-city"></div>
           <div class="zone-circuit"></div>
           <div class="zone-orbit"></div>
           <span class="zone-word">HUMAN SIDE</span
-          ><span class="zone-mark">SM. // 03 — SOBRE MÍ</span>
+          >
         </div>
         <section
           class="about-section"
@@ -1557,33 +1451,13 @@
         </section>
       </div>
 
-      <div
-        class="chapter-gate"
-        data-gate="certifications"
-        data-tone="cyan"
-        aria-hidden="true"
-      >
-        <div class="gate-scene"></div>
-        <div class="gate-grid"></div>
-        <div class="gate-index">04</div>
-        <div class="gate-copy">
-          <span class="gate-kicker">SIGUIENTE CAPÍTULO / 04</span
-          ><span class="gate-title">FORMACIÓN</span
-          ><span class="gate-caption">CISCO · SPLUNK · APRENDIZAJE</span>
-        </div>
-        <div class="gate-shutter gate-shutter-top"></div>
-        <div class="gate-shutter gate-shutter-bottom"></div>
-        <div class="gate-beam"></div>
-        <div class="gate-edge gate-edge-top"></div>
-        <div class="gate-edge gate-edge-bottom"></div>
-      </div>
       <div class="chapter-zone" data-zone="certifications" data-tone="cyan">
         <div class="zone-art" aria-hidden="true">
           <div class="zone-city"></div>
           <div class="zone-circuit"></div>
           <div class="zone-orbit"></div>
           <span class="zone-word">KEEP LEARNING</span
-          ><span class="zone-mark">SM. // 04 — FORMACIÓN</span>
+          >
         </div>
         <section
           class="section container"
@@ -1805,33 +1679,13 @@
           </div>
         </section>
       </div>
-      <div
-        class="chapter-gate"
-        data-gate="recognition"
-        data-tone="acid"
-        aria-hidden="true"
-      >
-        <div class="gate-scene"></div>
-        <div class="gate-grid"></div>
-        <div class="gate-index">05</div>
-        <div class="gate-copy">
-          <span class="gate-kicker">SIGUIENTE CAPÍTULO / 05</span
-          ><span class="gate-title">LOGROS</span
-          ><span class="gate-caption">INCIBE · GIRLS4STEM · UP! STEAM</span>
-        </div>
-        <div class="gate-shutter gate-shutter-top"></div>
-        <div class="gate-shutter gate-shutter-bottom"></div>
-        <div class="gate-beam"></div>
-        <div class="gate-edge gate-edge-top"></div>
-        <div class="gate-edge gate-edge-bottom"></div>
-      </div>
       <div class="chapter-zone" data-zone="recognition" data-tone="acid">
         <div class="zone-art" aria-hidden="true">
           <div class="zone-city"></div>
           <div class="zone-circuit"></div>
           <div class="zone-orbit"></div>
           <span class="zone-word">TEAM WORK</span
-          ><span class="zone-mark">SM. // 05 — LOGROS</span>
+          >
         </div>
         <section
           class="section container"
@@ -2028,33 +1882,13 @@
         </section>
       </div>
 
-      <div
-        class="chapter-gate"
-        data-gate="skills"
-        data-tone="pink"
-        aria-hidden="true"
-      >
-        <div class="gate-scene"></div>
-        <div class="gate-grid"></div>
-        <div class="gate-index">06</div>
-        <div class="gate-copy">
-          <span class="gate-kicker">SIGUIENTE CAPÍTULO / 06</span
-          ><span class="gate-title">CONOCIMIENTOS</span
-          ><span class="gate-caption">SISTEMAS · REDES · SEGURIDAD</span>
-        </div>
-        <div class="gate-shutter gate-shutter-top"></div>
-        <div class="gate-shutter gate-shutter-bottom"></div>
-        <div class="gate-beam"></div>
-        <div class="gate-edge gate-edge-top"></div>
-        <div class="gate-edge gate-edge-bottom"></div>
-      </div>
       <div class="chapter-zone" data-zone="skills" data-tone="pink">
         <div class="zone-art" aria-hidden="true">
           <div class="zone-city"></div>
           <div class="zone-circuit"></div>
           <div class="zone-orbit"></div>
           <span class="zone-word">TECH STACK</span
-          ><span class="zone-mark">SM. // 06 — CONOCIMIENTOS</span>
+          >
         </div>
         <section
           class="skills-section"
@@ -2071,76 +1905,62 @@
                 </h2>
               </div>
               <p class="section-intro">
-                Tecnologías que utilizo durante mi formación. El foco está en su
-                aplicación práctica y en seguir ampliando conocimientos.
+                Ordenada por dónde he usado cada tecnología: en una empresa, en el
+                laboratorio o en un curso.
               </p>
             </div>
             <div class="skills-grid">
-              <article class="skill-block">
-                <span class="skill-number mono">[ 01 ]</span>
-                <h3>Sistemas & redes</h3>
-                <p>Configuración, administración y conectividad.</p>
-                <ul>
-                  <li>Windows Server & Linux</li>
-                  <li>Microsoft 365 & Google Workspace</li>
-                  <li>Acronis · QNAP · Buffalo</li>
-                  <li>Cisco Packet Tracer</li>
-                </ul>
-              </article>
-              <article class="skill-block">
-                <span class="skill-number mono">[ 02 ]</span>
-                <h3>Seguridad & análisis</h3>
-                <p>Prácticas en laboratorio y exploración de herramientas.</p>
-                <ul>
-                  <li>Splunk & SPL · formación inicial</li>
-                  <li>Defender & Entra ID</li>
-                  <li>Fortinet & Cloudflare WARP</li>
-                  <li>Nmap & Wireshark</li>
-                </ul>
-              </article>
-              <article class="skill-block">
-                <span class="skill-number mono">[ 03 ]</span>
-                <h3>Automatización & soporte</h3>
-                <p>Mantenimiento, dispositivos y atención a usuarios.</p>
-                <ul>
-                  <li>PowerShell</li>
-                  <li>Microsoft Intune</li>
-                  <li>AnyDesk & Odoo</li>
-                  <li>1Password & RedTrust</li>
-                </ul>
-              </article>
+            <article class="skill-block">
+              <h3>En el trabajo</h3>
+              <p>Herramientas que he usado en SolveIT y Sesame.</p>
+              <ul>
+                <li>Microsoft 365, Entra ID e Intune</li>
+                <li>Windows Server y PowerShell</li>
+                <li>Microsoft Defender</li>
+                <li>Fortinet y Cloudflare WARP</li>
+                <li>Copias con Acronis y NAS QNAP y Buffalo</li>
+                <li>Google Workspace</li>
+                <li>Soporte con AnyDesk y Odoo</li>
+                <li>1Password y RedTrust</li>
+              </ul>
+            </article>
+            <article class="skill-block">
+              <h3>En el laboratorio</h3>
+              <p>Lo que monto y administro en mis prácticas de ASIR.</p>
+              <ul>
+                <li>Active Directory, DNS y DHCP</li>
+                <li>Linux: Ubuntu Server y Debian</li>
+                <li>Docker y Docker Compose</li>
+                <li>AWS EC2</li>
+                <li>pfSense, OpenVPN y WireGuard</li>
+                <li>Wazuh, Suricata y YARA</li>
+                <li>Apache, NGINX y MySQL</li>
+                <li>Samba AD y OpenLDAP</li>
+              </ul>
+              <a class="text-link" href="#practicas">Ver las 80 prácticas</a>
+            </article>
+            <article class="skill-block">
+              <h3>En formación</h3>
+              <p>Bases que estoy ampliando con cursos y retos.</p>
+              <ul>
+                <li>Splunk y consultas SPL</li>
+                <li>Nmap y Wireshark</li>
+                <li>Cisco Packet Tracer</li>
+                <li>Hydra y Metasploit en entornos controlados</li>
+              </ul>
+            </article>
             </div>
           </div>
         </section>
       </div>
 
-      <div
-        class="chapter-gate"
-        data-gate="contact"
-        data-tone="cyan"
-        aria-hidden="true"
-      >
-        <div class="gate-scene"></div>
-        <div class="gate-grid"></div>
-        <div class="gate-index">07</div>
-        <div class="gate-copy">
-          <span class="gate-kicker">SIGUIENTE CAPÍTULO / 07</span
-          ><span class="gate-title">CONECTAMOS</span
-          ><span class="gate-caption">VALENCIA, ESPAÑA · HABLEMOS</span>
-        </div>
-        <div class="gate-shutter gate-shutter-top"></div>
-        <div class="gate-shutter gate-shutter-bottom"></div>
-        <div class="gate-beam"></div>
-        <div class="gate-edge gate-edge-top"></div>
-        <div class="gate-edge gate-edge-bottom"></div>
-      </div>
       <div class="chapter-zone" data-zone="contact" data-tone="cyan">
         <div class="zone-art" aria-hidden="true">
           <div class="zone-city"></div>
           <div class="zone-circuit"></div>
           <div class="zone-orbit"></div>
           <span class="zone-word">NEXT CONTACT</span
-          ><span class="zone-mark">SM. // 07 — CONECTAMOS</span>
+          >
         </div>
         <section
           class="contact-section container"
@@ -2271,6 +2091,18 @@
       <a class="back-top" href="#home"
         >Volver arriba <span aria-hidden="true">↑</span></a
       >
+      <div class="footer-tools">
+        <button
+          class="motion-toggle"
+          type="button"
+          aria-pressed="true"
+          aria-label="Pausar animaciones decorativas"
+          hidden
+        >
+          <span class="motion-light" aria-hidden="true"></span
+          ><span class="motion-label">Pausar animaciones</span>
+        </button>
+      </div>
     </footer>
 
     <dialog

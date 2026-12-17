@@ -112,7 +112,6 @@ h3 {
 .tags,
 .project-meta,
 .hero-location,
-.filter-button,
 .panel-heading,
 .panel-footer,
 .radar-node,
@@ -132,7 +131,7 @@ h3 {
   display: flex;
   align-items: center;
   gap: 13px;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.6;
   letter-spacing: 1.5px;
   font-weight: 500;
@@ -240,7 +239,7 @@ h3 {
   align-items: center;
 }
 .hero .eyebrow {
-  font-size: 10px;
+  font-size: 12px;
   margin-bottom: 38px;
   letter-spacing: 1.8px;
 }
@@ -323,7 +322,7 @@ h1 > span {
   display: flex;
   align-items: center;
   gap: 9px;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
   margin-top: 31px;
 }
@@ -348,7 +347,7 @@ h1 > span {
   justify-content: space-between;
   align-items: center;
   padding: 21px 24px;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 1.7px;
   border-bottom: 1px solid var(--line);
 }
@@ -446,14 +445,14 @@ h1 > span {
   color: var(--accent);
 }
 .core-caption {
-  font-size: 6px;
+  font-size: 12px;
   letter-spacing: 1.2px;
   margin-top: 14px;
   color: #a6c6e4;
 }
 .radar-node {
   position: absolute;
-  font-size: 9px;
+  font-size: 12px;
   background: #101c38;
   border: 1px solid #38547d;
   padding: 7px 11px;
@@ -461,7 +460,7 @@ h1 > span {
   box-shadow: 0 5px 20px #0002;
 }
 .radar-node > span {
-  font-size: 7px;
+  font-size: 12px;
   color: var(--accent);
   margin-right: 7px;
 }
@@ -481,22 +480,6 @@ h1 > span {
   right: 6%;
   bottom: 20%;
 }
-.radar-coordinate {
-  position: absolute;
-  top: 49%;
-  font-size: 6px;
-  letter-spacing: 1.2px;
-  color: #839ec6;
-}
-.coordinate-left {
-  left: 11px;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-}
-.coordinate-right {
-  right: 11px;
-  writing-mode: vertical-rl;
-}
 .panel-footer {
   padding: 18px 23px;
   display: flex;
@@ -506,7 +489,7 @@ h1 > span {
   gap: 12px;
 }
 .panel-footer > span {
-  font-size: 7px;
+  font-size: 12px;
   letter-spacing: 1px;
   color: #97adcf;
 }
@@ -526,7 +509,7 @@ h1 > span {
   position: absolute;
   bottom: 23px;
   left: 0;
-  font-size: 9px;
+  font-size: 12px;
   color: var(--muted);
 }
 .scroll-cue > span {
@@ -559,26 +542,9 @@ h1 > span {
   color: var(--accent);
 }
 .evidence-grid p {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
   margin: 6px 0 0;
-}
-.evidence-grid .evidence-note {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-.evidence-note > .tiny-cross {
-  font-size: 28px;
-}
-.evidence-note p {
-  font-size: 11px;
-  line-height: 1.8;
-}
-.evidence-note p strong {
-  font-size: 11px;
-  letter-spacing: 0;
-  color: #d6e1ff;
 }
 .section {
   padding-block: 100px;
@@ -602,35 +568,6 @@ h2 {
   line-height: 1.85;
   max-width: 320px;
   margin-bottom: 4px;
-}
-.filter-bar {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin: 36px 0 27px;
-}
-.filter-button {
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  padding: 9px 15px;
-  font-size: 10px;
-  transition:
-    background 0.2s,
-    border-color 0.2s;
-}
-.filter-button:hover {
-  border-color: #8e77cb;
-}
-.filter-button.active {
-  background: #45e9ff12;
-  border-color: #4da9c2;
-  color: var(--accent);
-}
-.filter-button span {
-  margin-left: 14px;
-  font-size: 8px;
-  opacity: 0.7;
 }
 .project-grid {
   display: grid;
@@ -703,7 +640,7 @@ h2 {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 1px;
   color: var(--accent);
   margin-bottom: 17px;
@@ -732,7 +669,7 @@ h2 {
   list-style: none;
   padding: 0;
   margin: 0 0 23px;
-  font-size: 8px;
+  font-size: 12px;
   color: #b0c2e5;
 }
 .tags li {
@@ -747,7 +684,7 @@ h2 {
   justify-content: space-between;
   border-top: 1px solid var(--line);
   padding-top: 17px;
-  font-size: 11px;
+  font-size: 13px;
 }
 .project-link > span {
   font-size: 20px;
@@ -758,7 +695,7 @@ h2 {
 }
 .project-footnote {
   color: #94a4c6;
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.8;
   margin: 22px 0 0;
 }
@@ -796,7 +733,7 @@ h2 {
   color: var(--text);
 }
 .journey-label {
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 1.5px;
   color: #98a8ce;
   margin-bottom: 32px;
@@ -826,7 +763,7 @@ h2 {
   box-shadow: 0 0 0 5px #45e9ff10;
 }
 .journey-status {
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 1.2px;
   color: #9da9d0;
   margin-bottom: 12px;
@@ -854,7 +791,7 @@ h2 {
   right: 0;
   top: 25px;
   color: #857bb4;
-  font-size: 10px;
+  font-size: 12px;
   writing-mode: vertical-rl;
   letter-spacing: 2px;
 }
@@ -862,7 +799,7 @@ h2 {
   border-top: 1px solid #343958;
   padding-top: 18px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   display: flex;
   gap: 11px;
 }
@@ -909,7 +846,7 @@ h2 {
   gap: 4px;
 }
 .recognition-type {
-  font-size: 8px;
+  font-size: 12px;
   color: var(--accent);
   letter-spacing: 1.2px;
 }
@@ -919,12 +856,12 @@ h2 {
   letter-spacing: -0.5px;
 }
 .recognition-body > span:last-child {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
 }
 .certificate-link {
   margin-left: auto;
-  font-size: 11px;
+  font-size: 13px;
   color: #b9c8ed;
   white-space: nowrap;
 }
@@ -950,12 +887,6 @@ h2 {
   border-left: 1px solid #343759;
   padding-left: 35px;
 }
-.skill-number {
-  font-size: 10px;
-  color: var(--accent);
-  display: block;
-  margin-bottom: 23px;
-}
 .skill-block h3 {
   font-size: 20px;
   font-weight: 500;
@@ -963,7 +894,7 @@ h2 {
   margin-bottom: 11px;
 }
 .skill-block > p {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   min-height: 37px;
   max-width: 240px;
@@ -980,7 +911,7 @@ h2 {
 .skill-block li::before {
   content: "↳";
   color: #b795ff;
-  font-size: 10px;
+  font-size: 12px;
   margin-right: 12px;
 }
 .contact-section {
@@ -997,7 +928,7 @@ h2 {
   margin-bottom: 0;
 }
 .contact-location {
-  font-size: 8px;
+  font-size: 12px;
   color: var(--muted);
   letter-spacing: 1px;
 }
@@ -1041,7 +972,7 @@ h2 {
   border-color: var(--accent);
 }
 .contact-links .mono {
-  font-size: 8px;
+  font-size: 12px;
   color: var(--muted);
   letter-spacing: 1.5px;
 }
@@ -1071,12 +1002,12 @@ h2 {
 }
 .site-footer p {
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 12px;
   color: var(--muted);
   margin: 0;
 }
 .back-top {
-  font-size: 10px;
+  font-size: 12px;
 }
 .back-top > span {
   color: var(--accent);
@@ -1105,7 +1036,7 @@ h2 {
   border-bottom: 1px solid var(--line);
 }
 .dialog-toolbar > .mono {
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 1px;
   color: var(--accent);
 }
@@ -1114,7 +1045,7 @@ h2 {
   border: 1px solid var(--line);
   border-radius: 3px;
   padding: 7px 12px;
-  font-size: 11px;
+  font-size: 13px;
 }
 .dialog-close span {
   font-size: 18px;
@@ -1184,10 +1115,10 @@ h2 {
     gap: 18px;
   }
   .hero-location {
-    font-size: 8px;
+    font-size: 12px;
   }
   .radar-node {
-    font-size: 8px;
+    font-size: 12px;
     padding: 6px 8px;
   }
   .node-systems {
@@ -1203,13 +1134,13 @@ h2 {
     right: 3%;
   }
   .core-caption {
-    font-size: 5px;
+    font-size: 12px;
   }
   .panel-footer {
     padding: 16px;
   }
   .panel-footer > span {
-    font-size: 6px;
+    font-size: 12px;
   }
   .evidence-grid {
     gap: 15px;
@@ -1221,16 +1152,7 @@ h2 {
     font-size: 29px;
   }
   .evidence-grid p {
-    font-size: 9px;
-  }
-  .evidence-note > .tiny-cross {
-    display: none;
-  }
-  .evidence-note p {
-    font-size: 10px;
-  }
-  .evidence-note p strong {
-    font-size: 10px;
+    font-size: 12px;
   }
   .about-grid {
     gap: 55px;
@@ -1265,7 +1187,7 @@ h2 {
   }
   .brand-name {
     display: block;
-    font-size: 10px;
+    font-size: 12px;
     padding-left: 13px;
   }
   .brand {
@@ -1276,7 +1198,7 @@ h2 {
     letter-spacing: -4px;
   }
   .menu-toggle {
-    font-size: 11px;
+    font-size: 13px;
     display: flex;
     gap: 14px;
     align-items: center;
@@ -1293,7 +1215,7 @@ h2 {
   }
   .nav-menu > a {
     padding: 10px 12px;
-    font-size: 11px;
+    font-size: 13px;
   }
   .nav-menu .nav-contact {
     padding: 7px 12px;
@@ -1313,7 +1235,7 @@ h2 {
   }
   .hero .eyebrow {
     margin-bottom: 26px;
-    font-size: 9px;
+    font-size: 12px;
     letter-spacing: 1.3px;
   }
   .hero-greeting {
@@ -1335,12 +1257,12 @@ h2 {
     gap: 24px;
   }
   .button {
-    font-size: 11px;
+    font-size: 13px;
     padding: 13px 17px;
     gap: 25px;
   }
   .hero-location {
-    font-size: 9px;
+    font-size: 12px;
     margin-top: 25px;
   }
   .focus-panel {
@@ -1351,7 +1273,7 @@ h2 {
     font-size: 54px;
   }
   .radar-node {
-    font-size: 9px;
+    font-size: 12px;
   }
   .node-systems {
     left: 9%;
@@ -1366,13 +1288,13 @@ h2 {
     right: 6%;
   }
   .core-caption {
-    font-size: 6px;
+    font-size: 12px;
   }
   .panel-footer {
     padding: 18px 20px;
   }
   .panel-footer > span {
-    font-size: 7px;
+    font-size: 12px;
   }
   .scroll-cue {
     bottom: 20px;
@@ -1401,13 +1323,7 @@ h2 {
     font-size: 32px;
   }
   .evidence-grid p {
-    font-size: 9px;
-  }
-  .evidence-grid .evidence-note p {
-    font-size: 10px;
-  }
-  .evidence-grid .evidence-note p strong {
-    font-size: 10px;
+    font-size: 12px;
   }
   .section {
     padding-block: 65px;
@@ -1417,7 +1333,7 @@ h2 {
     margin-bottom: 28px;
   }
   .eyebrow {
-    font-size: 9px;
+    font-size: 12px;
     margin-bottom: 21px;
   }
   h2 {
@@ -1429,14 +1345,6 @@ h2 {
     margin: 22px 0 0;
     font-size: 12px;
   }
-  .filter-bar {
-    gap: 7px;
-    margin-top: 29px;
-  }
-  .filter-button {
-    font-size: 9px;
-    padding: 8px 11px;
-  }
   .project-grid {
     gap: 22px;
   }
@@ -1447,15 +1355,15 @@ h2 {
     font-size: 20px;
   }
   .project-meta {
-    font-size: 7px;
+    font-size: 12px;
     letter-spacing: 0.5px;
   }
   .project-content > p:not(.project-meta) {
-    font-size: 11px;
+    font-size: 13px;
     min-height: 60px;
   }
   .tags {
-    font-size: 7px;
+    font-size: 12px;
     gap: 5px;
   }
   .tags li {
@@ -1508,10 +1416,10 @@ h2 {
     font-size: 18px;
   }
   .recognition-type {
-    font-size: 7px;
+    font-size: 12px;
   }
   .recognition-body > span:last-child {
-    font-size: 10px;
+    font-size: 12px;
   }
   .certificate-link {
     font-size: 0;
@@ -1534,11 +1442,11 @@ h2 {
     line-height: 1.3;
   }
   .skill-block > p {
-    font-size: 10px;
+    font-size: 12px;
     min-height: 65px;
   }
   .skill-block ul {
-    font-size: 10px;
+    font-size: 12px;
     line-height: 2.3;
   }
   .skill-block li::before {
@@ -1558,7 +1466,7 @@ h2 {
     margin-bottom: 27px;
   }
   .contact-location {
-    font-size: 6px;
+    font-size: 12px;
   }
   .contact-links > a {
     padding-block: 18px;
@@ -1570,10 +1478,10 @@ h2 {
     gap: 20px;
   }
   .site-footer p {
-    font-size: 8px;
+    font-size: 12px;
   }
   .back-top {
-    font-size: 9px;
+    font-size: 12px;
   }
   .back-top > span {
     margin-left: 9px;
@@ -1591,10 +1499,10 @@ h2 {
     font-size: 23px;
   }
   .project-meta {
-    font-size: 8px;
+    font-size: 12px;
   }
   .tags {
-    font-size: 8px;
+    font-size: 12px;
   }
   .project-content {
     padding: 23px;
@@ -1614,9 +1522,6 @@ h2 {
   .skill-block + .skill-block {
     border-left: none;
     border-top: 1px solid var(--line);
-  }
-  .skill-number {
-    margin-bottom: 15px;
   }
   .skill-block h3 {
     font-size: 22px;
@@ -1647,29 +1552,29 @@ h2 {
     flex-wrap: wrap;
   }
   .site-footer p {
-    font-size: 8px;
+    font-size: 12px;
   }
   .site-footer .back-top {
     margin-left: auto;
   }
   .brand-name {
-    font-size: 9px;
+    font-size: 12px;
   }
   .hero-actions {
     gap: 18px;
   }
   .hero-actions .text-link {
-    font-size: 10px;
+    font-size: 12px;
   }
   .hero-location {
     gap: 7px;
-    font-size: 8px;
+    font-size: 12px;
   }
   .dialog-toolbar {
     padding: 12px 15px;
   }
   .dialog-toolbar > .mono {
-    font-size: 7px;
+    font-size: 12px;
   }
   .dialog-copy {
     padding: 22px;
@@ -1702,7 +1607,7 @@ h2 {
 }
 .experience-date {
   color: var(--violet);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 1px;
   margin-bottom: 20px;
 }
@@ -1723,12 +1628,12 @@ h2 {
   color: var(--accent);
 }
 .experience-context {
-  font-size: 11px;
+  font-size: 13px;
   color: #c4cdec;
 }
 .experience-location {
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 12px;
   color: var(--muted);
   margin-top: 8px;
 }
@@ -1746,7 +1651,7 @@ h2 {
   margin-bottom: 20px;
 }
 .experience-content .tags {
-  font-size: 9px;
+  font-size: 12px;
   margin-bottom: 18px;
 }
 .experience-content details {
@@ -1847,7 +1752,7 @@ h2 {
   margin-bottom: 25px;
 }
 .credential-number {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--credential-accent);
 }
 .credential-symbol {
@@ -1858,12 +1763,12 @@ h2 {
 }
 .credential-area {
   color: var(--muted);
-  font-size: 7px;
+  font-size: 12px;
   letter-spacing: 1px;
   margin-bottom: 21px;
 }
 .credential-issuer {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--credential-accent);
   margin-bottom: 8px;
 }
@@ -1890,14 +1795,14 @@ h2 {
   flex-wrap: wrap;
 }
 .credential-meta time {
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.8px;
   color: #c3cee9;
 }
 .credential-note {
   font-family: var(--mono);
   color: #c3cee9;
-  font-size: 7px;
+  font-size: 12px;
 }
 .credential-card .project-link > span {
   color: var(--credential-accent);
@@ -1933,13 +1838,13 @@ h2 {
     font-size: 12px;
   }
   .experience-date {
-    font-size: 7px;
+    font-size: 12px;
   }
   .experience-company > a {
     font-size: 26px;
   }
   .experience-context {
-    font-size: 10px;
+    font-size: 12px;
   }
   .credential-grid {
     grid-template-columns: 1fr;
@@ -1963,7 +1868,7 @@ h2 {
     gap: 20px;
   }
   .credential-note {
-    font-size: 8px;
+    font-size: 12px;
   }
 }
 @media (max-width: 520px) {
@@ -1980,7 +1885,7 @@ h2 {
   .experience-date {
     grid-column: 1/-1;
     margin-bottom: 12px;
-    font-size: 8px;
+    font-size: 12px;
   }
   .experience-company > a {
     font-size: 29px;
@@ -1993,7 +1898,7 @@ h2 {
   .experience-location {
     grid-column: 2;
     grid-row: 2;
-    font-size: 7px;
+    font-size: 12px;
     margin: 0;
   }
   .experience-content h3 {
@@ -2001,10 +1906,10 @@ h2 {
     line-height: 1.3;
   }
   .experience-content .tags {
-    font-size: 8px;
+    font-size: 12px;
   }
   .experience-points {
-    font-size: 11px;
+    font-size: 13px;
   }
   .credential-card h3 {
     font-size: 25px;
@@ -2361,17 +2266,6 @@ h2 {
   height: 1px;
   background: linear-gradient(90deg, var(--violet), transparent);
 }
-.filter-button {
-  transition:
-    background 0.25s,
-    border-color 0.25s,
-    box-shadow 0.25s;
-}
-.filter-button.active {
-  box-shadow:
-    inset 0 0 18px #45e9ff08,
-    0 0 15px #45e9ff0b;
-}
 .project-card {
   position: relative;
   transition:
@@ -2409,10 +2303,10 @@ h2 {
   filter: saturate(0.9);
 }
 .project-meta {
-  font-size: 9px;
+  font-size: 12px;
 }
 .project-meta > span + span {
-  font-size: 8px;
+  font-size: 12px;
 }
 .image-open {
   border-radius: 4px;
@@ -2464,9 +2358,6 @@ h2 {
 .skills-section {
   background: linear-gradient(100deg, #0c1a28e8, #171128e8);
 }
-.skill-number {
-  color: var(--pink);
-}
 .skill-block li::before {
   color: var(--accent);
 }
@@ -2511,7 +2402,7 @@ h2 {
   border-radius: 3px;
   padding: 9px 12px;
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 1px;
   backdrop-filter: blur(12px);
   box-shadow: 0 3px 20px #0003;
@@ -2531,8 +2422,8 @@ h2 {
   cursor: default;
   color: var(--muted);
 }
+/* El texto siempre es visible: la entrada solo lo desplaza. */
 .reveal-pending {
-  opacity: 0;
   transform: translateY(22px);
   transition:
     opacity 0.65s ease,
@@ -2556,23 +2447,6 @@ h2 {
   opacity: 1;
   transform: none;
   transition: none;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .js:not(.motion-paused) .hero-copy > * {
-    animation: hero-enter 0.8s ease-out both;
-  }
-  .js:not(.motion-paused) .hero-copy > :nth-child(2) {
-    animation-delay: 0.08s;
-  }
-  .js:not(.motion-paused) .hero-copy > :nth-child(3) {
-    animation-delay: 0.16s;
-  }
-  .js:not(.motion-paused) .hero-copy > :nth-child(4) {
-    animation-delay: 0.24s;
-  }
-  .js:not(.motion-paused) .hero-copy > :nth-child(n + 5) {
-    animation-delay: 0.32s;
-  }
 }
 @keyframes orbit-turn {
   from {
@@ -2606,16 +2480,6 @@ h2 {
   }
   50% {
     opacity: 0.35;
-  }
-}
-@keyframes hero-enter {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
   }
 }
 @keyframes dialog-in {
@@ -2657,10 +2521,10 @@ h2 {
     font-size: 47px;
   }
   .radar-node {
-    font-size: 9px;
+    font-size: 12px;
   }
   .panel-heading {
-    font-size: 8px;
+    font-size: 12px;
     letter-spacing: 1px;
   }
   .recognition-row:hover {
@@ -2670,13 +2534,13 @@ h2 {
     left: 12px;
     bottom: 12px;
     padding: 8px 10px;
-    font-size: 7px;
+    font-size: 12px;
   }
   .hero .eyebrow {
-    font-size: 9px;
+    font-size: 12px;
   }
   .project-meta {
-    font-size: 8px;
+    font-size: 12px;
   }
   .project-content h3 {
     font-size: 20px;
@@ -2694,7 +2558,7 @@ h2 {
     font-size: 35px;
   }
   .nav-menu > a {
-    font-size: 10px;
+    font-size: 12px;
     padding: 10px;
   }
   .hero {
@@ -2712,27 +2576,20 @@ h2 {
     font-size: 40px;
   }
   .panel-footer > span {
-    font-size: 6px;
+    font-size: 12px;
   }
   .project-content h3 {
     font-size: 23px;
-  }
-  .filter-button {
-    font-size: 8px;
-    padding: 9px 10px;
-  }
-  .filter-button span {
-    margin-left: 7px;
   }
   .hero-actions {
     gap: 16px;
   }
   .hero-actions .button {
-    font-size: 10px;
+    font-size: 12px;
     gap: 15px;
   }
   .hero-actions .text-link {
-    font-size: 10px;
+    font-size: 12px;
     gap: 8px;
   }
 }
@@ -2743,32 +2600,6 @@ h2 {
 }
 .project-grid {
   view-transition-name: project-grid;
-}
-::view-transition-group(project-grid) {
-  animation-duration: 0.38s;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-::view-transition-old(project-grid) {
-  animation: project-out 0.22s ease both;
-}
-::view-transition-new(project-grid) {
-  animation: project-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-@keyframes project-out {
-  to {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-}
-@keyframes project-in {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
 .hero {
   grid-template-columns: 1.06fr 1fr;
@@ -2881,7 +2712,7 @@ h1 {
   background: radial-gradient(circle, #0b1025f5, #0b1025d9 45%, #0b102500 73%);
 }
 .core-index {
-  font-size: 7px;
+  font-size: 12px;
   letter-spacing: 1.5px;
   color: var(--violet);
   margin-bottom: 17px;
@@ -2892,14 +2723,14 @@ h1 {
   font-weight: 500;
 }
 .focus-panel .core-caption {
-  font-size: 6px;
+  font-size: 12px;
   letter-spacing: 1.1px;
   max-width: 55%;
   text-align: center;
 }
 .focus-panel .radar-node {
   z-index: 3;
-  font-size: 10px;
+  font-size: 12px;
   border-radius: 3px;
   padding: 10px 12px;
   background: #0d1429e8;
@@ -2938,7 +2769,7 @@ h1 {
   bottom: 18%;
 }
 .focus-panel .radar-coordinate {
-  font-size: 6px;
+  font-size: 12px;
   color: #8395c7;
   opacity: 0.7;
 }
@@ -2967,7 +2798,7 @@ h1 {
 }
 .focus-hint {
   color: #778bb2;
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.4px;
   padding: 0 14px;
   margin-top: 9px;
@@ -3015,7 +2846,7 @@ h1 {
   backdrop-filter: blur(10px);
   padding: 14px 20px;
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 1.5px;
   color: var(--accent);
   transition:
@@ -3058,7 +2889,7 @@ h1 {
 }
 .project-distinction {
   font-family: var(--mono);
-  font-size: 8px !important;
+  font-size: 12px !important;
   line-height: 1.6 !important;
   color: var(--pink) !important;
   min-height: auto !important;
@@ -3163,7 +2994,7 @@ h1 {
   border-top: 1px solid var(--line);
   padding-top: 12px;
   margin-bottom: 22px;
-  font-size: 11px;
+  font-size: 13px;
 }
 .credential-syllabus summary {
   list-style: none;
@@ -3191,7 +3022,7 @@ h1 {
 .credential-syllabus ul {
   margin: 12px 0 4px;
   padding-left: 15px;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.8;
   color: var(--muted);
 }
@@ -3275,7 +3106,7 @@ h1 {
   border-radius: 3px;
   padding: 8px 12px;
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 12px;
   display: inline-flex;
   align-items: center;
   gap: 17px;
@@ -3306,7 +3137,7 @@ h1 {
   border: 1px solid #4c7098;
   padding: 8px 12px;
   border-radius: 3px;
-  font-size: 10px;
+  font-size: 12px;
   display: flex;
   gap: 18px;
   backdrop-filter: blur(10px);
@@ -3359,14 +3190,14 @@ h1 {
   border: 0;
   padding: 4px 0;
   background: transparent;
-  font-size: 11px;
+  font-size: 13px;
 }
 .dialog-navigation button > span {
   color: var(--accent);
   font-size: 18px;
 }
 .dialog-counter {
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 2px;
   color: var(--muted);
 }
@@ -3389,7 +3220,7 @@ h1 {
     font-size: 50px;
   }
   .focus-panel .radar-node {
-    font-size: 8px;
+    font-size: 12px;
     padding: 8px 10px;
   }
   .lead-project .project-content {
@@ -3432,14 +3263,14 @@ h1 {
     font-size: 54px;
   }
   .focus-panel .radar-node {
-    font-size: 9px;
+    font-size: 12px;
     padding: 9px 11px;
   }
   .focus-detail {
     min-height: 76px;
   }
   .focus-hint {
-    font-size: 8px;
+    font-size: 12px;
   }
   .lead-project {
     grid-template-columns: 1fr;
@@ -3501,7 +3332,7 @@ h1 {
     font-size: 18px;
   }
   .recognition-type {
-    font-size: 6px;
+    font-size: 12px;
   }
   .contact-grid h2 {
     font-size: 85px;
@@ -3535,15 +3366,15 @@ h1 {
     font-size: 44px;
   }
   .focus-panel .radar-node {
-    font-size: 8px;
+    font-size: 12px;
     padding: 8px 9px;
   }
   .core-index {
-    font-size: 6px;
+    font-size: 12px;
     margin-bottom: 13px;
   }
   .focus-panel .core-caption {
-    font-size: 5px;
+    font-size: 12px;
     max-width: 58%;
   }
   .focus-detail {
@@ -3551,15 +3382,15 @@ h1 {
     gap: 10px;
   }
   .focus-detail p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .focus-panel .panel-heading {
-    font-size: 7px;
+    font-size: 12px;
     padding-inline: 5px;
   }
   .focus-hint {
     padding-left: 5px;
-    font-size: 7px;
+    font-size: 12px;
   }
   .lead-project .project-image {
     height: 330px;
@@ -3573,7 +3404,7 @@ h1 {
     letter-spacing: -1.8px;
   }
   .project-distinction {
-    font-size: 7px !important;
+    font-size: 12px !important;
   }
   .recognition-row {
     gap: 15px;
@@ -3590,11 +3421,11 @@ h1 {
     line-height: 1.3;
   }
   .recognition-body > span:last-child {
-    font-size: 9px;
+    font-size: 12px;
     max-width: 200px;
   }
   .recognition-type {
-    font-size: 6px;
+    font-size: 12px;
     letter-spacing: 0.4px;
   }
   .certificate-link > span {
@@ -3611,21 +3442,21 @@ h1 {
     padding: 12px;
   }
   .dialog-toolbar > .mono {
-    font-size: 6px;
+    font-size: 12px;
     max-width: 160px;
   }
   .dialog-navigation {
     padding: 12px 16px;
   }
   .dialog-navigation button {
-    font-size: 10px;
+    font-size: 12px;
     gap: 10px;
   }
   .detail-dialog.is-project {
     width: calc(100% - 24px);
   }
   .image-zoom-toggle {
-    font-size: 9px;
+    font-size: 12px;
     right: 10px;
     bottom: 10px;
   }
