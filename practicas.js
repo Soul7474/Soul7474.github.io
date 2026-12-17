@@ -34,6 +34,19 @@
     target.element.open = true;
     target.element.scrollIntoView({ behavior: "instant" });
   };
+  // Al abrirse, la tarjeta ocupa toda la fila y puede cambiar de sitio:
+  // se compensa el desplazamiento para que siga donde se ha pulsado.
+  for (const { element } of groups) {
+    const summary = element.querySelector("summary");
+    summary.addEventListener("click", () => {
+      const before = summary.getBoundingClientRect().top;
+      requestAnimationFrame(() => {
+        const moved = summary.getBoundingClientRect().top - before;
+        if (moved) scrollBy({ top: moved, behavior: "instant" });
+      });
+    });
+  }
+
   addEventListener("hashchange", openFromHash);
   document.addEventListener("click", (event) => {
     const link = event.target.closest('a[href^="#"]');
