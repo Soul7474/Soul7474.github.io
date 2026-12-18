@@ -635,3 +635,34 @@
     height: 26px;
   }
 }
+
+/* Logotipos de las empresas en la experiencia */
+.company-logo {
+  display: block;
+  flex: none;
+  width: auto;
+}
+.company-logo-solveit {
+  height: 56px;
+}
+.company-logo-sesame {
+  height: 34px;
+}
+.experience-company > a {
+  display: inline-flex;
+  align-items: center;
+}
+@media (max-width: 760px) {
+  .company-logo-solveit {
+    height: 50px;
+  }
+  .company-logo-sesame {
+    height: 30px;
+  }
+}
+@media (max-width: 374px) {
+  .experience-company .experience-location {
+    grid-column: 1/-1;
+    grid-row: 4;
+  }
+}
