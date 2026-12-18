@@ -513,3 +513,125 @@
     font-size: clamp(17px, 5.2vw, 21px);
   }
 }
+
+/* Logotipos oficiales (Simple Icons, CC0) e iconos propios en etiquetas */
+.lg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: currentColor;
+}
+.tags li,
+.skill-block li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.tags .lg,
+.tags .ico {
+  width: 14px;
+  height: 14px;
+}
+.skill-block .lg,
+.skill-block .ico {
+  width: 17px;
+  height: 17px;
+}
+.lab-icon .lg {
+  width: 36px;
+  height: 36px;
+}
+.v-logo {
+  fill: currentColor;
+}
+.v-node use.v-logo {
+  fill: currentColor;
+  stroke: none;
+}
+.credential-issuer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.credential-issuer .lg {
+  width: 22px;
+  height: 22px;
+}
+.contact-links a {
+  position: relative;
+}
+.contact-logo {
+  width: 15px;
+  height: 15px;
+  margin-right: 8px;
+  vertical-align: -3px;
+}
+
+/* Franja de tecnologías */
+.stack-strip {
+  border-bottom: 1px solid var(--line);
+  background: #07101cf2;
+}
+.stack-strip .container {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding-block: 22px;
+}
+.stack-title {
+  flex: none;
+  max-width: 130px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.stack-list {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stack-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.stack-logo {
+  width: 30px;
+  height: 30px;
+}
+.stack-list span {
+  color: #c9d6de;
+  font-size: 12px;
+  line-height: 1.2;
+}
+@media (max-width: 1100px) {
+  .stack-strip .container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .stack-title {
+    max-width: none;
+  }
+  .stack-list {
+    width: 100%;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: 18px;
+  }
+}
+@media (max-width: 520px) {
+  .stack-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .stack-logo {
+    width: 26px;
+    height: 26px;
+  }
+}
