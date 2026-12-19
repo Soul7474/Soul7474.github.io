@@ -199,6 +199,78 @@
     }
   });
 
+  // Tool buttons: each list deals its buttons in just before it reaches the
+  // screen (nothing is hidden or layered at load), then one button at a time
+  // pings while the list stays in view.
+  const toolLists = [...document.querySelectorAll(".skill-block ul, .tags")].filter(
+    (list) => list.querySelector(".tool-link"),
+  );
+  document.querySelectorAll(".stack-list li").forEach((item, i) => {
+    item.style.setProperty("--i", i);
+  });
+  if ("IntersectionObserver" in window && toolLists.length) {
+    const visibleLists = new Set();
+    const dealt = new WeakSet();
+    const dealIn = (list) => {
+      dealt.add(list);
+      if (!enabled()) return;
+      list.querySelectorAll(".tool-link").forEach((link, i) => {
+        link.animate(
+          [
+            { opacity: 0, transform: "translateY(22px) scale(0.8)" },
+            { opacity: 1, transform: "none" },
+          ],
+          {
+            duration: 520,
+            delay: i * 32,
+            easing: "cubic-bezier(.2,.9,.25,1.25)",
+            fill: "backwards",
+          },
+        );
+      });
+    };
+    const listObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const list = entry.target;
+          if (entry.isIntersecting) {
+            visibleLists.add(list);
+            if (!dealt.has(list)) dealIn(list);
+          } else visibleLists.delete(list);
+        }
+      },
+      { rootMargin: "0px 0px 12% 0px" },
+    );
+    toolLists.forEach((list) => listObserver.observe(list));
+    setInterval(() => {
+      if (!enabled() || document.hidden) return;
+      visibleLists.forEach((list) => {
+        const links = [...list.querySelectorAll(".tool-link:not(:hover)")];
+        if (!links.length) return;
+        const link = links[Math.floor(Math.random() * links.length)];
+        link.classList.add("is-ping");
+        setTimeout(() => link.classList.remove("is-ping"), 1000);
+      });
+    }, 1600);
+  }
+
+  // Chapter labels flicker on like neon the first time they are seen.
+  if ("IntersectionObserver" in window) {
+    const signObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries)
+          if (entry.isIntersecting) {
+            if (enabled()) entry.target.classList.add("is-lit");
+            signObserver.unobserve(entry.target);
+          }
+      },
+      { threshold: 1 },
+    );
+    document
+      .querySelectorAll(".section-heading .eyebrow, .contact-top .eyebrow")
+      .forEach((sign) => signObserver.observe(sign));
+  }
+
   if (document.readyState === "complete") setTimeout(addBeams, 1200);
   else addEventListener("load", () => setTimeout(addBeams, 1200), { once: true });
 })();

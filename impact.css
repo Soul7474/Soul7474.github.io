@@ -442,3 +442,325 @@ a:focus-visible > .roll > span {
     transition: none;
   }
 }
+
+/* ---------------------------------------------------------------------
+   Tools: every technology is its own button to the product's website.
+   --------------------------------------------------------------------- */
+.skill-block li:has(> .tool-link),
+.tags li:has(> .tool-link) {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.tool-link {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--tool) 40%, #3d5966);
+  background: #081320d9;
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.25s,
+    box-shadow 0.25s,
+    color 0.25s,
+    opacity 0.5s;
+}
+.tags .tool-link {
+  padding: 4px 8px;
+  background: #0c2530;
+  color: #b7d4d6;
+}
+/* A fill in the tool's own colour sweeps in from the left. */
+.tool-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--tool) 30%, transparent),
+    color-mix(in srgb, var(--tool) 8%, transparent)
+  );
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.tool-link:hover,
+.tool-link:focus-visible {
+  border-color: var(--tool);
+  color: #fff;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--tool) 35%, transparent),
+    0 12px 26px -14px var(--tool);
+}
+.tool-link:hover::before,
+.tool-link:focus-visible::before {
+  transform: scaleX(1);
+}
+.tool-link > svg {
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1.5);
+}
+.tool-link:hover > svg,
+.tool-link:focus-visible > svg {
+  transform: rotate(-14deg) scale(1.25);
+}
+.tool-go {
+  display: inline-block;
+  width: 0;
+  overflow: hidden;
+  opacity: 0;
+  color: var(--tool);
+  transform: translate(-6px, 4px);
+  transition:
+    width 0.3s,
+    opacity 0.25s,
+    transform 0.35s cubic-bezier(0.2, 0.9, 0.2, 1.4);
+}
+.tool-link:hover .tool-go,
+.tool-link:focus-visible .tool-go {
+  width: 0.9em;
+  opacity: 1;
+  transform: none;
+}
+/* A ring pings out from one tool at a time while the list is on screen. */
+.tool-link::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--tool);
+  opacity: 0;
+  pointer-events: none;
+}
+.tool-link.is-ping {
+  border-color: var(--tool);
+}
+.tool-link.is-ping::after {
+  animation: tool-ping 1s ease-out;
+}
+.tool-link.is-ping > svg {
+  animation: tool-hop 0.6s cubic-bezier(0.2, 0.9, 0.2, 1.5);
+}
+@keyframes tool-ping {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.35, 1.8);
+  }
+}
+@keyframes tool-hop {
+  40% {
+    transform: translateY(-5px) rotate(-12deg) scale(1.2);
+  }
+}
+/* Technology strip under the opening: logos that are links, bobbing in a
+   slow wave. */
+.stack-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 4px;
+  border: 1px solid transparent;
+  background: none;
+  text-align: center;
+}
+.stack-link > span:not(.sr-only) {
+  color: #c9d6de;
+  font-size: 12px;
+  line-height: 1.2;
+  transition: color 0.25s;
+}
+.stack-link:hover > span:not(.sr-only),
+.stack-link:focus-visible > span:not(.sr-only) {
+  color: var(--tool);
+}
+.stack-link:hover > svg,
+.stack-link:focus-visible > svg {
+  transform: translateY(-6px) rotate(-10deg) scale(1.2);
+}
+.scene-on .stack-list li .stack-logo {
+  animation: stack-bob 3.6s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -0.3s);
+}
+.stack-link:hover .stack-logo {
+  animation: none;
+}
+@keyframes stack-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -5px;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   The rest of the page: entrances tied to scrolling (run by the browser's
+   compositor), plus a few small idle details.
+   --------------------------------------------------------------------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.motion-paused) .journey-step {
+      animation: from-right linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    html:not(.motion-paused) .journey-step + .journey-step {
+      animation-range: entry 10% cover 40%;
+    }
+    html:not(.motion-paused) .recognition-row {
+      animation: from-left linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    html:not(.motion-paused) .recognition-row:nth-child(even) {
+      animation-range: entry 8% cover 38%;
+    }
+    html:not(.motion-paused) .recognition-icon {
+      animation: icon-spin-in linear backwards;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+    html:not(.motion-paused) .lab-group {
+      animation: rise-in linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+    html:not(.motion-paused) .lab-icon {
+      animation: icon-spin-in linear backwards;
+      animation-timeline: view();
+      animation-range: entry 5% cover 30%;
+    }
+  }
+}
+@keyframes from-right {
+  from {
+    opacity: 0;
+    translate: 60px 0;
+  }
+}
+@keyframes from-left {
+  from {
+    opacity: 0;
+    translate: -70px 0;
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+    scale: 0.96;
+  }
+}
+@keyframes icon-spin-in {
+  from {
+    rotate: -120deg;
+    scale: 0.3;
+  }
+}
+/* The current step of the journey keeps pinging. */
+.current .journey-marker::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 1px solid var(--acid);
+  border-radius: 50%;
+  opacity: 0;
+}
+.scene-on .current .journey-marker::after {
+  animation: marker-ping 2.4s ease-out infinite;
+}
+@keyframes marker-ping {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3.4);
+  }
+}
+/* Chapter labels flicker on like a neon sign when their title appears. */
+.eyebrow.is-lit {
+  animation: neon-on 0.9s steps(1, end) both;
+}
+@keyframes neon-on {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 0.2;
+  }
+  30% {
+    opacity: 1;
+  }
+  44% {
+    opacity: 0.4;
+  }
+  52%,
+  100% {
+    opacity: 1;
+  }
+}
+/* The question mark of "¿Hablamos?" keeps nudging. */
+#contact-title > span {
+  display: inline-block;
+  transform-origin: 50% 85%;
+}
+.scene-on #contact-title > span {
+  animation: ask-nudge 3.2s cubic-bezier(0.3, 1.6, 0.5, 1) infinite;
+}
+@keyframes ask-nudge {
+  0%,
+  70%,
+  100% {
+    rotate: 0deg;
+  }
+  76% {
+    rotate: 16deg;
+  }
+  84% {
+    rotate: -10deg;
+  }
+  90% {
+    rotate: 5deg;
+  }
+}
+
+.motion-paused .tool-link,
+.motion-paused .tool-link::after,
+.motion-paused .tool-link > svg,
+.motion-paused .stack-logo,
+.motion-paused .journey-marker::after,
+.motion-paused .eyebrow,
+.motion-paused #contact-title > span {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tool-link,
+  .tool-link::after,
+  .tool-link > svg,
+  .stack-logo,
+  .journey-marker::after,
+  .eyebrow,
+  #contact-title > span {
+    animation: none !important;
+  }
+  .tool-link > svg,
+  .tool-go,
+  .tool-link::before {
+    transition: none;
+  }
+}
