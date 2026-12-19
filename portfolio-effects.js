@@ -14,7 +14,6 @@
   const motionLabel = motionButton.querySelector(".motion-label");
   const progressBar = document.querySelector(".reading-progress");
   const city = document.querySelector(".scene-pan");
-  const cityOffset = document.querySelector(".scene-offset");
   let paused = false;
   try {
     paused = localStorage.getItem("portfolio-motion") === "paused";
@@ -68,9 +67,27 @@
       "rgba(69,215,255,.19)",
       "rgba(118,231,250,.37)",
     ];
+    // The globe takes the colour of the area the hero is showing.
+    const tint = [118, 231, 250],
+      tintTarget = [118, 231, 250];
+    let tintColor = "rgb(118,231,250)";
+    function setTint(hex) {
+      const n = parseInt(hex.slice(1), 16);
+      tintTarget[0] = n >> 16;
+      tintTarget[1] = (n >> 8) & 255;
+      tintTarget[2] = n & 255;
+    }
     function draw(dt) {
       if (!ctx || !size) return;
       angle += dt * 0.09;
+      if (tint.some((v, i) => Math.abs(v - tintTarget[i]) > 0.5)) {
+        const k = 1 - Math.exp(-dt / 0.3);
+        for (let i = 0; i < 3; i++) tint[i] += (tintTarget[i] - tint[i]) * k;
+        const rgb = tint.map(Math.round).join(",");
+        colors[1] = `rgba(${rgb},.2)`;
+        colors[2] = `rgba(${rgb},.42)`;
+        tintColor = `rgb(${rgb})`;
+      }
       const follow = 1 - Math.exp(-dt / 0.16);
       lookX += (pointerX - lookX) * follow;
       lookY += (pointerY - lookY) * follow;
@@ -121,7 +138,7 @@
             Math.PI * 2,
           );
         }
-        ctx.fillStyle = color ? "#8af0ff" : "#ff83e3";
+        ctx.fillStyle = color ? tintColor : "#ff83e3";
         ctx.fill();
       }
     }
@@ -135,10 +152,43 @@
       if (ctx) ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       draw(0);
     }
-    return { draw, resize };
+    return { draw, resize, setTint };
   }
 
   const globe = createGlobe(document.querySelector("#signalGlobe"));
+  // City parallax: each layer drifts against the cursor by its depth, and a
+  // soft light follows the cursor across the sky.
+  const scene = document.querySelector(".urban-scene");
+  const spot = document.querySelector(".scene-spot");
+  const DEPTH = { far: 10, mid: 24, near: 44 };
+  const layers = [...document.querySelectorAll(".city-layer")].map((el) => ({
+    el,
+    depth: DEPTH[el.dataset.depth] || 0,
+  }));
+  let parallaxX = 0,
+    parallaxY = 0,
+    spotOn = false,
+    spotX = 0,
+    spotY = 0,
+    spotTargetX = 0,
+    spotTargetY = 0;
+  function updateParallax(dt) {
+    const k = 1 - Math.exp(-dt / 0.14);
+    const dx = pointerX - parallaxX,
+      dy = pointerY - parallaxY;
+    if (Math.abs(dx) + Math.abs(dy) > 0.0005) {
+      parallaxX += dx * k;
+      parallaxY += dy * k;
+      for (const layer of layers)
+        layer.el.style.transform = `translate3d(${(-parallaxX * layer.depth).toFixed(2)}px,${(-parallaxY * layer.depth * 0.35).toFixed(2)}px,0)`;
+    }
+    if (spotOn) {
+      const s = 1 - Math.exp(-dt / 0.09);
+      spotX += (spotTargetX - spotX) * s;
+      spotY += (spotTargetY - spotY) * s;
+      spot.style.transform = `translate3d(${spotX.toFixed(1)}px,${spotY.toFixed(1)}px,0)`;
+    }
+  }
   const zones = [...document.querySelectorAll(".chapter-zone")].map(
     (element) => ({
       element,
@@ -231,7 +281,10 @@
     if (scrollDirty) updateScroll(dt);
     // Only the globe animates, so frames run only while it is on screen.
     const animating = active && started && !obscured && heroVisible;
-    if (animating) globe.draw(dt);
+    if (animating) {
+      globe.draw(dt);
+      updateParallax(dt);
+    }
     if (animating || scrollDirty || needsMeasure)
       frame = requestAnimationFrame(tick);
   }
@@ -264,10 +317,11 @@
       new CustomEvent("portfolio:motionchange", { detail: { active } }),
     );
     if (!active) {
-      cityOffset.style.transform = "none";
-      document
-        .querySelectorAll(".credential-card,.focus-panel")
-        .forEach((card) => card.style.removeProperty("transform"));
+      pointerX = pointerY = parallaxX = parallaxY = 0;
+      spotOn = false;
+      scene.classList.remove("has-spot");
+      for (const layer of layers) layer.el.style.removeProperty("transform");
+      releaseTilt();
     }
     needsMeasure = true;
     scrollDirty = true;
@@ -348,49 +402,179 @@
     }).observe(document.querySelector("#signalGlobe"));
   }
   const hero = document.querySelector(".hero");
-  let scenePointerFrame = 0;
   hero.addEventListener(
     "pointermove",
     (event) => {
       if (!active || !finePointer.matches) return;
       pointerX = event.clientX / viewWidth - 0.5;
       pointerY = event.clientY / viewHeight - 0.5;
-      if (!scenePointerFrame)
-        scenePointerFrame = requestAnimationFrame(() => {
-          cityOffset.style.transform = `translate3d(${-pointerX * 8}px,${-pointerY * 5}px,0)`;
-          scenePointerFrame = 0;
-        });
+      spotTargetX = event.clientX;
+      spotTargetY = event.clientY;
+      if (!spotOn) {
+        spotOn = true;
+        spotX = spotTargetX;
+        spotY = spotTargetY;
+        scene.classList.add("has-spot");
+      }
+      requestFrame();
     },
     { passive: true },
   );
   hero.addEventListener("pointerleave", () => {
     pointerX = pointerY = 0;
-    if (scenePointerFrame) cancelAnimationFrame(scenePointerFrame);
-    scenePointerFrame = 0;
-    cityOffset.style.transform = "none";
+    spotOn = false;
+    scene.classList.remove("has-spot");
   });
-  document
-    .querySelectorAll(".project-card,.credential-card,.focus-panel")
-    .forEach((card) => {
-      let pointerFrame = 0;
-      card.addEventListener("pointermove", (event) => {
-        if (!active || !finePointer.matches || pointerFrame) return;
-        pointerFrame = requestAnimationFrame(() => {
-          const rect = card.getBoundingClientRect(),
-            x = event.clientX - rect.left,
-            y = event.clientY - rect.top;
-          card.style.setProperty("--pointer-x", `${x}px`);
-          card.style.setProperty("--pointer-y", `${y}px`);
-          if (!card.classList.contains("project-card"))
-            card.style.transform = `perspective(1000px) rotateX(${-(y / rect.height - 0.5) * 3}deg) rotateY(${(x / rect.width - 0.5) * 4}deg)`;
-          pointerFrame = 0;
-        });
-      });
-      card.addEventListener("pointerleave", () => {
-        if (pointerFrame) cancelAnimationFrame(pointerFrame);
-        pointerFrame = 0;
-        card.style.removeProperty("transform");
-      });
+
+  // Area colour: the hero map, a hovered highlight or the tour sets it, and the
+  // city, its lights and the globe all follow.
+  const AREA_COLORS = {
+    systems: "#f1ff28",
+    network: "#34edff",
+    cloud: "#b08aff",
+    security: "#ff468c",
+  };
+  let selectedArea = "systems";
+  function showArea(key) {
+    if (!AREA_COLORS[key]) return;
+    scene.dataset.area = key;
+    globe.setTint(AREA_COLORS[key]);
+    requestFrame();
+  }
+  document.addEventListener("portfolio:area", (event) => {
+    selectedArea = event.detail;
+    showArea(selectedArea);
+  });
+  const badgeAreas = ["systems", "network", "cloud", "security"];
+  document.querySelectorAll(".hero-badges a").forEach((badge, index) => {
+    badge.addEventListener("pointerenter", () => showArea(badgeAreas[index]));
+    badge.addEventListener("pointerleave", () => showArea(selectedArea));
+    badge.addEventListener("focus", () => showArea(badgeAreas[index]));
+    badge.addEventListener("blur", () => showArea(selectedArea));
+  });
+
+  // Tactile 3D: cards and buttons lean toward the cursor, catch a glare where
+  // it points, pull slightly toward it and sink when pressed. Mouse or
+  // trackpad only, and off while effects are paused.
+  const TILT_GROUPS = [
+    [".button-primary, .nav-contact", { tilt: 14, magnet: 0.28, lift: -3 }],
+    [".hero-badges a, .contact-links a", { tilt: 14, magnet: 0.1, lift: -2 }],
+    [
+      ".case-card, .experience-card, .skill-block, .credential-card, .project-card",
+      { tilt: 5, magnet: 0, lift: -4 },
+    ],
+    [".focus-panel", { tilt: 4, magnet: 0, lift: 0 }],
+  ];
+  const TILT_ANY = TILT_GROUPS.map(([selector]) => selector).join(",");
+  // Nothing is prepared at load: one delegated listener sets an element up
+  // the first time the cursor reaches it, so phones and the first render pay
+  // nothing for this.
+  let tilted = null,
+    tiltOptions = null,
+    tiltRect = null,
+    tiltScroll = 0,
+    tiltEvent = null,
+    tiltPressed = false,
+    tiltFrame = 0;
+  const usable = (event) =>
+    active && finePointer.matches && event.pointerType !== "touch";
+  function prepare(element) {
+    if (element.dataset.fx) return;
+    element.dataset.fx = "1";
+    const glare = document.createElement("span");
+    glare.className = "fx-glare";
+    glare.setAttribute("aria-hidden", "true");
+    element.append(glare);
+    if (getComputedStyle(element).position === "static")
+      element.style.position = "relative";
+    element.classList.add("fx-tilt");
+  }
+  function applyTilt() {
+    tiltFrame = 0;
+    if (!tilted || !tiltEvent) return;
+    const r = tiltRect,
+      top = r.top - (scrollY - tiltScroll),
+      x = Math.max(0, Math.min(1, (tiltEvent.clientX - r.left) / r.width)),
+      y = Math.max(0, Math.min(1, (tiltEvent.clientY - top) / r.height)),
+      o = tiltOptions;
+    tilted.style.setProperty("--pointer-x", `${x * r.width}px`);
+    tilted.style.setProperty("--pointer-y", `${y * r.height}px`);
+    tilted.style.setProperty("--gx", `${x * 100}%`);
+    tilted.style.setProperty("--gy", `${y * 100}%`);
+    const mx = (x - 0.5) * r.width * o.magnet,
+      my = (y - 0.5) * r.height * o.magnet + o.lift + (tiltPressed ? 2 : 0);
+    tilted.style.transform =
+      `perspective(${Math.round(Math.max(700, r.width * 2.2))}px) ` +
+      `translate3d(${mx.toFixed(1)}px,${my.toFixed(1)}px,0) ` +
+      `rotateX(${((0.5 - y) * o.tilt).toFixed(2)}deg) ` +
+      `rotateY(${((x - 0.5) * o.tilt).toFixed(2)}deg)` +
+      (tiltPressed ? " scale(0.96)" : "");
+  }
+  function scheduleTilt() {
+    if (!tiltFrame) tiltFrame = requestAnimationFrame(applyTilt);
+  }
+  function releaseTilt() {
+    if (!tilted) return;
+    if (tiltFrame) cancelAnimationFrame(tiltFrame);
+    tiltFrame = 0;
+    tilted.classList.remove("is-tilting");
+    tilted.style.removeProperty("transform");
+    tilted = tiltEvent = null;
+    tiltPressed = false;
+  }
+  document.addEventListener(
+    "pointerover",
+    (event) => {
+      if (!usable(event)) return;
+      const element = event.target.closest(TILT_ANY);
+      if (element === tilted) return;
+      releaseTilt();
+      if (!element) return;
+      prepare(element);
+      tiltOptions = TILT_GROUPS.find(([selector]) =>
+        element.matches(selector),
+      )[1];
+      tilted = element;
+      tiltRect = element.getBoundingClientRect();
+      tiltScroll = scrollY;
+      element.classList.add("is-tilting");
+    },
+    { passive: true },
+  );
+  document.addEventListener(
+    "pointermove",
+    (event) => {
+      if (!tilted || !usable(event)) return;
+      tiltEvent = event;
+      scheduleTilt();
+    },
+    { passive: true },
+  );
+  document.addEventListener(
+    "pointerout",
+    (event) => {
+      if (tilted && !tilted.contains(event.relatedTarget)) releaseTilt();
+    },
+    { passive: true },
+  );
+  document.addEventListener("pointerdown", (event) => {
+    if (!tilted || !usable(event)) return;
+    tiltPressed = true;
+    tiltEvent = event;
+    scheduleTilt();
+  });
+  document.addEventListener("pointerup", () => {
+    if (!tiltPressed) return;
+    tiltPressed = false;
+    scheduleTilt();
+  });
+  // The idle light sweep on the main buttons is added once the page is idle.
+  const addSheen = () =>
+    document.querySelectorAll(".button-primary").forEach((button) => {
+      const sheen = document.createElement("span");
+      sheen.className = "fx-sheen";
+      sheen.setAttribute("aria-hidden", "true");
+      button.append(sheen);
     });
   const dialog = document.querySelector("#detailDialog");
   new MutationObserver(() => {
@@ -404,6 +588,8 @@
   // its first still frame.
   const startScene = () => {
     started = true;
+    addSheen();
+    scene.classList.add("scene-live");
     requestFrame();
   };
   const startWhenIdle = () =>

@@ -92,25 +92,20 @@
     />
     <link
       rel="preload"
-      href="images/backgrounds/after-hours-city.webp"
-      as="image"
-      fetchpriority="high"
-    />
-    <link
-      rel="preload"
       href="fonts/BarlowCondensed-ExtraBoldItalic.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="templatemo-prism-flux.css?v=20261219a" />
-    <link rel="stylesheet" href="edgerunner-theme.css?v=20261219a" />
-    <link rel="stylesheet" href="chapter-variations.css?v=20261219a" />
-    <link rel="stylesheet" href="practicas.css?v=20261219a" />
-    <link rel="stylesheet" href="visual.css?v=20261219a" />
-    <script src="templatemo-prism-scripts.js?v=20261219a" defer></script>
-    <script src="portfolio-effects.js?v=20261219a" defer></script>
-    <script src="practicas.js?v=20261219a" defer></script>
+    <link rel="stylesheet" href="templatemo-prism-flux.css?v=20261219h" />
+    <link rel="stylesheet" href="edgerunner-theme.css?v=20261219h" />
+    <link rel="stylesheet" href="chapter-variations.css?v=20261219h" />
+    <link rel="stylesheet" href="practicas.css?v=20261219h" />
+    <link rel="stylesheet" href="visual.css?v=20261219h" />
+    <link rel="stylesheet" href="scene.css?v=20261219h" />
+    <script src="templatemo-prism-scripts.js?v=20261219h" defer></script>
+    <script src="portfolio-effects.js?v=20261219h" defer></script>
+    <script src="practicas.js?v=20261219h" defer></script>
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -141,18 +136,20 @@
       <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 2.800h10v18.400H7zM11 18h2"/></symbol>
       <symbol id="i-badge" viewBox="0 0 24 24"><path d="m12 2.5 8.2 4.700v9.600L12 21.500l-8.2-4.700V7.200zM8.5 12l2.5 2.5 4.5-5"/></symbol>
     </svg>
-    <div class="urban-scene" aria-hidden="true">
+    <div class="urban-scene" data-area="systems" aria-hidden="true">
       <div class="scene-offset">
         <div class="scene-pan">
-          <img
-            src="images/backgrounds/after-hours-city.webp"
-            alt=""
-            width="1672"
-            height="941"
-            fetchpriority="high"
-          />
+          <div class="sky-stars"></div>
+          <div class="sky-stars is-twinkle"></div>
+          <div class="sky-sun"></div>
+          <div class="city-layer" data-depth="far"></div>
+          <div class="city-traffic"><i></i><i></i><i></i><i></i></div>
+          <div class="city-layer" data-depth="mid"></div>
+          <div class="city-layer" data-depth="near"></div>
+          <div class="city-floor"><i></i></div>
         </div>
       </div>
+      <div class="scene-spot"></div>
       <div class="scene-shade"></div>
       <div class="scene-grain"></div>
       <div class="scene-scan"></div>

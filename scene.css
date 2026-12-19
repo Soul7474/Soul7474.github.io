@@ -1,0 +1,422 @@
+/* Layered neon city. The sky, sun, horizon and floor take the colour of the
+   area the hero is showing. Only transforms and opacity animate. */
+@property --scene-glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f1ff28;
+}
+@property --shine {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+.urban-scene {
+  --scene-glow: #f1ff28;
+  --floor: 17vh;
+  transition: --scene-glow 1.2s ease;
+}
+.urban-scene[data-area="network"] {
+  --scene-glow: #34edff;
+}
+.urban-scene[data-area="cloud"] {
+  --scene-glow: #b08aff;
+}
+.urban-scene[data-area="security"] {
+  --scene-glow: #ff468c;
+}
+.scene-pan {
+  position: relative;
+  animation: none;
+  background:
+    radial-gradient(
+      90% 60% at 72% calc(100% - var(--floor)),
+      color-mix(in srgb, var(--scene-glow) 38%, transparent),
+      transparent 72%
+    ),
+    linear-gradient(#03050c 0%, #0b0d28 40%, #2a1240 76%, #050810 100%);
+}
+.sky-stars {
+  position: absolute;
+  inset: 0 0 48%;
+  background-image:
+    radial-gradient(circle at 23px 41px, #fff 0 1px, transparent 1.6px),
+    radial-gradient(circle at 137px 92px, #bfe9ff 0 1px, transparent 1.6px),
+    radial-gradient(circle at 201px 17px, #fff 0 0.8px, transparent 1.4px),
+    radial-gradient(circle at 74px 160px, #ffd6f0 0 0.8px, transparent 1.4px),
+    radial-gradient(circle at 250px 130px, #fff 0 1px, transparent 1.6px);
+  background-size: 280px 190px;
+  opacity: 0.45;
+}
+.sky-stars.is-twinkle {
+  background-size: 350px 240px;
+  background-position: 90px 60px;
+  opacity: 0.3;
+}
+.sky-sun {
+  position: absolute;
+  left: 72%;
+  bottom: calc(var(--floor) + 6vh);
+  width: min(50vw, 640px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, 42%);
+  background: linear-gradient(
+    var(--scene-glow),
+    color-mix(in srgb, var(--scene-glow) 45%, #ff468c) 60%,
+    transparent 92%
+  );
+  opacity: 0.8;
+}
+/* Each depth is one pre-rendered image (silhouette and lit windows), so the
+   browser composites three plain layers instead of masking many. */
+.city-layer {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: calc(var(--floor) - 1px);
+  height: var(--h);
+  background: var(--img) 0 100% / auto 100% repeat-x;
+}
+.city-layer[data-depth="far"] {
+  --h: 54vh;
+  --img: url("images/backgrounds/city-far.webp");
+}
+.city-layer[data-depth="mid"] {
+  --h: 44vh;
+  --img: url("images/backgrounds/city-mid.webp");
+  background-position-x: -700px;
+}
+.city-layer[data-depth="near"] {
+  --h: 31vh;
+  --img: url("images/backgrounds/city-near.webp");
+  background-position-x: -300px;
+}
+.city-traffic {
+  position: absolute;
+  inset: auto 0 calc(var(--floor) + 18vh);
+  height: 14vh;
+  overflow: hidden;
+}
+.city-traffic i {
+  position: absolute;
+  left: 0;
+  top: 20%;
+  width: 140px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--scene-glow));
+  animation: traffic-run 11s linear infinite;
+}
+.city-traffic i:nth-child(2) {
+  top: 55%;
+  width: 90px;
+  background: linear-gradient(90deg, transparent, #ff468c);
+  animation-duration: 15s;
+  animation-delay: -6s;
+}
+.city-traffic i:nth-child(3) {
+  top: 78%;
+  background: linear-gradient(270deg, transparent, #34edff);
+  animation-name: traffic-back;
+  animation-duration: 13s;
+  animation-delay: -2s;
+}
+.city-traffic i:nth-child(4) {
+  top: 38%;
+  width: 60px;
+  animation-duration: 19s;
+  animation-delay: -12s;
+}
+.city-floor {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--floor);
+  overflow: hidden;
+  perspective: 260px;
+  perspective-origin: 72% 0;
+  background: linear-gradient(
+    color-mix(in srgb, var(--scene-glow) 12%, #0b0a22),
+    #050810 85%
+  );
+}
+.city-floor::before {
+  content: "";
+  position: absolute;
+  inset: -8px 0 auto;
+  height: 17px;
+  z-index: 1;
+  background: linear-gradient(
+    transparent,
+    color-mix(in srgb, var(--scene-glow) 35%, transparent) 40%,
+    var(--scene-glow) 50%,
+    color-mix(in srgb, var(--scene-glow) 35%, transparent) 60%,
+    transparent
+  );
+  opacity: 0.8;
+}
+.city-floor i {
+  position: absolute;
+  left: -60%;
+  right: -60%;
+  top: 0;
+  height: 400%;
+  transform-origin: 50% 0;
+  transform: rotateX(76deg);
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--scene-glow) 50%, transparent) 2px,
+      transparent 2px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--scene-glow) 40%, transparent) 2px,
+      transparent 2px
+    );
+  background-size: 64px 64px;
+  animation: floor-run 1.6s linear infinite;
+}
+.city-floor::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 20%, #050810 95%);
+}
+.scene-spot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 720px;
+  height: 720px;
+  margin: -360px 0 0 -360px;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--scene-glow) 15%, transparent),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+.urban-scene.has-spot .scene-spot {
+  opacity: 1;
+}
+/* Scrolling lifts the viewer above the city: near layers drop the most. */
+@supports (animation-timeline: scroll()) {
+  .scene-live .city-layer,
+  .scene-live .sky-sun {
+    animation: city-sink linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 110vh;
+  }
+  .city-layer[data-depth="far"] {
+    --sink: 40px;
+  }
+  .city-layer[data-depth="mid"] {
+    --sink: 90px;
+  }
+  .city-layer[data-depth="near"] {
+    --sink: 170px;
+  }
+  .sky-sun {
+    --sink: 20px;
+  }
+}
+@keyframes city-sink {
+  to {
+    translate: 0 var(--sink, 0px);
+  }
+}
+@keyframes traffic-run {
+  from {
+    transform: translate3d(-160px, 0, 0);
+  }
+  to {
+    transform: translate3d(110vw, 0, 0);
+  }
+}
+@keyframes traffic-back {
+  from {
+    transform: translate3d(110vw, 0, 0);
+  }
+  to {
+    transform: translate3d(-160px, 0, 0);
+  }
+}
+@keyframes floor-run {
+  to {
+    transform: rotateX(76deg) translate3d(0, 64px, 0);
+  }
+}
+@media (max-width: 760px) {
+  .urban-scene {
+    --floor: 12vh;
+  }
+  .city-layer[data-depth="far"] {
+    --h: 46vh;
+  }
+  .city-layer[data-depth="mid"] {
+    --h: 36vh;
+  }
+  .city-layer[data-depth="near"] {
+    --h: 24vh;
+  }
+  .sky-sun {
+    left: 70%;
+    width: 78vw;
+  }
+  .city-traffic i:nth-child(n + 3),
+  .scene-spot {
+    display: none;
+  }
+}
+/* Loops start once the page has loaded and gone idle (the script adds
+   .scene-live), so they never compete with the first render. */
+.urban-scene:not(.scene-live) :is(.sky-sun, .sky-stars, .city-floor, .city-traffic) {
+  display: none;
+}
+/* A fade, not an animation, so the sun keeps its scroll-linked drift. */
+.scene-live :is(.sky-sun, .sky-stars, .city-floor, .city-traffic) {
+  transition: opacity 1.6s ease-out;
+}
+@starting-style {
+  .scene-live :is(.sky-sun, .sky-stars, .city-floor, .city-traffic) {
+    opacity: 0;
+  }
+}
+/* Paused or reduced motion: the city stays, nothing loops. */
+.motion-paused .urban-scene *,
+.scene-obscured .urban-scene * {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .urban-scene *,
+  .urban-scene *::before {
+    animation: none !important;
+  }
+  .city-traffic {
+    display: none;
+  }
+}
+
+/* Chapter backdrops reuse the skyline, tinted with each chapter's colour. */
+.zone-city {
+  inset: auto -8% -6%;
+  height: min(72vh, 680px);
+  background: url("images/backgrounds/city-mid.webp") var(--city-x, 0px) 100% /
+    auto 100% repeat-x;
+}
+.chapter-zone[data-zone="projects"] .zone-city {
+  --city-x: -620px;
+}
+.chapter-zone[data-zone="about"] .zone-city {
+  --city-x: -1180px;
+}
+.chapter-zone[data-zone="certifications"] .zone-city {
+  --city-x: -340px;
+}
+.chapter-zone[data-zone="recognition"] .zone-city {
+  --city-x: -1490px;
+}
+.chapter-zone[data-zone="skills"] .zone-city {
+  --city-x: -900px;
+}
+.chapter-zone[data-zone="contact"] .zone-city {
+  --city-x: -260px;
+}
+
+/* Tactile 3D: buttons and cards lean toward the cursor, catch a glare where
+   it points and sink when pressed. The script adds these classes only for a
+   mouse or trackpad with motion on. */
+.fx-tilt {
+  transition:
+    transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.25s,
+    box-shadow 0.25s,
+    background-color 0.25s,
+    color 0.25s;
+}
+.fx-tilt.is-tilting {
+  transition:
+    transform 0.12s ease-out,
+    border-color 0.25s,
+    box-shadow 0.25s,
+    background-color 0.25s,
+    color 0.25s;
+  will-change: transform;
+}
+.fx-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--gx, 50%) var(--gy, 50%),
+    rgb(255 255 255 / 0.16),
+    transparent 58%
+  );
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.fx-tilt.is-tilting > .fx-glare {
+  opacity: 1;
+}
+.button-primary > .fx-glare {
+  background: radial-gradient(
+    circle at var(--gx, 50%) var(--gy, 50%),
+    rgb(255 255 255 / 0.65),
+    transparent 62%
+  );
+}
+.case-card.fx-tilt.is-tilting,
+.experience-card.fx-tilt.is-tilting,
+.skill-block.fx-tilt.is-tilting,
+.project-card.fx-tilt.is-tilting {
+  box-shadow:
+    0 30px 60px -30px #000,
+    0 0 0 1px color-mix(in srgb, var(--c, #34edff) 45%, transparent);
+}
+.button-primary.fx-tilt.is-tilting,
+.hero-badges a.fx-tilt.is-tilting {
+  box-shadow: 0 14px 28px -12px color-mix(in srgb, var(--acid) 55%, transparent);
+}
+/* An idle light sweep keeps the main call to action alive without a hover. */
+.fx-sheen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.fx-sheen::before {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% 0;
+  width: 45%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgb(255 255 255 / 0.7),
+    transparent
+  );
+  transform: translate3d(-120%, 0, 0) skewX(-20deg);
+  animation: cta-sheen 6s cubic-bezier(0.6, 0, 0.2, 1) 2.5s infinite;
+}
+@keyframes cta-sheen {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-20deg);
+  }
+  22%,
+  100% {
+    transform: translate3d(330%, 0, 0) skewX(-20deg);
+  }
+}
+.motion-paused .fx-sheen::before {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-sheen::before {
+    animation: none;
+  }
+}

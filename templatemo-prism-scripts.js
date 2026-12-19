@@ -321,6 +321,9 @@ function selectFocus(button) {
   focusButtons.forEach((item) =>
     item.setAttribute("aria-pressed", String(item === button)),
   );
+  document.dispatchEvent(
+    new CustomEvent("portfolio:area", { detail: button.dataset.focus }),
+  );
   const title = document.querySelector("#focusTitle");
   title.replaceChildren();
   area.title.forEach((line, index) => {
