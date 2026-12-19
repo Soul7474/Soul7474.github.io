@@ -1,0 +1,354 @@
+/* =====================================================================
+   Scroll story: things that happen as the page is scrolled.
+   Everything here is driven by the browser's scroll timelines, so it
+   costs no JavaScript per frame. Without support, with reduced motion or
+   with the motion switch off, the page stays exactly as it was.
+   ===================================================================== */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* ---------------------------------------------------------------
+       1. Experience: on large screens the chapter pins and the jobs
+          slide past sideways, like slides.
+       --------------------------------------------------------------- */
+    @media (min-width: 1100px) and (min-height: 800px) and (hover: hover) and (pointer: fine) {
+      html:not(.motion-paused) .exp-pin {
+        height: 200vh;
+        view-timeline: --exp block;
+      }
+      html:not(.motion-paused) .exp-stage {
+        position: sticky;
+        top: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 100vh;
+        padding-top: 86px;
+      }
+      html:not(.motion-paused) .exp-stage .experience-list {
+        display: flex;
+        gap: 48px;
+        animation: exp-slide linear both;
+        animation-timeline: --exp;
+        animation-range: contain 0% contain 100%;
+      }
+      html:not(.motion-paused) .exp-stage .experience-card {
+        flex: 0 0 100%;
+        animation: exp-card-out linear both;
+        animation-timeline: --exp;
+        animation-range: contain 0% contain 100%;
+      }
+      html:not(.motion-paused) .exp-stage .experience-card + .experience-card {
+        animation-name: exp-card-in;
+      }
+      /* Progress along the slides, with the two dates at its ends. */
+      html:not(.motion-paused) .exp-stage::after {
+        content: "";
+        display: block;
+        height: 2px;
+        margin-top: 34px;
+        background: linear-gradient(90deg, var(--signal), var(--acid));
+        transform-origin: left;
+        animation: exp-progress linear both;
+        animation-timeline: --exp;
+        animation-range: contain 0% contain 100%;
+      }
+      html:not(.motion-paused) .exp-stage::before {
+        content: "SCROLL  ⟶";
+        position: absolute;
+        right: 0;
+        bottom: calc(50vh - 260px);
+        color: #6f8b98;
+        font: 600 11px/1 var(--mono);
+        letter-spacing: 3px;
+        animation: exp-hint linear both;
+        animation-timeline: --exp;
+        animation-range: contain 0% contain 30%;
+      }
+    }
+
+    /* ---------------------------------------------------------------
+       2. Project diagrams build themselves: boxes pop in one after the
+          other and the connecting lines draw across.
+       --------------------------------------------------------------- */
+    html:not(.motion-paused) .case-card {
+      view-timeline: --case block;
+    }
+    html:not(.motion-paused) .case-visual :is(.v-node, .d-box rect, .d-core, .d-name text, .d-title, .d-sub, .d-note text) {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: node-pop linear backwards;
+      animation-timeline: --case;
+      animation-range: cover 6% cover 16%;
+    }
+    html:not(.motion-paused) .case-visual .v-node:nth-of-type(2) {
+      animation-range: cover 9% cover 19%;
+    }
+    html:not(.motion-paused) .case-visual .v-node:nth-of-type(3) {
+      animation-range: cover 12% cover 22%;
+    }
+    html:not(.motion-paused) .case-visual .v-node:nth-of-type(4) {
+      animation-range: cover 15% cover 25%;
+    }
+    html:not(.motion-paused) .case-visual .v-node:nth-of-type(5),
+    html:not(.motion-paused) .case-visual .v-core {
+      animation-range: cover 19% cover 30%;
+    }
+    html:not(.motion-paused) .case-visual .v-line {
+      animation: line-draw-x linear backwards;
+      animation-timeline: --case;
+      animation-range: cover 8% cover 28%;
+    }
+    /* The network diagram: the two entry points, then pfSense, then the
+       three zones it separates. */
+    html:not(.motion-paused) .case-visual :is(.d-core, .d-title, .d-sub) {
+      animation-range: cover 12% cover 21%;
+    }
+    html:not(.motion-paused) .case-visual :is(.d-box rect:nth-child(n + 3), .d-name text:nth-child(n + 3), .d-note text) {
+      animation-range: cover 18% cover 28%;
+    }
+    html:not(.motion-paused) .case-visual :is(.d-box rect:nth-child(4), .d-name text:nth-child(4), .d-note text:nth-child(3), .d-note text:nth-child(4)) {
+      animation-range: cover 21% cover 31%;
+    }
+    html:not(.motion-paused) .case-visual :is(.d-box rect:nth-child(5), .d-name text:nth-child(5), .d-note text:nth-child(5), .d-note text:nth-child(6)) {
+      animation-range: cover 24% cover 34%;
+    }
+    html:not(.motion-paused) .case-visual .d-line path {
+      animation: line-draw-y linear backwards;
+      animation-timeline: --case;
+      animation-range: cover 8% cover 32%;
+    }
+
+    /* ---------------------------------------------------------------
+       3. "About me" lights up as it is read: the text starts dim and a
+          bright ink runs along each paragraph while it crosses the
+          middle of the screen.
+       --------------------------------------------------------------- */
+    html:not(.motion-paused) .about-copy p {
+      view-timeline: --ink block;
+    }
+    html:not(.motion-paused) .about-copy .ink {
+      color: transparent;
+      background: linear-gradient(90deg, #eef6f8 47%, rgb(201 214 222 / 0.2) 53%) 100% 0 / 220% 100% no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: ink-run linear both;
+      animation-timeline: --ink;
+      animation-range: cover 22% cover 58%;
+    }
+    html:not(.motion-paused) .about-copy .ink strong {
+      color: transparent;
+    }
+
+    /* ---------------------------------------------------------------
+       4. The journey draws itself: a neon line runs down from SMR to
+          ASIR and each stage lights up as the line reaches it.
+       --------------------------------------------------------------- */
+    html:not(.motion-paused) .journey {
+      view-timeline: --journey block;
+    }
+    html:not(.motion-paused) .journey-step::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -2px;
+      width: 3px;
+      background: linear-gradient(var(--acid), var(--signal));
+      transform-origin: 50% 0;
+      animation: line-grow linear both;
+      animation-timeline: --journey;
+      animation-range: cover 18% cover 38%;
+    }
+    html:not(.motion-paused) .journey-step + .journey-step::before {
+      animation-range: cover 38% cover 58%;
+    }
+    html:not(.motion-paused) .journey-step .journey-marker {
+      z-index: 1;
+      animation: marker-light linear both;
+      animation-timeline: --journey;
+      animation-range: cover 16% cover 20%;
+    }
+    html:not(.motion-paused) .journey-step + .journey-step .journey-marker {
+      animation-range: cover 37% cover 41%;
+    }
+    html:not(.motion-paused) .journey-next {
+      animation: next-in linear both;
+      animation-timeline: --journey;
+      animation-range: cover 56% cover 64%;
+    }
+
+    /* ---------------------------------------------------------------
+       5. Chapter changes: as a new chapter comes in, a neon line cuts
+          across its top edge and a wash of its colour sweeps over it.
+       --------------------------------------------------------------- */
+    html.has-scroll-timelines:not(.motion-paused) .chapter-zone::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 3;
+      height: 2px;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgb(var(--zone-rgb)) 75%, #fff);
+      transform-origin: left;
+      animation: chapter-cut linear both;
+      animation-timeline: --portfolio-zone;
+      animation-range: entry 0% entry 45%;
+    }
+    html.has-scroll-timelines:not(.motion-paused) .chapter-zone::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 0;
+      width: 60%;
+      height: min(70vh, 640px);
+      pointer-events: none;
+      background: linear-gradient(
+        100deg,
+        transparent 10%,
+        rgb(var(--zone-rgb) / 0.16) 45%,
+        rgb(var(--zone-rgb) / 0.05) 70%,
+        transparent 90%
+      );
+      animation: chapter-sweep linear both;
+      animation-timeline: --portfolio-zone;
+      animation-range: entry 5% entry 80%;
+    }
+  }
+}
+
+@keyframes exp-slide {
+  0%,
+  14% {
+    translate: 0 0;
+  }
+  86%,
+  100% {
+    translate: calc(-100% - 48px) 0;
+  }
+}
+@keyframes exp-card-out {
+  0%,
+  20% {
+    opacity: 1;
+    scale: 1;
+  }
+  80%,
+  100% {
+    opacity: 0.18;
+    scale: 0.94;
+  }
+}
+@keyframes exp-card-in {
+  0%,
+  20% {
+    opacity: 0.25;
+    scale: 0.94;
+  }
+  80%,
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes exp-progress {
+  from {
+    transform: scaleX(0.04);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes exp-hint {
+  to {
+    opacity: 0;
+    translate: 40px 0;
+  }
+}
+@keyframes node-pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+  70% {
+    scale: 1.08;
+  }
+}
+@keyframes line-draw-x {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes line-draw-y {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes ink-run {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@keyframes line-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes marker-light {
+  from {
+    background: #07131e;
+    border-color: #59808b;
+  }
+  to {
+    background: var(--acid);
+    border-color: var(--acid);
+  }
+}
+@keyframes next-in {
+  from {
+    opacity: 0;
+    translate: -24px 0;
+  }
+}
+@keyframes chapter-cut {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  70% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0.25;
+  }
+}
+@keyframes chapter-sweep {
+  from {
+    translate: -100% 0;
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    translate: 180% 0;
+    opacity: 0;
+  }
+}

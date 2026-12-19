@@ -271,6 +271,32 @@
       .forEach((sign) => signObserver.observe(sign));
   }
 
+  // "About me": wrap each paragraph's text in one inline run, so the
+  // scroll-driven ink can flow along its lines in reading order.
+  document.querySelectorAll(".about-copy p").forEach((paragraph) => {
+    const ink = document.createElement("span");
+    ink.className = "ink";
+    ink.append(...paragraph.childNodes);
+    paragraph.append(ink);
+  });
+
+  // Pinned experience: when a keyboard user tabs into a job that is still
+  // off to the side, scroll to the point where that slide is in view.
+  const pin = document.querySelector(".exp-pin"),
+    stage = pin?.querySelector(".exp-stage");
+  if (pin && stage)
+    pin.addEventListener("focusin", (event) => {
+      if (getComputedStyle(stage).position !== "sticky") return;
+      const cards = [...pin.querySelectorAll(".experience-card")],
+        index = cards.findIndex((card) => card.contains(event.target));
+      if (index < 0 || cards.length < 2) return;
+      const top = pin.getBoundingClientRect().top + scrollY,
+        travel = pin.offsetHeight - innerHeight,
+        target = top + travel * (index ? 0.92 : 0.08);
+      if (Math.abs(scrollY - target) > travel * 0.3)
+        scrollTo({ top: target, behavior: "instant" });
+    });
+
   if (document.readyState === "complete") setTimeout(addBeams, 1200);
   else addEventListener("load", () => setTimeout(addBeams, 1200), { once: true });
 })();
