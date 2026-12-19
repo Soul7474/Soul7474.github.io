@@ -125,6 +125,80 @@
       panel.append(beam);
       beamObserver.observe(beam);
     });
+  // Rolling text: split the label into letters that slide up on hover. The
+  // link keeps its full name for screen readers.
+  document
+    .querySelectorAll(".nav-menu > a, .button-primary")
+    .forEach((link) => {
+      const node = [...link.childNodes].find(
+        (child) => child.nodeType === 3 && child.nodeValue.trim(),
+      );
+      if (!node) return;
+      const text = node.nodeValue.trim();
+      if (!link.hasAttribute("aria-label"))
+        link.setAttribute("aria-label", link.textContent.replace(/\s+/g, " ").trim());
+      const roll = document.createElement("span");
+      roll.className = "roll";
+      roll.setAttribute("aria-hidden", "true");
+      [...text].forEach((ch, i) => {
+        const letter = document.createElement("span");
+        letter.textContent = ch;
+        letter.style.setProperty("--i", i);
+        roll.append(letter);
+      });
+      const lead = node.nodeValue.match(/^\s*/)[0],
+        trail = node.nodeValue.match(/\s*$/)[0];
+      node.replaceWith(
+        ...(lead ? [document.createTextNode(lead)] : []),
+        roll,
+        ...(trail ? [document.createTextNode(trail)] : []),
+      );
+    });
+
+  // Holographic foil on the credential cards.
+  document.querySelectorAll(".credential-card").forEach((card) => {
+    const foil = document.createElement("span");
+    foil.className = "fx-holo";
+    foil.setAttribute("aria-hidden", "true");
+    card.append(foil);
+  });
+
+  // Sparks: a short burst from the point where a button is pressed.
+  const SPARK_COLORS = ["#f1ff28", "#34edff", "#ff468c", "#ffffff"];
+  document.addEventListener("pointerdown", (event) => {
+    if (!enabled() || event.button !== 0) return;
+    const target = event.target.closest(
+      ".button-primary, .hero-badges a, .nav-contact, .contact-links a",
+    );
+    if (!target) return;
+    target.classList.add("is-pressed");
+    const release = () => target.classList.remove("is-pressed");
+    addEventListener("pointerup", release, { once: true });
+    addEventListener("pointercancel", release, { once: true });
+    for (let i = 0; i < 12; i++) {
+      const spark = document.createElement("span");
+      spark.className = "fx-spark";
+      spark.style.left = `${event.clientX}px`;
+      spark.style.top = `${event.clientY}px`;
+      spark.style.setProperty("--spark", SPARK_COLORS[i % SPARK_COLORS.length]);
+      document.body.append(spark);
+      const angle = (Math.PI * 2 * i) / 12 + Math.random() * 0.4,
+        distance = 34 + Math.random() * 38;
+      spark
+        .animate(
+          [
+            { transform: "translate(0,0) scale(1.3) rotate(0deg)", opacity: 1 },
+            {
+              transform: `translate(${Math.cos(angle) * distance}px,${Math.sin(angle) * distance}px) scale(0) rotate(160deg)`,
+              opacity: 0,
+            },
+          ],
+          { duration: 520 + Math.random() * 220, easing: "cubic-bezier(.15,.8,.3,1)" },
+        )
+        .finished.then(() => spark.remove(), () => spark.remove());
+    }
+  });
+
   if (document.readyState === "complete") setTimeout(addBeams, 1200);
   else addEventListener("load", () => setTimeout(addBeams, 1200), { once: true });
 })();
