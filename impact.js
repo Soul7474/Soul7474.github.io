@@ -71,7 +71,8 @@
     .querySelectorAll(".section-heading h2, #about-title, #contact-title")
     .forEach((heading) => titleObserver.observe(heading));
 
-  // Figures count up from zero, keeping their leading zero.
+  // Figures roll into place like an odometer: each digit spins on its own
+  // wheel, the last ones a little later. Screen readers get the plain number.
   const counterObserver = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
@@ -79,23 +80,32 @@
         counterObserver.unobserve(entry.target);
         if (!enabled()) continue;
         const element = entry.target,
-          text = element.textContent.trim(),
-          target = parseInt(text, 10),
-          width = text.length;
-        if (!target) continue;
-        element.setAttribute("aria-label", text);
-        const start = performance.now(),
-          duration = 1400;
-        const step = (now) => {
-          const p = Math.min(1, (now - start) / duration),
-            eased = 1 - Math.pow(2, -10 * p);
-          element.textContent = String(
-            p >= 1 ? target : Math.round(target * eased),
-          ).padStart(width, "0");
-          if (p < 1) requestAnimationFrame(step);
-          else element.removeAttribute("aria-label");
-        };
-        requestAnimationFrame(step);
+          text = element.textContent.trim();
+        if (!/^\d+$/.test(text)) continue;
+        const plain = document.createElement("span");
+        plain.className = "sr-only";
+        plain.textContent = text;
+        const odo = document.createElement("span");
+        odo.className = "odo";
+        odo.setAttribute("aria-hidden", "true");
+        const wheels = [...text].map((digit, i) => {
+          const wheel = document.createElement("span");
+          wheel.className = "odo-wheel";
+          wheel.textContent = "01234567890123456789";
+          wheel.style.setProperty("--to", 10 + Number(digit));
+          wheel.style.setProperty("--i", i);
+          odo.append(wheel);
+          return wheel;
+        });
+        element.replaceChildren(plain, odo);
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => odo.classList.add("is-rolling")),
+        );
+        wheels.at(-1).addEventListener(
+          "transitionend",
+          () => element.replaceChildren(text),
+          { once: true },
+        );
       }
     },
     { threshold: 0.8 },
@@ -296,6 +306,218 @@
       if (Math.abs(scrollY - target) > travel * 0.3)
         scrollTo({ top: target, behavior: "instant" });
     });
+
+  // Toasts: copying the email shows a floating notice with the address and
+  // a timer bar. Several copies stack up; hovering the stack fans it out.
+  const status = document.querySelector(".copy-status");
+  if (status) {
+    const stack = document.createElement("div");
+    stack.className = "toast-stack";
+    stack.setAttribute("aria-hidden", "true");
+    document.body.append(stack);
+    const layout = () =>
+      [...stack.children].reverse().forEach((toast, depth) => {
+        toast.style.setProperty("--depth", depth);
+        toast.classList.toggle("is-buried", depth > 2);
+      });
+    new MutationObserver(() => {
+      const message = status.textContent.trim();
+      if (!message) return;
+      const ok = !/No se pudo/.test(message);
+      const toast = document.createElement("div");
+      toast.className = "toast" + (ok ? "" : " is-error");
+      toast.innerHTML =
+        '<span class="toast-icon">' + (ok ? "✓" : "!") + "</span>" +
+        '<span class="toast-text"><strong>' +
+        (ok ? "Correo copiado" : "No se pudo copiar") +
+        "</strong><span>saulmartin.snz@gmail.com</span></span>" +
+        '<span class="toast-timer"></span>';
+      stack.append(toast);
+      layout();
+      const close = () => {
+        toast.classList.add("is-leaving");
+        setTimeout(() => {
+          toast.remove();
+          layout();
+        }, 320);
+      };
+      let timer = setTimeout(close, 3200);
+      toast.addEventListener("pointerenter", () => clearTimeout(timer));
+      toast.addEventListener("pointerleave", () => (timer = setTimeout(close, 1400)));
+    }).observe(status, { childList: true, characterData: true, subtree: true });
+  }
+
+  // Send: pressing "Write me an email" throws the arrow off like a paper
+  // plane, and a new one slides back into the button.
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest('a.button-primary[href^="mailto:"]');
+    if (!button || !enabled()) return;
+    const icon = button.querySelector(".arrow-icon");
+    if (!icon) return;
+    const box = icon.getBoundingClientRect(),
+      plane = icon.cloneNode(true);
+    plane.classList.add("fx-plane");
+    Object.assign(plane.style, {
+      left: `${box.left}px`,
+      top: `${box.top}px`,
+      width: `${box.width}px`,
+      height: `${box.height}px`,
+    });
+    document.body.append(plane);
+    plane
+      .animate(
+        [
+          { transform: "translate(0,0) rotate(0deg) scale(1)", opacity: 1 },
+          { transform: "translate(-10px,8px) rotate(-8deg) scale(1.1)", opacity: 1, offset: 0.18 },
+          { transform: "translate(220px,-180px) rotate(18deg) scale(.4)", opacity: 0 },
+        ],
+        { duration: 820, easing: "cubic-bezier(.5,0,.6,1)" },
+      )
+      .finished.then(() => plane.remove(), () => plane.remove());
+    icon.animate(
+      [
+        { transform: "translate(-14px,14px)", opacity: 0 },
+        { transform: "translate(-14px,14px)", opacity: 0, offset: 0.5 },
+        { transform: "none", opacity: 1 },
+      ],
+      { duration: 900, easing: "cubic-bezier(.2,.9,.3,1.3)" },
+    );
+  });
+
+  // Heat map: the contact chapter's background is a field of dots that
+  // warms up in neon under the pointer. A press sends a wave out; on touch
+  // screens a warm spot wanders by itself. Built only when the chapter is
+  // first reached and drawn only while something is still warm.
+  const heatZone = document.querySelector('.chapter-zone[data-zone="contact"]');
+  if (heatZone && "IntersectionObserver" in window) {
+    const startHeat = () => {
+      const canvas = document.createElement("canvas");
+      canvas.className = "heat-field";
+      canvas.setAttribute("aria-hidden", "true");
+      heatZone.querySelector(".zone-art")?.after(canvas);
+      const ctx = canvas.getContext("2d");
+      const GAP = 22,
+        RADIUS = 120,
+        touchOnly = matchMedia("(hover: none)").matches;
+      const palette = Array.from({ length: 48 }, (_, i) => {
+        const t = i / 47,
+          stops = [
+            [52, 237, 255, 0.16],
+            [52, 237, 255, 0.9],
+            [241, 255, 40, 1],
+            [255, 70, 140, 1],
+            [255, 255, 255, 1],
+          ],
+          pos = t * (stops.length - 1),
+          k = Math.min(stops.length - 2, Math.floor(pos)),
+          f = pos - k,
+          mix = (n) => stops[k][n] + (stops[k + 1][n] - stops[k][n]) * f;
+        return `rgba(${mix(0) | 0},${mix(1) | 0},${mix(2) | 0},${mix(3).toFixed(2)})`;
+      });
+      let cols = 0, rows = 0, heat = new Float32Array(0), width = 0, height = 0,
+        visible = false, running = false, last = 0;
+      const waves = [];
+      const resize = () => {
+        const dpr = Math.min(devicePixelRatio || 1, 1.5);
+        width = heatZone.clientWidth;
+        height = heatZone.clientHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cols = Math.ceil(width / GAP) + 1;
+        rows = Math.ceil(height / GAP) + 1;
+        heat = new Float32Array(cols * rows);
+        draw();
+      };
+      const warm = (x, y, strength, radius = RADIUS) => {
+        const c0 = Math.max(0, Math.floor((x - radius) / GAP)),
+          c1 = Math.min(cols - 1, Math.ceil((x + radius) / GAP)),
+          r0 = Math.max(0, Math.floor((y - radius) / GAP)),
+          r1 = Math.min(rows - 1, Math.ceil((y + radius) / GAP));
+        for (let r = r0; r <= r1; r++)
+          for (let c = c0; c <= c1; c++) {
+            const d = Math.hypot(c * GAP + GAP / 2 - x, r * GAP + GAP / 2 - y);
+            if (d >= radius) continue;
+            const i = r * cols + c,
+              f = 1 - d / radius;
+            heat[i] = Math.min(1, heat[i] + strength * f * f);
+          }
+      };
+      const draw = () => {
+        ctx.clearRect(0, 0, width, height);
+        let warmest = 0;
+        for (let r = 0; r < rows; r++)
+          for (let c = 0; c < cols; c++) {
+            const h = heat[r * cols + c];
+            if (h > warmest) warmest = h;
+            ctx.fillStyle = palette[Math.round(h * 47)];
+            const size = 1.2 + h * 4.6;
+            ctx.fillRect(c * GAP + GAP / 2 - size / 2, r * GAP + GAP / 2 - size / 2, size, size);
+          }
+        return warmest;
+      };
+      const frame = (now) => {
+        if (!visible || !enabled()) {
+          running = false;
+          heat.fill(0);
+          draw();
+          return;
+        }
+        const dt = Math.min(50, now - (last || now));
+        last = now;
+        if (touchOnly) {
+          const t = now / 1000;
+          warm(width * (0.5 + 0.38 * Math.sin(t * 0.37)), height * (0.5 + 0.34 * Math.sin(t * 0.53 + 1)), 0.12);
+        }
+        for (let w = waves.length - 1; w >= 0; w--) {
+          const wave = waves[w];
+          wave.r += dt * 0.9;
+          if (wave.r > 700) waves.splice(w, 1);
+          else warm(wave.x, wave.y, 0.22 * (1 - wave.r / 700), wave.r + 30);
+        }
+        const fade = Math.pow(0.93, dt / 16);
+        for (let i = 0; i < heat.length; i++) heat[i] *= fade;
+        const warmest = draw();
+        if (warmest > 0.01 || waves.length || touchOnly) requestAnimationFrame(frame);
+        else running = false;
+      };
+      const kick = () => {
+        if (running || !visible || !enabled()) return;
+        running = true;
+        last = 0;
+        requestAnimationFrame(frame);
+      };
+      const local = (event) => {
+        const box = heatZone.getBoundingClientRect();
+        return [event.clientX - box.left, event.clientY - box.top];
+      };
+      heatZone.addEventListener("pointermove", (event) => {
+        if (event.pointerType !== "mouse" || !enabled()) return;
+        const [x, y] = local(event);
+        warm(x, y, 0.16);
+        kick();
+      });
+      heatZone.addEventListener("pointerdown", (event) => {
+        if (!enabled()) return;
+        const [x, y] = local(event);
+        waves.push({ x, y, r: 0 });
+        warm(x, y, 0.9, 70);
+        kick();
+      });
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible && touchOnly) kick();
+      }).observe(heatZone);
+      if ("ResizeObserver" in window) new ResizeObserver(resize).observe(heatZone);
+      else resize();
+    };
+    const heatStarter = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      heatStarter.disconnect();
+      startHeat();
+    }, { rootMargin: "200px 0px" });
+    heatStarter.observe(heatZone);
+  }
 
   if (document.readyState === "complete") setTimeout(addBeams, 1200);
   else addEventListener("load", () => setTimeout(addBeams, 1200), { once: true });

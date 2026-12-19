@@ -12,6 +12,9 @@
           slide past sideways, like slides.
        --------------------------------------------------------------- */
     @media (min-width: 1100px) and (min-height: 800px) and (hover: hover) and (pointer: fine) {
+      html:not(.motion-paused) #experience:has(.exp-pin) {
+        padding-top: 0;
+      }
       html:not(.motion-paused) .exp-pin {
         height: 200vh;
         view-timeline: --exp block;
