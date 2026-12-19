@@ -241,13 +241,31 @@ dialog.addEventListener("close", () => {
 // Highlight the section in view without changing the URL or interrupting scrolling.
 if ("IntersectionObserver" in window) {
   const links = [...navMenu.querySelectorAll("a")];
+  // Prácticas is a block inside Proyectos, so it is watched as well. Targets
+  // stay in document order; the callback only reports changes, so the set of
+  // targets inside the reading band is kept between calls.
+  const targets = [...document.querySelectorAll("main section[id], #practicas")];
+  const inBand = new Set();
   const sectionObserver = new IntersectionObserver(
     (entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-      if (!visible.length) return;
-      const hash = `#${visible[0].target.id}`;
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) inBand.add(entry.target);
+        else inBand.delete(entry.target);
+      });
+      // A nested block wins over the section that contains it; between two
+      // neighbours, the one entering the band (later in the page) wins.
+      const current = targets
+        .filter(
+          (target) =>
+            inBand.has(target) &&
+            !targets.some(
+              (other) =>
+                other !== target && inBand.has(other) && target.contains(other),
+            ),
+        )
+        .pop();
+      if (!current) return;
+      const hash = `#${current.id}`;
       links.forEach((link) => {
         if (link.hash === hash) link.setAttribute("aria-current", "location");
         else link.removeAttribute("aria-current");
@@ -255,9 +273,7 @@ if ("IntersectionObserver" in window) {
     },
     { rootMargin: "-15% 0px -55% 0px", threshold: 0 },
   );
-  document
-    .querySelectorAll("main section[id]")
-    .forEach((section) => sectionObserver.observe(section));
+  targets.forEach((target) => sectionObserver.observe(target));
 }
 
 document.querySelector("#year").textContent = String(new Date().getFullYear());
@@ -317,17 +333,81 @@ function selectFocus(button) {
   document.querySelector(".core-index").textContent = area.index;
   document.querySelector("#focusCaption").textContent = area.caption;
   document.querySelector("#focusDescription").textContent = area.description;
+  // A left-to-right wipe instead of a fade: the text keeps full contrast at
+  // every moment, which matters now that the map also changes on its own.
   animateUI(title, [
-    { opacity: 0, transform: "translateY(10px)" },
-    { opacity: 1, transform: "none" },
+    { clipPath: "inset(0 100% 0 0)", transform: "translateY(10px)" },
+    { clipPath: "inset(0 0 0 0)", transform: "none" },
   ]);
   animateUI(document.querySelector("#focusDescription"), [
-    { opacity: 0, transform: "translateY(6px)" },
-    { opacity: 1, transform: "none" },
+    { clipPath: "inset(0 100% 0 0)", transform: "translateY(6px)" },
+    { clipPath: "inset(0 0 0 0)", transform: "none" },
   ]);
 }
+// Guided tour: the map walks through the four areas on its own, so a visitor
+// who only scrolls still sees all of it. It waits while the pointer or focus is
+// on the map, while the opening is off screen or the tab is hidden, and while
+// motion is off; it stops for good as soon as someone picks an area.
+const focusPanel = document.querySelector(".focus-panel");
+const TOUR_STEP = 5000;
+let tourTimer = 0,
+  tourStopped = false,
+  tourMotion = !matchMedia("(prefers-reduced-motion: reduce)").matches,
+  tourHover = false,
+  tourOnScreen = true;
+function scheduleTour() {
+  clearTimeout(tourTimer);
+  const running =
+    !tourStopped && tourMotion && !tourHover && tourOnScreen && !document.hidden;
+  focusPanel.classList.toggle("is-touring", running);
+  if (!running) return;
+  tourTimer = setTimeout(() => {
+    const current = focusButtons.findIndex(
+      (item) => item.getAttribute("aria-pressed") === "true",
+    );
+    selectFocus(focusButtons[(current + 1) % focusButtons.length]);
+    scheduleTour();
+  }, TOUR_STEP);
+}
+function stopTour() {
+  tourStopped = true;
+  scheduleTour();
+}
+focusPanel.style.setProperty("--tour-step", `${TOUR_STEP}ms`);
+focusPanel.addEventListener("pointerenter", () => {
+  tourHover = true;
+  scheduleTour();
+});
+focusPanel.addEventListener("pointerleave", () => {
+  tourHover = false;
+  scheduleTour();
+});
+focusPanel.addEventListener("focusin", () => {
+  tourHover = true;
+  scheduleTour();
+});
+focusPanel.addEventListener("focusout", (event) => {
+  if (focusPanel.contains(event.relatedTarget)) return;
+  tourHover = false;
+  scheduleTour();
+});
+document.addEventListener("visibilitychange", scheduleTour);
+window.addEventListener("portfolio:motionchange", (event) => {
+  tourMotion = event.detail.active;
+  scheduleTour();
+});
+if ("IntersectionObserver" in window)
+  new IntersectionObserver((entries) => {
+    tourOnScreen = entries[0].isIntersecting;
+    scheduleTour();
+  }).observe(focusPanel);
+else scheduleTour();
+
 focusButtons.forEach((button, index) => {
-  button.addEventListener("click", () => selectFocus(button));
+  button.addEventListener("click", () => {
+    stopTour();
+    selectFocus(button);
+  });
   button.addEventListener("keydown", (event) => {
     if (
       !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)
@@ -339,6 +419,7 @@ focusButtons.forEach((button, index) => {
       focusButtons[
         (index + direction + focusButtons.length) % focusButtons.length
       ];
+    stopTour();
     next.focus();
     selectFocus(next);
   });

@@ -78,9 +78,6 @@ body::before {
   background: linear-gradient(transparent, #34edff06, transparent);
   animation: city-scan 18s linear infinite;
 }
-#cyberField {
-  opacity: 0.75;
-}
 @keyframes city-drift {
   from {
     transform: scale(1.05) translate3d(-0.7%, 0, 0);
@@ -923,12 +920,7 @@ h2 {
   }
 }
 
-/* Scroll chapters: physical shutters, circuit depth and persistent rain. */
-#cyberField {
-  z-index: 6;
-  opacity: 0.9;
-  pointer-events: none;
-}
+/* Scroll chapters: physical shutters and circuit depth. */
 .chapter-zone {
   position: relative;
   isolation: isolate;

@@ -666,3 +666,130 @@
     grid-row: 4;
   }
 }
+
+/* Rendimiento: cada capítulo se maqueta y se pinta solo cuando se acerca a la
+   pantalla. La altura reservada coincide con la real para que el scroll no
+   salte; "auto" recuerda la medida exacta en cuanto el capítulo se ha visto. */
+.chapter-zone {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+.chapter-zone[data-zone="experience"] {
+  contain-intrinsic-size: auto 860px;
+}
+.chapter-zone[data-zone="projects"] {
+  contain-intrinsic-size: auto 4830px;
+}
+.chapter-zone[data-zone="about"] {
+  contain-intrinsic-size: auto 700px;
+}
+.chapter-zone[data-zone="certifications"] {
+  contain-intrinsic-size: auto 920px;
+}
+.chapter-zone[data-zone="recognition"] {
+  contain-intrinsic-size: auto 730px;
+}
+.chapter-zone[data-zone="skills"] {
+  contain-intrinsic-size: auto 1000px;
+}
+.chapter-zone[data-zone="contact"] {
+  contain-intrinsic-size: auto 640px;
+}
+@media (max-width: 760px) {
+  .chapter-zone[data-zone="experience"] {
+    contain-intrinsic-size: auto 1270px;
+  }
+  .chapter-zone[data-zone="projects"] {
+    contain-intrinsic-size: auto 7550px;
+  }
+  .chapter-zone[data-zone="about"] {
+    contain-intrinsic-size: auto 1270px;
+  }
+  .chapter-zone[data-zone="certifications"] {
+    contain-intrinsic-size: auto 1940px;
+  }
+  .chapter-zone[data-zone="recognition"] {
+    contain-intrinsic-size: auto 1010px;
+  }
+  .chapter-zone[data-zone="skills"] {
+    contain-intrinsic-size: auto 1800px;
+  }
+  .chapter-zone[data-zone="contact"] {
+    contain-intrinsic-size: auto 800px;
+  }
+}
+
+/* La captura de Hydra es muy apaisada (1400 × 293): se muestra entera sobre
+   el mismo gris del terminal en lugar de recortar un trozo ampliado. */
+.project-image[data-project="hydra"] {
+  background: #2b2b2b;
+}
+.project-image[data-project="hydra"] img {
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Recorrido guiado de la portada: una línea fina en el área activa marca
+   cuánto falta para pasar a la siguiente. */
+.focus-panel.is-touring .radar-node[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: #0c1510;
+  opacity: 0.55;
+  transform-origin: left center;
+  animation: focus-tour var(--tour-step, 5s) linear both;
+}
+@keyframes focus-tour {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .focus-panel .radar-node::after {
+    display: none;
+  }
+}
+
+/* Profundidad por capas en los montajes: al entrar en pantalla, cada tarjeta
+   se endereza desde una inclinación en perspectiva y el diagrama, que flota
+   por delante, se asienta sobre ella. Va ligado al scroll (sin JavaScript),
+   solo mueve transformaciones y el texto nunca se oculta. Sin soporte, con
+   movimiento reducido o con las animaciones en pausa, la tarjeta queda plana. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.motion-paused) .case-card {
+      transform-origin: 50% 100%;
+      animation: case-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 38%;
+    }
+    html:not(.motion-paused) .case-visual > svg {
+      animation: case-layer linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 48%;
+    }
+  }
+}
+@keyframes case-rise {
+  from {
+    transform: perspective(1100px) rotateX(20deg) translateY(60px) scale(0.95);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes case-layer {
+  from {
+    transform: translateY(-28px) scale(1.07);
+  }
+  to {
+    transform: none;
+  }
+}

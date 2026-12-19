@@ -20,6 +20,7 @@
     paused = localStorage.getItem("portfolio-motion") === "paused";
   } catch {}
   let active = false,
+    started = false,
     frame = 0,
     lastTime = 0,
     needsMeasure = true,
@@ -37,137 +38,6 @@
     canvasWidth = 0,
     canvasHeight = 0;
   let obscured = false;
-
-  function createRain(canvas) {
-    const ctx = canvas.getContext("2d", { alpha: true, desynchronized: true });
-    let width = 0,
-      height = 0,
-      time = 0,
-      drops = [];
-    const slopeMin = -0.24,
-      slopeStep = 0.03,
-      angleCount = 13;
-    const colors = ["210,229,237", "153,230,242", "238,181,210"];
-    // Cache the optics and wind angles once. No live blur or per-drop rotations.
-    const sprites = [0, 1, 2].map((layer) =>
-      colors.map((color) =>
-        Array.from({ length: angleCount }, (_, angle) => {
-          const image = document.createElement("canvas");
-          image.width = 64;
-          image.height = 104;
-          const brush = image.getContext("2d");
-          const gradient = brush.createLinearGradient(0, 6, 0, 98);
-          gradient.addColorStop(0, `rgba(${color},0)`);
-          gradient.addColorStop(0.25, `rgba(${color},.08)`);
-          gradient.addColorStop(0.78, `rgba(${color},.65)`);
-          gradient.addColorStop(0.96, `rgba(${color},.95)`);
-          gradient.addColorStop(1, `rgba(${color},0)`);
-          brush.strokeStyle = gradient;
-          brush.lineWidth = [4.4, 3.8, 4.6][layer];
-          brush.lineCap = "round";
-          if (layer === 2) {
-            brush.shadowColor = `rgba(${color},.3)`;
-            brush.shadowBlur = 2;
-          }
-          brush.beginPath();
-          brush.moveTo(32 - (slopeMin + angle * slopeStep) * 90, 6);
-          brush.lineTo(32, 96);
-          brush.stroke();
-          return image;
-        }),
-      ),
-    );
-    function makeDrop(w, h) {
-      const sample = Math.random(),
-        layer = sample < 0.54 ? 0 : sample < 0.89 ? 1 : 2;
-      const speed = [380, 760, 1320][layer] * (0.82 + Math.random() * 0.36);
-      return {
-        x: Math.random() * w,
-        y: Math.random() * h,
-        layer,
-        speed,
-        length: speed * (0.023 + Math.random() * 0.009),
-        alpha: [0.22, 0.34, 0.44][layer] * (0.65 + Math.random() * 0.35),
-        drift: 0.85 + Math.random() * 0.3,
-        phase: Math.random() * Math.PI * 2,
-      };
-    }
-    function resize(w, h) {
-      const previousWidth = width || w,
-        previousHeight = height || h;
-      width = w;
-      height = h;
-      const ratio = Math.min(devicePixelRatio || 1, mobile.matches ? 1 : 1.25);
-      canvas.width = Math.round(w * ratio);
-      canvas.height = Math.round(h * ratio);
-      if (!ctx) return;
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      const count = Math.max(
-        mobile.matches ? 80 : 140,
-        Math.min(mobile.matches ? 128 : 245, Math.round((w * h) / 5200)),
-      );
-      const previous = drops;
-      drops = Array.from({ length: count }, (_, i) =>
-        previous[i]
-          ? {
-              ...previous[i],
-              x: (previous[i].x / previousWidth) * w,
-              y: (previous[i].y / previousHeight) * h,
-            }
-          : makeDrop(w, h),
-      );
-      draw(0);
-    }
-    function draw(dt) {
-      if (!ctx) return;
-      time += dt;
-      ctx.clearRect(0, 0, width, height);
-      // Broad gusts move the entire shower; nearby drops traverse the frame faster.
-      const wind =
-        -50 + Math.sin(time * 0.31) * 18 + Math.sin(time * 0.11) * 12;
-      const bands = [
-        Math.sin(time * 0.7) * 6,
-        Math.sin(time * 0.7 + 1.4) * 6,
-        Math.sin(time * 0.7 + 2.8) * 6,
-      ];
-      for (const drop of drops) {
-        const vx =
-          (wind +
-            bands[Math.min(2, Math.max(0, Math.floor((drop.x / width) * 3)))]) *
-          drop.drift;
-        drop.x += vx * dt;
-        drop.y += drop.speed * dt;
-        if (drop.y > height + drop.length) {
-          drop.y = -drop.length - Math.random() * 90;
-          drop.x = Math.random() * (width + 50);
-        }
-        if (drop.x < -40) drop.x = width + 40;
-        // Streak orientation follows the actual velocity, including changing wind.
-        const angle = Math.max(
-          0,
-          Math.min(
-            angleCount - 1,
-            Math.round((vx / drop.speed - slopeMin) / slopeStep),
-          ),
-        );
-        const x = drop.x / width;
-        const color = x > 0.62 && x < 0.83 ? 2 : x > 0.13 && x < 0.4 ? 1 : 0;
-        // Reflections change gently as a drop passes through the city's light.
-        ctx.globalAlpha =
-          drop.alpha * (0.89 + 0.11 * Math.sin(time * 0.8 + drop.phase));
-        const scale = drop.length / 90;
-        ctx.drawImage(
-          sprites[drop.layer][color][angle],
-          drop.x - 32 * scale,
-          drop.y - 96 * scale,
-          64 * scale,
-          104 * scale,
-        );
-      }
-      ctx.globalAlpha = 1;
-    }
-    return { resize, draw };
-  }
 
   function createGlobe(canvas) {
     const ctx = canvas.getContext("2d", { alpha: true });
@@ -268,7 +138,6 @@
     return { draw, resize };
   }
 
-  const rain = createRain(document.querySelector("#cyberField"));
   const globe = createGlobe(document.querySelector("#signalGlobe"));
   const zones = [...document.querySelectorAll(".chapter-zone")].map(
     (element) => ({
@@ -297,7 +166,6 @@
     });
     pageRange = Math.max(1, document.documentElement.scrollHeight - viewHeight);
     if (viewWidth !== canvasWidth || viewHeight !== canvasHeight) {
-      rain.resize(viewWidth, viewHeight);
       globe.resize();
       canvasWidth = viewWidth;
       canvasHeight = viewHeight;
@@ -361,11 +229,10 @@
     lastTime = now;
     if (needsMeasure) measure();
     if (scrollDirty) updateScroll(dt);
-    if (active && !obscured) {
-      rain.draw(dt);
-      if (heroVisible) globe.draw(dt);
-    }
-    if ((active && !obscured) || scrollDirty || needsMeasure)
+    // Only the globe animates, so frames run only while it is on screen.
+    const animating = active && started && !obscured && heroVisible;
+    if (animating) globe.draw(dt);
+    if (animating || scrollDirty || needsMeasure)
       frame = requestAnimationFrame(tick);
   }
   function requestFrame() {
@@ -461,18 +328,23 @@
       },
       { threshold: 0.07, rootMargin: "0px 0px -20px 0px" },
     );
+    const atTop = scrollY < 1 && !location.hash;
     document
       .querySelectorAll(
         ".section-heading,.experience-card,.project-card,.about-grid>div,.credential-card,.recognition-row,.skill-block,.contact-grid>div",
       )
       .forEach((element) => {
-        if (element.getBoundingClientRect().top >= innerHeight) {
+        // At the top of the page every one of these sits below the opening,
+        // so skip measuring them: that would lay out chapters that are not
+        // on screen yet. On a reload part-way down, measure as before.
+        if (atTop || element.getBoundingClientRect().top >= innerHeight) {
           element.classList.add("reveal-pending");
           revealObserver.observe(element);
         }
       });
     new IntersectionObserver((entries) => {
       heroVisible = entries[0].isIntersecting;
+      requestFrame();
     }).observe(document.querySelector("#signalGlobe"));
   }
   const hero = document.querySelector(".hero");
@@ -527,4 +399,17 @@
     requestFrame();
   }).observe(dialog, { attributes: true, attributeFilter: ["open"] });
   syncMotion();
+  // The globe starts turning once the page has loaded and the browser is
+  // idle, so it doesn't compete with the first render. Until then it shows
+  // its first still frame.
+  const startScene = () => {
+    started = true;
+    requestFrame();
+  };
+  const startWhenIdle = () =>
+    "requestIdleCallback" in window
+      ? requestIdleCallback(startScene, { timeout: 1500 })
+      : setTimeout(startScene, 300);
+  if (document.readyState === "complete") startWhenIdle();
+  else addEventListener("load", startWhenIdle, { once: true });
 })();
