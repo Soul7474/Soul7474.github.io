@@ -27,6 +27,14 @@
 .scene-pan {
   position: relative;
   animation: none;
+  background: #070a1c;
+}
+/* The coloured sky joins at the opening: the first paint stays a flat
+   colour, which is the cheapest frame a browser can draw. */
+.scene-live .scene-pan::before {
+  content: "";
+  position: absolute;
+  inset: 0;
   background:
     radial-gradient(
       90% 60% at 72% calc(100% - var(--floor)),
@@ -34,6 +42,12 @@
       transparent 72%
     ),
     linear-gradient(#03050c 0%, #0b0d28 40%, #2a1240 76%, #050810 100%);
+  transition: opacity 1.4s ease-out;
+}
+@starting-style {
+  .scene-live .scene-pan::before {
+    opacity: 0;
+  }
 }
 .sky-stars {
   position: absolute;
@@ -202,29 +216,80 @@
   opacity: 1;
 }
 /* Scrolling lifts the viewer above the city: near layers drop the most. */
+/* Opening: the city stays hidden for the first paint, then grows out of the
+   ground plane by plane while the horizon line draws itself. */
+.urban-scene:not(.scene-live) .city-layer {
+  visibility: hidden;
+}
+.city-layer {
+  transform-origin: 50% 100%;
+}
+.scene-live .city-layer {
+  animation: city-grow 1.4s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+}
+.scene-live .city-layer[data-depth="mid"] {
+  animation-delay: 0.22s;
+}
+.scene-live .city-layer[data-depth="near"] {
+  animation-delay: 0.45s;
+}
+.scene-live .city-floor::before {
+  transform-origin: 72% 50%;
+  animation: horizon-draw 1.1s cubic-bezier(0.6, 0, 0.2, 1) backwards;
+}
+/* Scrolling flies the camera into the city: near planes swell and drop past
+   the viewer, the sun sets behind the skyline. */
 @supports (animation-timeline: scroll()) {
-  .scene-live .city-layer,
+  .scene-live .city-layer {
+    animation:
+      city-dive linear both,
+      city-grow 1.4s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+    animation-timeline: scroll(root), auto;
+    animation-range: 0 100vh, normal;
+  }
+  .scene-live .city-layer[data-depth="mid"] {
+    animation-delay: 0s, 0.22s;
+  }
+  .scene-live .city-layer[data-depth="near"] {
+    animation-delay: 0s, 0.45s;
+  }
   .scene-live .sky-sun {
-    animation: city-sink linear both;
+    animation: sun-set linear both;
     animation-timeline: scroll(root);
-    animation-range: 0 110vh;
+    animation-range: 0 100vh;
   }
   .city-layer[data-depth="far"] {
-    --sink: 40px;
+    --dive-s: 1.12;
+    --dive-y: 3vh;
   }
   .city-layer[data-depth="mid"] {
-    --sink: 90px;
+    --dive-s: 1.4;
+    --dive-y: 12vh;
   }
   .city-layer[data-depth="near"] {
-    --sink: 170px;
-  }
-  .sky-sun {
-    --sink: 20px;
+    --dive-s: 1.95;
+    --dive-y: 30vh;
   }
 }
-@keyframes city-sink {
+@keyframes city-grow {
+  from {
+    scale: 1 0;
+  }
+}
+@keyframes city-dive {
   to {
-    translate: 0 var(--sink, 0px);
+    scale: var(--dive-s, 1);
+    translate: 0 var(--dive-y, 0px);
+  }
+}
+@keyframes sun-set {
+  to {
+    translate: 0 26vh;
+  }
+}
+@keyframes horizon-draw {
+  from {
+    transform: scaleX(0);
   }
 }
 @keyframes traffic-run {
@@ -275,6 +340,9 @@
 .urban-scene:not(.scene-live) :is(.sky-sun, .sky-stars, .city-floor, .city-traffic) {
   display: none;
 }
+.urban-scene:not(.scene-live) .scene-scan {
+  display: none;
+}
 /* A fade, not an animation, so the sun keeps its scroll-linked drift. */
 .scene-live :is(.sky-sun, .sky-stars, .city-floor, .city-traffic) {
   transition: opacity 1.6s ease-out;
@@ -285,6 +353,11 @@
   }
 }
 /* Paused or reduced motion: the city stays, nothing loops. */
+.motion-paused .city-layer,
+.motion-paused .sky-sun,
+.motion-paused .city-floor::before {
+  animation: none !important;
+}
 .motion-paused .urban-scene *,
 .scene-obscured .urban-scene * {
   animation-play-state: paused !important;

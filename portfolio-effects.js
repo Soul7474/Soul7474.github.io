@@ -590,6 +590,7 @@
     started = true;
     addSheen();
     scene.classList.add("scene-live");
+    root.classList.add("scene-on");
     requestFrame();
   };
   const startWhenIdle = () =>
