@@ -207,56 +207,6 @@
    site.
    --------------------------------------------------------------------- */
 
-/* Rotating seal round the photo. */
-.photo-seal {
-  position: relative;
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 118px;
-  height: 118px;
-  margin: -6px 0;
-}
-.photo-seal .hero-photo {
-  position: relative;
-  z-index: 1;
-}
-.seal-ring {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-  fill: var(--acid);
-  font: 600 8.4px/1 var(--mono);
-  letter-spacing: 0.5px;
-}
-.scene-on .seal-ring {
-  animation: seal-spin 22s linear infinite;
-}
-.seal-ring circle {
-  fill: none;
-  stroke: #34edff40;
-  stroke-width: 1;
-  stroke-dasharray: 2 5;
-}
-@keyframes seal-spin {
-  to {
-    rotate: 1turn;
-  }
-}
-@media (max-width: 760px) {
-  .photo-seal {
-    width: 100px;
-    height: 100px;
-    margin: -4px 0;
-  }
-  .seal-ring {
-    font-size: 7.2px;
-  }
-}
-
 /* HUD brackets that lock on to badges and contact links. */
 .hero-badges a,
 .contact-links a {
@@ -425,14 +375,12 @@ a:focus-visible > .roll > span {
   clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
 }
 
-.motion-paused .seal-ring,
 .motion-paused .fx-holo::before,
 .motion-paused .hero-badges .is-top a::before,
 .motion-paused .button-primary > .roll > span {
   animation: none !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  .seal-ring,
   .fx-holo::before,
   .hero-badges .is-top a::before,
   .button-primary > .roll > span {
